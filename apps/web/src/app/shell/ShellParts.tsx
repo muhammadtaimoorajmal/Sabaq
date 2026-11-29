@@ -1,7 +1,9 @@
-import { LogOut, Settings, SlidersHorizontal } from 'lucide-react';
+import { Bell, LogOut, Settings, SlidersHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { useUnreadCount } from '../../api/announcements';
+import { useNotificationCount } from '../../api/notifications';
+import { useFocus } from '../../pages/notifications/focus';
 import { apiAsset } from '../../api/client';
 import { useAuth, useCurrentUser } from '../../auth/AuthProvider';
 import {
@@ -37,8 +39,41 @@ export function Logo() {
           className="fill-primary-fg"
         />
       </svg>
-      <span className="text-lg">{t('common.appName')}</span>
+      {/* The word gives way to the mark on very narrow screens; the link keeps its name. */}
+      <span className="text-lg max-[24rem]:hidden">{t('common.appName')}</span>
     </Link>
+  );
+}
+
+/** The way to the notification center, with the unread count (hidden during focus mode). */
+export function NotificationBell() {
+  const { t } = useTranslation();
+  const { focusing } = useFocus();
+  const count = useNotificationCount().data?.unread ?? 0;
+  const shown = focusing ? 0 : count;
+  return (
+    <NavLink
+      to="/notifications"
+      className={({ isActive }) =>
+        cn(
+          'relative inline-flex size-control items-center justify-center rounded-full text-muted hover:bg-surface-sunken hover:text-text',
+          isActive && 'bg-primary-soft text-primary-text',
+        )
+      }
+    >
+      <Bell aria-hidden="true" className="size-5" />
+      <span className="sr-only">
+        {shown > 0 ? t('notifications.bellUnread', { count: shown }) : t('notifications.bell')}
+      </span>
+      {shown > 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute -end-0.5 -top-0.5 min-w-5 rounded-full bg-danger px-1 text-center text-xs leading-5 font-bold text-danger-fg"
+        >
+          {shown > 99 ? '99+' : shown}
+        </span>
+      )}
+    </NavLink>
   );
 }
 
@@ -102,7 +137,10 @@ export function AccountMenu() {
 export function PrimaryNavigation() {
   const { t } = useTranslation();
   const wide = useMediaQuery(WIDE_SCREEN);
-  const unread = useUnreadCount().data?.total ?? 0;
+  const { focusing } = useFocus();
+  // Focus mode hides unread counts.
+  const count = useUnreadCount().data?.total ?? 0;
+  const unread = focusing ? 0 : count;
   return (
     <nav
       aria-label={t('nav.label')}

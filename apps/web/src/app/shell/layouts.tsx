@@ -6,7 +6,14 @@ import { useAuth } from '../../auth/AuthProvider';
 import { Card, Spinner } from '../../components/ui';
 import { useMediaQuery, WIDE_SCREEN } from '../../lib/useMediaQuery';
 import { VerifyEmailBanner } from '../../pages/auth/VerifyEmailPage';
-import { AccountMenu, DisplaySettingsButton, Logo, PrimaryNavigation } from './ShellParts';
+import { FocusBanner } from '../../pages/notifications/focus';
+import {
+  AccountMenu,
+  DisplaySettingsButton,
+  Logo,
+  NotificationBell,
+  PrimaryNavigation,
+} from './ShellParts';
 
 /** Shown while the session is being restored: honest about a slow server. */
 export function FullPageStatus() {
@@ -62,6 +69,7 @@ export function AppLayout() {
       <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b-default border-border bg-surface/95 px-4 backdrop-blur">
         <Logo />
         <div className="ms-auto flex items-center gap-1">
+          <NotificationBell />
           <DisplaySettingsButton />
           <AccountMenu />
         </div>
@@ -75,6 +83,7 @@ export function AppLayout() {
         >
           <div className="mx-auto max-w-4xl">
             <VerifyEmailBanner />
+            <FocusBanner />
             <Outlet />
           </div>
         </main>

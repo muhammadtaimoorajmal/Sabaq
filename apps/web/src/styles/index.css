@@ -203,6 +203,11 @@
 }
 
 @layer base {
+  /* Fieldsets otherwise refuse to shrink below their content, which breaks reflow on small screens. */
+  fieldset {
+    min-width: 0;
+  }
+
   html {
     /* Every size is in rem, so the text-size preference scales the whole interface. */
     font-size: calc(100% * var(--text-scale, 1));

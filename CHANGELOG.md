@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Notifications and focus mode: a notification center (the bell in the header shows the unread count) where every notification, in the reader's language, opens its source; reminders a day before unfinished work is due (once per task), and notifications when class tasks or their submission rules change and when someone's role changes, besides announcements and study groups. Each kind can be turned off; hourly or evening digests; quiet hours are respected everywhere; focus mode holds every notification and hides unread counts until it ends, on every device; an optional e-mail digest in the reader's language.
 - Study Group Finder: study groups per course with a topic, size, weekly meeting times and a place or online link. Browse your own groups and groups to join, filtered by class, course, words and room, ranked by room and by how well each group's meetings fit your timetable (clashes are named). Join open groups at once or ask to join closed ones with a message; organisers accept or decline (notifications respect quiet hours), remove members, edit and delete; the organiser role passes on when they leave. Starting a group suggests weekly times free for the class. A group's next meeting can be added to the planner. Each class has a Study groups tab.
 - Planner: a weekly planner (one day at a time on phones) with class meetings shown behind the plan. Drag tasks from "Work to plan" onto a day, drag blocks to move them and drag their edge to resize them, or do all of it with the keyboard: a form for planning and editing, arrow keys to move by 15 minutes or a day, Shift with the arrows to resize, Delete to remove, with every change announced. Clashes with classes and other blocks are written on the block. Undo and redo for every change. Today shows what is planned for the day. New planner endpoints keep each person's slots private.
 - Workload heatmap and clash warning: a Workload page for each person (all their classes and personal tasks) and a Workload tab for each class (all its courses), with a summary in words, a 4- or 16-week calendar whose days show their load with dots as well as colour, keyboard navigation, the tasks behind each day, and the same information as a table. While a due date is chosen in the announcement composer, an inline notice shows how busy the class already is that day and, when the day would become heavy, offers lighter nearby days to pick in one tap; it is advice only and never blocks posting. Two new endpoints return daily load for a person or a class.
@@ -37,6 +38,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - User research kit: research plan with questions, falsifiable hypotheses and pre-registered survey thresholds; interview guides for students and for instructors and class representatives; contextual inquiry guide; survey specification; consent and privacy procedure; note, observation, participant, artifact and survey templates.
 - Design-rationale records in Question–Option–Criteria format, with DR-001 (platform choice).
 - Product vision, 30-milestone roadmap, README, license, contribution guide, code of conduct, security policy, issue forms (bug, feature, usability finding) and pull-request template, editor and line-ending configuration, and the monorepo folder structure.
+
+### Fixed
+
+- Demo notifications for announcements and study groups opened pages that do not exist; every demo notification now opens its source, checked by a test.
 
 ### Changed
 

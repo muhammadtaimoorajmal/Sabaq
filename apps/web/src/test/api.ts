@@ -48,6 +48,8 @@ const DEFAULTS: Handlers = {
   'GET /api/announcements': () => json(200, { items: [], nextBefore: null }),
   'GET /api/announcements/unread': () => json(200, { total: 0, byClass: {} }),
   'GET /api/planner/slots': () => json(200, []),
+  'GET /api/notifications': () => json(200, { items: [], nextBefore: null }),
+  'GET /api/notifications/unread': () => json(200, { unread: 0 }),
   'GET /api/agenda': () =>
     json(200, {
       timeZone: 'Asia/Karachi',

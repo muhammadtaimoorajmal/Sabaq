@@ -52,6 +52,15 @@ Open <http://localhost:5173> and sign in with the demo student `zara.ahmed@north
 | Choose a new password | `/reset-password#token=…` | Strength meter; clear next steps for expired or incomplete links |
 | Change password | Settings | Needs the current password; signs out other devices |
 
+## Notifications and focus mode
+
+| Screen | Path | Highlights |
+| --- | --- | --- |
+| Notifications | `/notifications` (the bell in the header, with the unread count) | Every notification in the reader's language, newest first; new ones marked in words, not only colour; each opens its source and is marked read; "Mark all as read"; older pages on request |
+
+- **Focus mode:** for 30 minutes, an hour, two hours or until the morning (when quiet hours end). Notifications wait, unread counts are hidden, and a banner on every page shows until when, with "End focus". It is saved with the account, so it holds on every device.
+- **Settings:** each kind of notification can be turned off, besides quiet hours, digests and e-mail updates.
+
 ## Study groups
 
 | Screen | Path | Highlights |

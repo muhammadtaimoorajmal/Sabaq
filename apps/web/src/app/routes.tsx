@@ -79,6 +79,14 @@ export const routes: RouteObject[] = [
               import('../pages/agenda/TimelinePage').then((m) => ({ Component: m.TimelinePage })),
           },
           {
+            path: 'notifications',
+            handle: handle('notifications.title'),
+            lazy: () =>
+              import('../pages/notifications/NotificationsPage').then((m) => ({
+                Component: m.NotificationsPage,
+              })),
+          },
+          {
             path: 'groups',
             handle: handle('groups.title'),
             lazy: () =>

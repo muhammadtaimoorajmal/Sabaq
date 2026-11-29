@@ -1,4 +1,4 @@
-import { DIGEST_FREQUENCIES, timeOfDaySchema } from '@sabaq/shared';
+import { DIGEST_FREQUENCIES, NOTIFICATION_CATEGORIES, timeOfDaySchema } from '@sabaq/shared';
 import { useTranslation } from 'react-i18next';
 import { Field, Input, RadioGroup, Switch } from '../../components/ui';
 import { usePreferences } from '../../preferences/PreferencesProvider';
@@ -19,6 +19,18 @@ export function NotificationSettings() {
 
   return (
     <div className="flex flex-col gap-6">
+      <fieldset className="flex flex-col gap-3">
+        <legend className="font-semibold text-text">{t('account.notifications.typesTitle')}</legend>
+        <p className="text-sm text-muted">{t('account.notifications.typesHint')}</p>
+        {NOTIFICATION_CATEGORIES.map((category) => (
+          <Switch
+            key={category}
+            label={t(`account.notifications.types.${category}`)}
+            checked={notifications.types[category]}
+            onCheckedChange={(on) => update({ notifications: { types: { [category]: on } } })}
+          />
+        ))}
+      </fieldset>
       <Switch
         label={t('account.notifications.email')}
         description={t('account.notifications.emailHint')}

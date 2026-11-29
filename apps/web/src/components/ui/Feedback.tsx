@@ -228,6 +228,8 @@ export function Toaster() {
       duration={6000}
       closeButton
       visibleToasts={3}
+      // Shown one under another, never stacked: a toast is never hidden behind another.
+      expand
       containerAriaLabel={t('common.appName')}
       toastOptions={{
         classNames: {

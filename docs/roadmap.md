@@ -201,7 +201,7 @@ For the product itself, see the [vision](vision.md).
 - Groups per course (topic, capacity, time, place or online link); browse and filter; suggestions based on overlapping free time; join requests; group page.
 - **Done when:** "find a study partner for a course" meets its M09 target.
 
-### M26 · Notifications and focus mode
+### M26 · Notifications and focus mode ✅
 
 - Notification center; triggers for announcements, approaching deadlines, task changes and group requests; batched digests; quiet hours and manual focus mode; optional email digest; per-type preferences.
 - **Done when:** nothing is delivered during quiet hours; every notification links to its source.

@@ -29,7 +29,8 @@ function ChoiceLabel({
   description?: ReactNode;
 }) {
   return (
-    <span className="flex flex-col">
+    // Shrinks with the screen, wrapping even long words, so the control never leaves the screen.
+    <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
       <label htmlFor={id} className="cursor-pointer font-medium text-text">
         {label}
       </label>
