@@ -52,6 +52,19 @@ Open <http://localhost:5173> and sign in with the demo student `zara.ahmed@north
 | Choose a new password | `/reset-password#token=…` | Strength meter; clear next steps for expired or incomplete links |
 | Change password | Settings | Needs the current password; signs out other devices |
 
+## Planner
+
+| Screen | Path | Highlights |
+| --- | --- | --- |
+| Planner | `/planner` (in the navigation) | The week (one day at a time on phones) with class meetings behind the plan; "Work to plan" lists what is due in the next two weeks and how much time is already planned for each |
+
+- **Mouse:** drag a task from the list onto a day, drag a block to move it (to another time or day), drag its bottom edge to change its length. Steps are 15 minutes.
+- **Keyboard, everything the mouse can do:** "Plan" on a task and "Add study time" open a form (day, start, length, task); on a block, the up and down arrows move it by 15 minutes, left and right by a day, Shift with up or down shortens or lengthens it, Delete removes it and Enter opens it. Every move is announced.
+- **Touch:** blocks scroll the page; the corner grip moves them and the bottom edge resizes them.
+- **Undo and redo** for every change (buttons that name the change, and Ctrl+Z / Ctrl+Y).
+- **Clashes** with a class, or with another block, are written on the block and in the form.
+- **Planned today** appears on Today.
+
 ## Workload
 
 | Screen | Path | Highlights |

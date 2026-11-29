@@ -29,6 +29,7 @@ import { SessionItem, TaskItem, useToggleDone } from './agenda/AgendaItems';
 import { useTaskEditor } from './agenda/TaskSheet';
 import type { DisplaySettings } from './announcements/meta';
 import { ClassActions } from './classes/ClassesPage';
+import { PlannedToday } from './planner/PlannedToday';
 
 /** The part of the day in the person's own time zone. */
 export function partOfDay(now: Date, timeZone: string): 'morning' | 'afternoon' | 'evening' {
@@ -290,27 +291,27 @@ export function TodayPage() {
               {item(false)}
             </TaskSection>
           </div>
-          <section
-            aria-labelledby="today-classes"
-            className="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1"
-          >
-            <h2 id="today-classes" className="text-xl font-bold text-text">
-              {t('today.classes')}
-            </h2>
-            {sessions.length === 0 ? (
-              <p className="rounded-lg border-default border-dashed border-border p-4 text-muted">
-                {noClasses ? t('today.noClassesJoined') : t('today.noClassesToday')}
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {sessions.map((session) => (
-                  <li key={session.id}>
-                    <SessionItem session={session} display={display} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <div className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <section aria-labelledby="today-classes" className="flex flex-col gap-3">
+              <h2 id="today-classes" className="text-xl font-bold text-text">
+                {t('today.classes')}
+              </h2>
+              {sessions.length === 0 ? (
+                <p className="rounded-lg border-default border-dashed border-border p-4 text-muted">
+                  {noClasses ? t('today.noClassesJoined') : t('today.noClassesToday')}
+                </p>
+              ) : (
+                <ul className="flex flex-col gap-2">
+                  {sessions.map((session) => (
+                    <li key={session.id}>
+                      <SessionItem session={session} display={display} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <PlannedToday day={today} display={display} />
+          </div>
           <div className="flex min-w-0 flex-col gap-6">
             <TaskSection id="today-tomorrow" title={t('today.tomorrow')} tasks={groups.tomorrow}>
               {item(false)}

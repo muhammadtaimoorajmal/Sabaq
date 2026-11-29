@@ -191,7 +191,7 @@ For the product itself, see the [vision](vision.md).
 - Class workload across all courses; week and term heatmaps with an equivalent table view that does not rely on color; while an instructor picks a due date, an inline notice shows that day's load and suggests lighter days (advisory, never blocking).
 - **Done when:** suggestions match the domain tests; the view is understandable without color.
 
-### M24 · Planner
+### M24 · Planner ✅
 
 - Weekly planner: drag tasks into study slots, with a full keyboard alternative; resize slots; conflicts with class times highlighted; undo and redo; planned work appears on Today.
 - **Done when:** everything possible with a mouse is possible with a keyboard alone.

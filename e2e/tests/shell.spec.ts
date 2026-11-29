@@ -54,7 +54,8 @@ test.describe('keyboard', () => {
     await expect(page.locator('#main')).toBeFocused();
 
     // Tab through the whole page (it wraps around to the header) until every control is reached.
-    const required = ['Today', 'Settings', 'Display settings', 'Account menu for Zara Ahmed'];
+    // Settings is in the account menu on phones, and in the sidebar on wide screens.
+    const required = ['Today', 'Planner', 'Display settings', 'Account menu for Zara Ahmed'];
     const reached = new Set<string>();
     const allReached = () =>
       required.every((name) => [...reached].some((label) => label.includes(name)));

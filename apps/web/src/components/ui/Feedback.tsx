@@ -235,7 +235,8 @@ export function Toaster() {
             'rounded-lg border-default border-border bg-surface text-text shadow-lg font-[inherit]',
           description: 'text-muted',
           actionButton: 'bg-primary text-primary-fg',
-          closeButton: 'bg-surface text-text border-border',
+          // At least 24 px, the minimum touch target (WCAG 2.5.8).
+          closeButton: 'bg-surface text-text border-border size-6! min-h-6 min-w-6',
         },
       }}
     />

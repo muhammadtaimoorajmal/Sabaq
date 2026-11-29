@@ -146,10 +146,22 @@ describe('the shell', () => {
   it('moves focus to the new page heading and updates the title after navigating', async () => {
     const { user } = start('/', signedIn);
     await screen.findByRole('heading', { level: 1, name: /Zara/ });
-    await user.click(screen.getByRole('link', { name: 'Settings' }));
-    const heading = await screen.findByRole('heading', { level: 1, name: 'Settings' });
+    await user.click(screen.getByRole('link', { name: 'Planner' }));
+    const heading = await screen.findByRole('heading', { level: 1, name: 'Planner' });
     await waitFor(() => expect(heading).toHaveFocus());
-    expect(document.title).toBe('Settings · Sabaq');
+    expect(document.title).toBe('Planner · Sabaq');
+  });
+
+  it('keeps five destinations in the phone bar, with Settings in the account menu', async () => {
+    const { user } = start('/', signedIn);
+    const nav = await screen.findByRole('navigation', { name: 'Main navigation' });
+    expect(
+      within(nav)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Today', 'Timeline', 'Planner', 'Inbox', 'Classes']);
+    await user.click(screen.getByRole('button', { name: 'Account menu for Zara Ahmed' }));
+    expect(screen.getByRole('menuitem', { name: 'Settings' })).toBeInTheDocument();
   });
 
   it('signs out from the account menu', async () => {

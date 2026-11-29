@@ -112,48 +112,50 @@ export function PrimaryNavigation() {
           : 'fixed inset-x-0 bottom-0 z-30 flex border-t-default border-border bg-surface pb-[env(safe-area-inset-bottom)] shadow-lg',
       )}
     >
-      {NAV_ITEMS.map(({ to, label, icon: Icon, end, showsUnread }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={end}
-          className={({ isActive }) =>
-            cn(
-              'flex items-center rounded-md font-semibold text-muted transition-colors hover:text-text',
-              wide
-                ? 'min-h-control gap-3 px-3'
-                : 'min-h-16 min-w-0 flex-1 flex-col justify-center gap-1 px-1 text-center text-xs break-words',
-              isActive && (wide ? 'bg-primary-soft text-primary-text' : 'text-primary-text'),
-            )
-          }
-        >
-          <span className="relative">
-            <Icon aria-hidden="true" className={wide ? 'size-5' : 'size-6'} />
-            {showsUnread && unread > 0 && !wide && (
-              <span
-                aria-hidden="true"
-                className="absolute -end-2.5 -top-1.5 min-w-5 rounded-full bg-danger px-1 text-center text-xs leading-5 font-bold text-danger-fg"
-              >
-                {unread > 99 ? '99+' : unread}
-              </span>
-            )}
-          </span>
-          {t(label)}
-          {showsUnread && unread > 0 && (
-            <>
-              {wide && (
+      {NAV_ITEMS.filter((item) => wide || !item.wideOnly).map(
+        ({ to, label, icon: Icon, end, showsUnread }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center rounded-md font-semibold text-muted transition-colors hover:text-text',
+                wide
+                  ? 'min-h-control gap-3 px-3'
+                  : 'min-h-16 min-w-0 flex-1 flex-col justify-center gap-1 px-1 text-center text-xs break-words',
+                isActive && (wide ? 'bg-primary-soft text-primary-text' : 'text-primary-text'),
+              )
+            }
+          >
+            <span className="relative">
+              <Icon aria-hidden="true" className={wide ? 'size-5' : 'size-6'} />
+              {showsUnread && unread > 0 && !wide && (
                 <span
                   aria-hidden="true"
-                  className="ms-auto min-w-6 rounded-full bg-danger px-1.5 text-center text-sm leading-6 font-bold text-danger-fg"
+                  className="absolute -end-2.5 -top-1.5 min-w-5 rounded-full bg-danger px-1 text-center text-xs leading-5 font-bold text-danger-fg"
                 >
                   {unread > 99 ? '99+' : unread}
                 </span>
               )}
-              <span className="sr-only"> {t('nav.unread', { count: unread })}</span>
-            </>
-          )}
-        </NavLink>
-      ))}
+            </span>
+            {t(label)}
+            {showsUnread && unread > 0 && (
+              <>
+                {wide && (
+                  <span
+                    aria-hidden="true"
+                    className="ms-auto min-w-6 rounded-full bg-danger px-1.5 text-center text-sm leading-6 font-bold text-danger-fg"
+                  >
+                    {unread > 99 ? '99+' : unread}
+                  </span>
+                )}
+                <span className="sr-only"> {t('nav.unread', { count: unread })}</span>
+              </>
+            )}
+          </NavLink>
+        ),
+      )}
     </nav>
   );
 }
