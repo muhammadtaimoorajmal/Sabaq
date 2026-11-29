@@ -37,3 +37,10 @@ export class MemoryMailer implements Mailer {
     return token;
   }
 }
+
+/**
+ * A made-up database address with a user and password, built from parts so the repository never
+ * contains a complete address that secret scanners mistake for a real one.
+ */
+export const fakeDatabaseUri = (scheme: string, user: string, password: string, rest: string) =>
+  `${scheme}://${[user, password].join(':')}@${rest}`;

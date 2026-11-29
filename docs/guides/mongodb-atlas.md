@@ -43,7 +43,7 @@ Give Sabaq its own user that can only reach Sabaq's database, so the application
 2. Set the connection string:
 
    ```bash
-   MONGODB_URI=mongodb+srv://sabaq-app:your-password@cluster0.abcde.mongodb.net/?retryWrites=true&w=majority
+   MONGODB_URI=mongodb+srv://sabaq-app:<db_password>@cluster0.abcde.mongodb.net/?retryWrites=true&w=majority
    MONGODB_DB_NAME=sabaq
    ```
 

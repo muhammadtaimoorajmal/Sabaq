@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { describe, expect, it, vi } from 'vitest';
-import { memoryLogger } from '../test/helpers.js';
+import { fakeDatabaseUri, memoryLogger } from '../test/helpers.js';
 import { useTestDatabase } from '../test/database.js';
 import {
   connectDatabase,
@@ -14,11 +14,19 @@ import { UserModel } from './models/index.js';
 describe('redactUri', () => {
   it.each([
     [
-      'mongodb+srv://sabaq-app:s3cret@cluster0.abcde.mongodb.net/?retryWrites=true&w=majority',
+      fakeDatabaseUri(
+        'mongodb+srv',
+        'sabaq-app',
+        's3cret',
+        'cluster0.abcde.mongodb.net/?retryWrites=true&w=majority',
+      ),
       'mongodb+srv://cluster0.abcde.mongodb.net/',
     ],
     ['mongodb://127.0.0.1:27017/sabaq', 'mongodb://127.0.0.1:27017/sabaq'],
-    ['mongodb://user:p%40ss@a:1,b:2/db?replicaSet=rs0', 'mongodb://a:1,b:2/db'],
+    [
+      fakeDatabaseUri('mongodb', 'user', 'p%40ss', 'a:1,b:2/db?replicaSet=rs0'),
+      'mongodb://a:1,b:2/db',
+    ],
   ])('hides credentials and options in %s', (uri, expected) => {
     expect(redactUri(uri)).toBe(expected);
   });
@@ -34,7 +42,7 @@ describe('connectDatabase', () => {
 
     await expect(
       connectDatabase({
-        uri: 'mongodb://user:secret@127.0.0.1:9/sabaq',
+        uri: fakeDatabaseUri('mongodb', 'user', 'secret', '127.0.0.1:9/sabaq'),
         dbName: 'sabaq',
         logger,
         attempts: 3,

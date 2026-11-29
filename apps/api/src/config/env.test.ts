@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ConfigError, isOrigin, loadConfig } from './env.js';
+import { fakeDatabaseUri } from '../test/helpers.js';
+
+const ATLAS_URI = fakeDatabaseUri('mongodb+srv', 'app', 'secret', 'cluster0.example.mongodb.net/');
 
 describe('loadConfig', () => {
   it('applies safe development defaults', () => {
@@ -36,7 +39,7 @@ describe('loadConfig', () => {
       PORT: '10000',
       CORS_ORIGINS: ' https://sabaq.example.com/ , http://localhost:5173',
       RENDER_GIT_COMMIT: '93917a8c0ffee',
-      MONGODB_URI: 'mongodb+srv://app:secret@cluster0.example.mongodb.net/',
+      MONGODB_URI: ATLAS_URI,
       MONGODB_DB_NAME: 'sabaq_demo',
       APP_URL: 'https://sabaq.example.com',
       JWT_SECRET: 'production-secret-that-is-long-enough-123',
@@ -53,7 +56,7 @@ describe('loadConfig', () => {
         smtp: { host: 'smtp-relay.example.com', port: 587, user: 'apikey', pass: 'smtp-secret' },
       },
       database: {
-        uri: 'mongodb+srv://app:secret@cluster0.example.mongodb.net/',
+        uri: ATLAS_URI,
         name: 'sabaq_demo',
       },
       isProduction: true,

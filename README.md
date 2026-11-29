@@ -124,6 +124,7 @@ npm run check      # everything CI runs: format, lint, docs, types, tests
 | `npm run lint:md` | Lints the documentation with markdownlint |
 | `npm run lint:links` | Verifies that every link and heading anchor in the documentation resolves |
 | `npm run lint:research` | Checks that every research insight cites at least two independent sources |
+| `npm run lint:secrets` | Fails if any tracked file contains something that looks like a real secret (a database address with a password, or a known token or key format) |
 | `npm run typecheck` | Type-checks with TypeScript in strict mode |
 | `npm run test` | Runs all tests with coverage (domain logic must stay at 100%) |
 | `npm run test:e2e` | Runs the end-to-end tests in a real browser: user journeys, keyboard access, accessibility scans with color contrast, small screens and Lighthouse |
