@@ -16,6 +16,8 @@ import { ClassService } from './classes/service.js';
 import type { Config } from './config/env.js';
 import { AppError } from './lib/errors.js';
 import { tasksRouter } from './tasks/routes.js';
+import { classGroupsRouter, groupsRouter } from './groups/routes.js';
+import { GroupService } from './groups/service.js';
 import { plannerRouter } from './planner/routes.js';
 import { PlannerService } from './planner/service.js';
 import { TaskService } from './tasks/service.js';
@@ -113,7 +115,10 @@ export function createApp({
     '/api/classes/:classId/workload',
     classWorkloadRouter({ service: workload, authenticated }),
   );
+  const groups = new GroupService(classes, { now });
+  app.use('/api/classes/:classId/groups', classGroupsRouter({ service: groups, authenticated }));
   app.use('/api/classes', classesRouter({ service: classes, authenticated }));
+  app.use('/api/groups', groupsRouter({ service: groups, authenticated }));
   app.use('/api/workload', workloadRouter({ service: workload, authenticated }));
   app.use('/api/planner', plannerRouter({ service: new PlannerService(), authenticated }));
   app.use('/api/announcements', announcementFeedRouter({ service: announcements, authenticated }));

@@ -116,6 +116,17 @@ Members are notified of new posts and important changes. A notification created 
 | `POST /api/planner/slots` | Reserve time: a title, a start and an end (up to 12 hours), optionally for one of the person's tasks |
 | `PATCH /api/planner/slots/:id`, `DELETE /api/planner/slots/:id` | Move, resize, rename or relink a slot, or delete it. Slots are private: other people get 404 |
 
+### Study groups
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/classes/:id/groups` (optional `courseId`), `POST /api/classes/:id/groups` | A class's study groups as the person sees them (their role, pending requests for organisers, and how each group's meetings fit their class timetable and other groups), groups with room and the best fit first; start a group for one of the class's courses |
+| `GET /api/groups/mine` | The groups a person belongs to |
+| `GET /api/groups/:id`, `PATCH /api/groups/:id`, `DELETE /api/groups/:id` | One group (with requests to answer, for its organiser); change or delete it (organiser only) |
+| `POST /api/groups/:id/join`, `DELETE /api/groups/:id/join` | Join an open group at once, or ask to join a closed one with an optional message (the organiser is notified, after their quiet hours); withdraw a request. `group_full` (409) when there is no room |
+| `POST /api/groups/:id/requests/:requestId` | The organiser accepts (the person is notified) or declines a request |
+| `DELETE /api/groups/:id/membership`, `DELETE /api/groups/:id/members/:userId` | Leave (when the organiser leaves, the longest-standing member takes over; the last member leaving ends the group); the organiser removes a member |
+
 ### Your account (`/api/account`)
 
 Every route needs a session and acts on the signed-in person only.
@@ -222,6 +233,7 @@ src/
 ├── tasks/            The agenda, personal tasks and completion
 ├── workload/         Daily load for a person or a class
 ├── planner/          Study slots
+├── groups/           Study groups, join requests and membership
 ├── db/               Connection, models, demo data
 ├── mail/             E-mail delivery and templates
 ├── cli/              Command-line tools (seed)

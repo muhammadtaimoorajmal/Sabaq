@@ -14,6 +14,7 @@ export const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   conflict: 409,
   email_taken: 409,
   last_manager: 409,
+  group_full: 409,
   payload_too_large: 413,
   unsupported_media_type: 415,
   rate_limited: 429,
