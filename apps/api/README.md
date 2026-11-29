@@ -108,6 +108,14 @@ Members are notified of new posts and important changes. A notification created 
 | `GET /api/workload?from=YYYY-MM-DD&to=YYYY-MM-DD` | The person's workload for up to 190 days, in their time zone: every day with its task count, load (each task's effort, by default from its type) and level (`none`, `light`, `moderate`, `heavy`, `extreme`), and the tasks behind it. Includes their personal tasks |
 | `GET /api/classes/:id/workload?from=…&to=…` | A class's workload across all its courses, in the class's time zone; class tasks only, never anyone's personal tasks. Members only |
 
+### Study planner (`/api/planner`)
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/planner/slots?from=YYYY-MM-DD&to=YYYY-MM-DD` | The person's study slots touching those days (up to 31) in their time zone |
+| `POST /api/planner/slots` | Reserve time: a title, a start and an end (up to 12 hours), optionally for one of the person's tasks |
+| `PATCH /api/planner/slots/:id`, `DELETE /api/planner/slots/:id` | Move, resize, rename or relink a slot, or delete it. Slots are private: other people get 404 |
+
 ### Your account (`/api/account`)
 
 Every route needs a session and acts on the signed-in person only.
@@ -213,6 +221,7 @@ src/
 ├── classes/          Classes, memberships, roles and courses
 ├── tasks/            The agenda, personal tasks and completion
 ├── workload/         Daily load for a person or a class
+├── planner/          Study slots
 ├── db/               Connection, models, demo data
 ├── mail/             E-mail delivery and templates
 ├── cli/              Command-line tools (seed)

@@ -16,6 +16,8 @@ import { ClassService } from './classes/service.js';
 import type { Config } from './config/env.js';
 import { AppError } from './lib/errors.js';
 import { tasksRouter } from './tasks/routes.js';
+import { plannerRouter } from './planner/routes.js';
+import { PlannerService } from './planner/service.js';
 import { TaskService } from './tasks/service.js';
 import { classWorkloadRouter, workloadRouter } from './workload/routes.js';
 import { WorkloadService } from './workload/service.js';
@@ -113,6 +115,7 @@ export function createApp({
   );
   app.use('/api/classes', classesRouter({ service: classes, authenticated }));
   app.use('/api/workload', workloadRouter({ service: workload, authenticated }));
+  app.use('/api/planner', plannerRouter({ service: new PlannerService(), authenticated }));
   app.use('/api/announcements', announcementFeedRouter({ service: announcements, authenticated }));
   app.use('/api', tasksRouter({ service: new TaskService({ now }), authenticated }));
   const account = new AccountService({ logger, now });
