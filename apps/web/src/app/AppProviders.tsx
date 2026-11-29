@@ -60,7 +60,13 @@ export function AppProviders({
       <PreferencesProvider initial={preferences}>
         <ReadingDirection>
           {persist ? (
-            <PersistQueryClientProvider client={client} persistOptions={persist}>
+            <PersistQueryClientProvider
+              client={client}
+              persistOptions={persist}
+              // Show what was saved at once, then always ask the server again: a copy saved a
+              // moment before a change (such as joining a class) must not pass for fresh.
+              onSuccess={() => void client.invalidateQueries()}
+            >
               {session}
             </PersistQueryClientProvider>
           ) : (

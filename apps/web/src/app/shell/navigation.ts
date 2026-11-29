@@ -4,6 +4,7 @@ import {
   CalendarRange,
   Inbox,
   type LucideIcon,
+  UsersRound,
   School,
   Settings,
 } from 'lucide-react';
@@ -11,7 +12,13 @@ import {
 export interface NavItem {
   to: string;
   label:
-    'nav.today' | 'nav.timeline' | 'nav.planner' | 'nav.inbox' | 'nav.classes' | 'nav.settings';
+    | 'nav.today'
+    | 'nav.timeline'
+    | 'nav.planner'
+    | 'nav.inbox'
+    | 'nav.classes'
+    | 'nav.groups'
+    | 'nav.settings';
   icon: LucideIcon;
   /** Match only this exact path (for the home page). */
   end?: boolean;
@@ -31,5 +38,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/planner', label: 'nav.planner', icon: CalendarClock },
   { to: '/inbox', label: 'nav.inbox', icon: Inbox, showsUnread: true },
   { to: '/classes', label: 'nav.classes', icon: School },
+  { to: '/groups', label: 'nav.groups', icon: UsersRound, wideOnly: true },
   { to: '/settings', label: 'nav.settings', icon: Settings, wideOnly: true },
 ];

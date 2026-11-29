@@ -1,5 +1,5 @@
 import type { ClassForMember } from '@sabaq/shared';
-import { ChevronRight, LogIn, Plus, School } from 'lucide-react';
+import { ChevronRight, LogIn, Plus, School, UsersRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useClasses } from '../../api/classes';
@@ -68,7 +68,17 @@ export function ClassesPage() {
           <h1 className="text-display font-bold tracking-tight text-text">{t('classes.title')}</h1>
           <p className="text-muted">{t('classes.intro')}</p>
         </div>
-        {classes.data && classes.data.length > 0 && <ClassActions />}
+        {classes.data && classes.data.length > 0 && (
+          <div className="flex flex-wrap gap-3">
+            <ClassActions />
+            <Button asChild variant="ghost">
+              <Link to="/groups">
+                <UsersRound aria-hidden="true" />
+                {t('groups.title')}
+              </Link>
+            </Button>
+          </div>
+        )}
       </header>
 
       {classes.isPending && (

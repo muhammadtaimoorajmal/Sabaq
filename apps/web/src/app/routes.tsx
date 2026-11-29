@@ -76,6 +76,18 @@ export const routes: RouteObject[] = [
               import('../pages/agenda/TimelinePage').then((m) => ({ Component: m.TimelinePage })),
           },
           {
+            path: 'groups',
+            handle: handle('groups.title'),
+            lazy: () =>
+              import('../pages/groups/GroupsPage').then((m) => ({ Component: m.GroupsPage })),
+          },
+          {
+            path: 'groups/:groupId',
+            handle: handle('groups.title'),
+            lazy: () =>
+              import('../pages/groups/GroupPage').then((m) => ({ Component: m.GroupPage })),
+          },
+          {
             path: 'planner',
             handle: handle('planner.title'),
             lazy: () =>

@@ -196,7 +196,7 @@ For the product itself, see the [vision](vision.md).
 - Weekly planner: drag tasks into study slots, with a full keyboard alternative; resize slots; conflicts with class times highlighted; undo and redo; planned work appears on Today.
 - **Done when:** everything possible with a mouse is possible with a keyboard alone.
 
-### M25 · Study Group Finder
+### M25 · Study Group Finder ✅
 
 - Groups per course (topic, capacity, time, place or online link); browse and filter; suggestions based on overlapping free time; join requests; group page.
 - **Done when:** "find a study partner for a course" meets its M09 target.

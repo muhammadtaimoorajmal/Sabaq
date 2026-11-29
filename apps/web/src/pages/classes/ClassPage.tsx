@@ -21,6 +21,7 @@ import {
 } from '../../components/ui';
 import { errorKey } from '../../i18n';
 import { AnnouncementFeed } from '../announcements/AnnouncementFeed';
+import { GroupsList } from '../groups/GroupsList';
 import { WorkloadView } from '../workload/WorkloadView';
 import { NotFoundPage } from '../StatusPages';
 import { ClassDetailsForm } from './ClassDetailsForm';
@@ -93,7 +94,7 @@ function SettingsTab({ cls }: { cls: ClassForMember }) {
   );
 }
 
-const TABS = ['announcements', 'courses', 'workload', 'members', 'settings'] as const;
+const TABS = ['announcements', 'courses', 'workload', 'groups', 'members', 'settings'] as const;
 type TabName = (typeof TABS)[number];
 
 /** One class: invite card, then announcements, courses, members and (for managers) settings. */
@@ -169,6 +170,9 @@ export function ClassPage() {
             <p className="text-muted">{t('workload.classIntro')}</p>
             <WorkloadView scope={{ kind: 'class', classId: data.id }} timeZone={data.timeZone} />
           </div>
+        </TabPanel>
+        <TabPanel value="groups">
+          <GroupsList classes={[data]} fixedClassId={data.id} headingLevel={3} />
         </TabPanel>
         <TabPanel value="members">
           <MembersTab cls={data} />

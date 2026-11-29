@@ -52,6 +52,16 @@ Open <http://localhost:5173> and sign in with the demo student `zara.ahmed@north
 | Choose a new password | `/reset-password#token=…` | Strength meter; clear next steps for expired or incomplete links |
 | Change password | Settings | Needs the current password; signs out other devices |
 
+## Study groups
+
+| Screen | Path | Highlights |
+| --- | --- | --- |
+| Study groups | `/groups` (in the sidebar; on phones from Classes), and the **Study groups** tab of each class | Your groups first, then groups to join with room and the best fit first; filters for class, course, words and room. Each group shows when and where it meets, how many people are in it, and in words whether it fits your timetable or what it clashes with |
+| Group | `/groups/:id` | Join, ask to join with a message, or withdraw; members; for the organiser, requests to accept or decline, removing members, editing and deleting; "Add the next meeting to my planner" |
+
+- **Starting a group** suggests weekly times when the class has no lectures or labs, one tap each.
+- The meeting link of an online group is shown to its members only.
+
 ## Planner
 
 | Screen | Path | Highlights |
