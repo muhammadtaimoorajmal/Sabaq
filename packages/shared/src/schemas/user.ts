@@ -33,10 +33,31 @@ const quietHoursUpdateSchema = z
   .object({ enabled: z.boolean(), start: timeOfDaySchema, end: timeOfDaySchema })
   .partial();
 
+/** What notifications are about; each can be turned off. */
+export const NOTIFICATION_CATEGORIES = [
+  'announcements',
+  'deadlines',
+  'changes',
+  'groups',
+  'classes',
+] as const;
+export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number];
+
+const notificationTypesSchema = z.object({
+  announcements: z.boolean().default(true),
+  deadlines: z.boolean().default(true),
+  changes: z.boolean().default(true),
+  groups: z.boolean().default(true),
+  classes: z.boolean().default(true),
+});
+
 export const notificationPreferencesSchema = z.object({
   digest: z.enum(DIGEST_FREQUENCIES).default('immediate'),
   email: z.boolean().default(false),
   quietHours: quietHoursSchema.prefault({}),
+  types: notificationTypesSchema.prefault({}),
+  /** Focus mode: notifications wait until this moment. `null` when not focusing. */
+  focusUntil: isoDateTimeSchema.nullable().default(null),
 });
 
 export const preferencesSchema = z.object({
@@ -71,6 +92,16 @@ export const preferencesUpdateSchema = z
         digest: z.enum(DIGEST_FREQUENCIES),
         email: z.boolean(),
         quietHours: quietHoursUpdateSchema,
+        types: z
+          .object({
+            announcements: z.boolean(),
+            deadlines: z.boolean(),
+            changes: z.boolean(),
+            groups: z.boolean(),
+            classes: z.boolean(),
+          })
+          .partial(),
+        focusUntil: isoDateTimeSchema.nullable(),
       })
       .partial(),
   })

@@ -105,6 +105,8 @@ describe('users and preferences', () => {
         digest: 'immediate',
         email: false,
         quietHours: { enabled: false, start: '22:00', end: '07:00' },
+        types: { announcements: true, deadlines: true, changes: true, groups: true, classes: true },
+        focusUntil: null,
       },
     });
   });

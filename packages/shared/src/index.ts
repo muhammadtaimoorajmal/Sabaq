@@ -18,6 +18,7 @@ export * from './schemas/user.js';
 export * from './domain/agenda.js';
 export * from './domain/announcements.js';
 export * from './domain/join-code.js';
+export * from './domain/notifications.js';
 export * from './domain/paste.js';
 export * from './domain/planner.js';
 export * from './domain/permissions.js';

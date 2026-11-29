@@ -10,6 +10,7 @@ export function mergePreferences(base: Preferences, update: PreferencesUpdate): 
       ...base.notifications,
       ...notifications,
       quietHours: { ...base.notifications.quietHours, ...notifications?.quietHours },
+      types: { ...base.notifications.types, ...notifications?.types },
     },
   };
 }
