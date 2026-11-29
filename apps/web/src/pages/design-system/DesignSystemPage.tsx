@@ -53,8 +53,8 @@ import {
   TabPanel,
   Tabs,
   Textarea,
-} from '../components/ui';
-import { PreferencesPanel } from '../preferences/PreferencesPanel';
+} from '../../components/ui';
+import { PreferencesPanel } from '../../preferences/PreferencesPanel';
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (

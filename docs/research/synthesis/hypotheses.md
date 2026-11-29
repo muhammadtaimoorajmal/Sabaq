@@ -22,7 +22,7 @@ Each hypothesis from the [research plan](../research-plan.md#3-hypotheses) is de
 | Not supported | Contradicts or absent | **Rejected** |
 | Insufficient data | Any | **Open:** decided by qualitative evidence alone, marked as weaker |
 
-A rejected hypothesis is a result, not a failure: the matching feature is redesigned or dropped, and the change is recorded in the [design rationale](../../design-rationale/README.md).
+A rejected hypothesis is a result, not a failure: the matching feature is redesigned or dropped, and the change is recorded in the [design rationale](../../decisions/README.md).
 
 ## Evidence per hypothesis
 

@@ -23,7 +23,7 @@ import { errorKey } from '../../i18n';
 import { AnnouncementFeed } from '../announcements/AnnouncementFeed';
 import { GroupsList } from '../groups/GroupsList';
 import { WorkloadView } from '../workload/WorkloadView';
-import { NotFoundPage } from '../StatusPages';
+import { NotFoundPage } from '../status/StatusPages';
 import { ClassDetailsForm } from './ClassDetailsForm';
 import { CoursesTab } from './CoursesTab';
 import { allowed, classSubtitle } from './helpers';

@@ -8,7 +8,7 @@ Closes #
 
 ## Why
 
-<!-- The user need, research finding, usability issue or design principle behind this change. Link design-rationale records if any. -->
+<!-- The user need, research finding, usability issue or design principle behind this change. Link decision records (docs/decisions) if any. -->
 
 ## How it was verified
 

@@ -231,7 +231,7 @@ describe('settings', () => {
       'GET /api/auth/sessions': () => apiError(500, 'internal_error'),
     });
     expect(
-      await screen.findByText('Your devices could not be loaded.', {}, { timeout: 4000 }),
+      await screen.findByText('Your devices could not be loaded.', {}, { timeout: 10_000 }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });

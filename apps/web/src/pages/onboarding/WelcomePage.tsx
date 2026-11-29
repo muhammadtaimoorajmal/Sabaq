@@ -12,7 +12,7 @@ import { AvatarPicker } from '../account/AvatarPicker';
 import { ProfileForm } from '../account/ProfileForm';
 import { linkClass } from '../auth/parts';
 import { JoinCodeForm } from '../classes/JoinClassPage';
-import { greetingName } from '../TodayPage';
+import { greetingName } from '../today/TodayPage';
 
 export const WELCOME_STEPS = ['profile', 'display', 'class'] as const;
 type Step = (typeof WELCOME_STEPS)[number];

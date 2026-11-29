@@ -1,9 +1,9 @@
 import type { PreferencesUpdate } from '@sabaq/shared';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { SkipLink } from '../components/ui';
+import { SkipLink } from '../../components/ui';
 import { DesignSystemPage } from './DesignSystemPage';
-import { accessibilityViolations, renderWithProviders } from '../test/render';
+import { accessibilityViolations, renderWithProviders } from '../../test/render';
 
 function Page() {
   return (

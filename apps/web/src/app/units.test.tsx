@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { relativeTime } from '../lib/dates';
 import { safeNext } from '../pages/auth/SignInPage';
-import { greetingName, partOfDay } from '../pages/TodayPage';
+import { greetingName, partOfDay } from '../pages/today/TodayPage';
 import { AppErrorBoundary } from './App';
 
 describe('safeNext', () => {

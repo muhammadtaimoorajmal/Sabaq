@@ -4,7 +4,7 @@ Thank you for helping make Sabaq better. This guide explains how to contribute; 
 
 ## Ground rules
 
-1. **Users first.** Every interface change should be justified by user research, a usability finding or an established design principle. Record significant decisions in [`docs/design-rationale/`](docs/design-rationale/README.md).
+1. **Users first.** Every interface change should be justified by user research, a usability finding or an established design principle. Record significant decisions in [`docs/decisions/`](docs/decisions/README.md).
 2. **Accessibility is not optional.** Every screen must work with a keyboard alone, with a screen reader, at 200% zoom, in dark and high-contrast themes, and in right-to-left languages.
 3. **Documentation tells the truth.** Describe what exists, not what is planned.
 4. **Research data stays anonymous.** Participants are referred to as P1, P2 and so on. Never commit names, student IDs, contact details or recordings.

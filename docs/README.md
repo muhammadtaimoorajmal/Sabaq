@@ -10,7 +10,7 @@ Sabaq is designed with its users, and the design process is documented here alon
 | [guides/](guides/mongodb-atlas.md) | Setup guides: [MongoDB Atlas](guides/mongodb-atlas.md), [e-mail with Brevo](guides/email-brevo.md) |
 | [research/](research/README.md) | User research: plan, instruments, anonymized data and synthesis |
 | [design/](design/README.md) | Personas, task analysis, concepts, information architecture and wireframes |
-| [design-rationale/](design-rationale/README.md) | Records explaining every significant design decision |
+| [decisions/](decisions/README.md) | Records explaining every significant design decision |
 | [testing/](testing/README.md) | Usability test plans and reports, accessibility audits and benchmarks |
 | [design-system/](design-system/README.md) | Tokens, themes, personalization, components and their accessibility evidence |
 

@@ -169,7 +169,20 @@ src/
 ├── auth/             The session: restore, sign in, sign out
 ├── components/ui/    The component library (see docs/design-system)
 ├── i18n/             Translations (English, Urdu) and setup
-├── pages/            Screens
+├── pages/            Screens, one folder per feature:
+│   ├── account/          Settings, profile, photo, password, data export
+│   ├── agenda/           Timeline, task items, personal task editor
+│   ├── announcements/    Inbox, feed, composer, paste-to-structure, receipts
+│   ├── auth/             Sign in, sign up, password recovery, e-mail confirmation
+│   ├── classes/          Classes, join, create, a class with its tabs
+│   ├── design-system/    The living style guide
+│   ├── groups/           Study groups and a group's page
+│   ├── onboarding/       Welcome steps
+│   ├── planner/          The weekly planner
+│   ├── status/           Not found and error pages
+│   ├── tasks/            A task's page and the Submission Checker
+│   ├── today/            The home page
+│   └── workload/         Workload calendar, table and the due-date advice
 ├── preferences/      Display preferences: storage, system settings, the settings panel
 ├── styles/           Design tokens and themes (index.css), contrast tests
 ├── lib/              Small utilities

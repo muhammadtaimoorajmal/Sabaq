@@ -1,5 +1,5 @@
 import type { RouteObject } from 'react-router';
-import { ErrorPage, NotFoundPage } from '../pages/StatusPages';
+import { ErrorPage, NotFoundPage } from '../pages/status/StatusPages';
 import { PublicLayout, RequireAuth } from './shell/layouts';
 import { RootLayout, type RouteHandle } from './shell/RootLayout';
 
@@ -59,7 +59,9 @@ export const routes: RouteObject[] = [
         path: 'design-system',
         handle: handle('nav.designSystem'),
         lazy: () =>
-          import('../pages/DesignSystemPage').then((m) => ({ Component: m.DesignSystemPage })),
+          import('../pages/design-system/DesignSystemPage').then((m) => ({
+            Component: m.DesignSystemPage,
+          })),
       },
       {
         element: <RequireAuth />,
@@ -67,7 +69,8 @@ export const routes: RouteObject[] = [
           {
             index: true,
             handle: handle('nav.today'),
-            lazy: () => import('../pages/TodayPage').then((m) => ({ Component: m.TodayPage })),
+            lazy: () =>
+              import('../pages/today/TodayPage').then((m) => ({ Component: m.TodayPage })),
           },
           {
             path: 'timeline',
@@ -152,7 +155,7 @@ export const routes: RouteObject[] = [
             path: 'settings',
             handle: handle('nav.settings'),
             lazy: () =>
-              import('../pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })),
+              import('../pages/account/SettingsPage').then((m) => ({ Component: m.SettingsPage })),
           },
         ],
       },

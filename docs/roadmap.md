@@ -37,7 +37,7 @@ For the product itself, see the [vision](vision.md).
 
 - **Goal:** Everything needed to run rigorous user research with real students, class representatives and instructors.
 - **Depends on:** M01.
-- **Deliverables** in `docs/research/`: research plan (questions, hypotheses, participants, methods, ethics); interview guides for students and for instructors and class reps; contextual-inquiry observation guide; survey ready for any online form tool; consent and anonymization procedure; note-taking and data templates. In `docs/design-rationale/`: the record template and DR-001 (platform choice).
+- **Deliverables** in `docs/research/`: research plan (questions, hypotheses, participants, methods, ethics); interview guides for students and for instructors and class reps; contextual-inquiry observation guide; survey ready for any online form tool; consent and anonymization procedure; note-taking and data templates. In `docs/decisions/`: the record template and DR-001 (platform choice).
 - **Done when:** every research question is covered by at least two methods and every instrument maps to a hypothesis.
 - **Requires:** 5–7 interviews, 2–3 observation sessions and 30+ survey responses with real participants (runs in parallel with M03–M07).
 

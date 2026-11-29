@@ -1,6 +1,6 @@
 import mongoose, { type Connection } from 'mongoose';
 import type { Logger } from 'pino';
-import type { HealthCheck } from '../routes/health.js';
+import type { HealthCheck } from '../system/health.js';
 import { ALL_MODELS } from './models/index.js';
 
 // Filters on fields the schema does not define are dropped instead of reaching the database.

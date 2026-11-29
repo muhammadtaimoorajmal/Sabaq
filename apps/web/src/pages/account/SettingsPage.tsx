@@ -4,8 +4,8 @@ import { Laptop, LogOut } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { api, ApiRequestError } from '../api/client';
-import { useAuth, useCurrentUser } from '../auth/AuthProvider';
+import { api, ApiRequestError } from '../../api/client';
+import { useAuth, useCurrentUser } from '../../auth/AuthProvider';
 import {
   Alert,
   Badge,
@@ -16,15 +16,15 @@ import {
   DialogContent,
   DialogTrigger,
   Skeleton,
-} from '../components/ui';
-import { errorKey } from '../i18n';
-import { relativeTime } from '../lib/dates';
-import { PreferencesPanel } from '../preferences/PreferencesPanel';
-import { AccountDataCard } from './account/AccountDataCard';
-import { AvatarPicker } from './account/AvatarPicker';
-import { NotificationSettings } from './account/NotificationSettings';
-import { ProfileForm } from './account/ProfileForm';
-import { RegionalSettings } from './account/RegionalSettings';
+} from '../../components/ui';
+import { errorKey } from '../../i18n';
+import { relativeTime } from '../../lib/dates';
+import { PreferencesPanel } from '../../preferences/PreferencesPanel';
+import { AccountDataCard } from './AccountDataCard';
+import { AvatarPicker } from './AvatarPicker';
+import { NotificationSettings } from './NotificationSettings';
+import { ProfileForm } from './ProfileForm';
+import { RegionalSettings } from './RegionalSettings';
 import { ChangePasswordCard } from './ChangePasswordCard';
 
 function Devices() {

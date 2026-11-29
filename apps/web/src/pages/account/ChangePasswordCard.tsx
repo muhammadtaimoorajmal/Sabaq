@@ -2,13 +2,13 @@ import { changePasswordInputSchema } from '@sabaq/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { api, ApiRequestError } from '../api/client';
-import { useCurrentUser } from '../auth/AuthProvider';
-import { PasswordStrengthMeter } from '../auth/PasswordStrengthMeter';
-import { serverErrors, validate } from '../auth/validation';
-import { Alert, Button, Card, ErrorSummary, Field, PasswordInput } from '../components/ui';
-import { errorKey } from '../i18n';
-import { useForm } from '../lib/useForm';
+import { api, ApiRequestError } from '../../api/client';
+import { useCurrentUser } from '../../auth/AuthProvider';
+import { PasswordStrengthMeter } from '../../auth/PasswordStrengthMeter';
+import { serverErrors, validate } from '../../auth/validation';
+import { Alert, Button, Card, ErrorSummary, Field, PasswordInput } from '../../components/ui';
+import { errorKey } from '../../i18n';
+import { useForm } from '../../lib/useForm';
 
 /** Change the password with the current one; other devices are signed out. */
 export function ChangePasswordCard() {

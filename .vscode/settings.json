@@ -8,5 +8,18 @@
     "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
   },
   "typescript.tsdk": "node_modules/typescript/lib",
-  "files.eol": "\n"
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/coverage": true,
+    "**/test-results": true,
+    "**/playwright-report": true,
+    "**/.lighthouseci": true
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/coverage": true,
+    "**/test-results": true,
+    "**/playwright-report": true,
+    "package-lock.json": true
+  }
 }

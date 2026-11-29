@@ -1,6 +1,6 @@
 import express from 'express';
 import { describe, expect, it, vi } from 'vitest';
-import { runCheck } from './routes/health.js';
+import { runCheck } from './system/health.js';
 import { startServer } from './server.js';
 import { memoryLogger } from './test/helpers.js';
 

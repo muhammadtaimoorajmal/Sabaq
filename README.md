@@ -97,8 +97,12 @@ Sabaq/
 │   └── api/          Express backend
 ├── packages/
 │   └── shared/       Types, validation schemas and domain logic
+├── e2e/              End-to-end, accessibility and Lighthouse tests (Playwright)
+├── scripts/          Repository checks (links, secrets, research evidence) and survey analysis
 ├── docs/             Vision, roadmap, research, design, decisions, testing
-└── .github/          Workflows and templates
+├── .github/          Workflows, issue and pull request templates, Dependabot
+├── .husky/           Git hooks: formatting and linting before each commit, commit messages
+└── .vscode/          Recommended editor settings and extensions
 ```
 
 ## Getting started

@@ -2,8 +2,8 @@ import { Compass, RefreshCw, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
-import { ApiRequestError } from '../api/client';
-import { Button } from '../components/ui';
+import { ApiRequestError } from '../../api/client';
+import { Button } from '../../components/ui';
 
 function StatusLayout({
   icon,

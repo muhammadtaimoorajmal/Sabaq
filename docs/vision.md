@@ -155,7 +155,7 @@ Sabaq/
 │   ├── roadmap.md        the 30-milestone build plan
 │   ├── research/         user research: plan, instruments, anonymized findings
 │   ├── design/           personas, task analysis, concepts, information architecture, wireframes
-│   ├── design-rationale/ decision records
+│   ├── decisions/ decision records
 │   ├── testing/          usability test plans, reports, accessibility audits, benchmarks
 │   └── design-system/    visual language and style guide
 └── .github/              CI workflows and templates

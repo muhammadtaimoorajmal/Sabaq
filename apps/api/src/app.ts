@@ -27,8 +27,8 @@ import { errorHandler, notFound } from './middleware/errors.js';
 import { httpLogger, isHealthRequest } from './middleware/http-logger.js';
 import { REQUEST_ID_HEADER } from './middleware/request-id.js';
 import type { Mailer } from './mail/mailer.js';
-import { devRouter } from './routes/dev.js';
-import { healthRouter, type HealthCheck } from './routes/health.js';
+import { devRouter } from './system/dev.js';
+import { healthRouter, type HealthCheck } from './system/health.js';
 
 export interface AppDependencies {
   config: Config;

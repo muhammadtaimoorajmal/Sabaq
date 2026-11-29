@@ -230,15 +230,15 @@ src/
 ├── announcements/    Structured announcements, receipts and the unread feed
 ├── auth/             Sign-in, sessions, tokens, e-mail verification, passwords
 ├── classes/          Classes, memberships, roles and courses
+├── groups/           Study groups, join requests and membership
+├── planner/          Study slots
 ├── tasks/            The agenda, personal tasks and completion
 ├── workload/         Daily load for a person or a class
-├── planner/          Study slots
-├── groups/           Study groups, join requests and membership
+├── system/           Health and readiness checks; the development mailbox
 ├── db/               Connection, models, demo data
 ├── mail/             E-mail delivery and templates
 ├── cli/              Command-line tools (seed)
 ├── lib/              Errors, logger, input validation, password hashing
 ├── middleware/       Request IDs, request logging, error handling
-├── routes/           One router per feature
 └── test/             Test helpers
 ```

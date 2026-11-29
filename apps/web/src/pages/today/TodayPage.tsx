@@ -10,10 +10,10 @@ import {
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { useCompleteOnboarding } from '../api/account';
-import { useAgenda } from '../api/agenda';
-import { useClasses } from '../api/classes';
-import { useCurrentUser } from '../auth/AuthProvider';
+import { useCompleteOnboarding } from '../../api/account';
+import { useAgenda } from '../../api/agenda';
+import { useClasses } from '../../api/classes';
+import { useCurrentUser } from '../../auth/AuthProvider';
 import {
   Alert,
   Button,
@@ -22,14 +22,14 @@ import {
   CourseTag,
   EmptyState,
   Skeleton,
-} from '../components/ui';
-import { todayKey, useNow } from '../lib/calendar';
-import { formatWhen, relativeTime } from '../lib/dates';
-import { SessionItem, TaskItem, useToggleDone } from './agenda/AgendaItems';
-import { useTaskEditor } from './agenda/TaskSheet';
-import type { DisplaySettings } from './announcements/meta';
-import { ClassActions } from './classes/ClassesPage';
-import { PlannedToday } from './planner/PlannedToday';
+} from '../../components/ui';
+import { todayKey, useNow } from '../../lib/calendar';
+import { formatWhen, relativeTime } from '../../lib/dates';
+import { SessionItem, TaskItem, useToggleDone } from '../agenda/AgendaItems';
+import { useTaskEditor } from '../agenda/TaskSheet';
+import type { DisplaySettings } from '../announcements/meta';
+import { ClassActions } from '../classes/ClassesPage';
+import { PlannedToday } from '../planner/PlannedToday';
 
 /** The part of the day in the person's own time zone. */
 export function partOfDay(now: Date, timeZone: string): 'morning' | 'afternoon' | 'evening' {
