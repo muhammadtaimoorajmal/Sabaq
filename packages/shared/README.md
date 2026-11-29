@@ -33,6 +33,7 @@ Everything here is **pure**: no network, no database, no browser APIs. Domain lo
 | --- | --- |
 | `submission` | **Submission Checker**: compares a file's name, extension, real content, size and timing with a task's rules, explains why a name is wrong (spaces, separators, a doubled extension, a "(1)" copy suffix) and returns the exact file name to use; fills the student's details into a naming pattern and reads the task number from its title |
 | `file-kind` | Recognizes what a file really is from its first bytes (PDF, Word, Excel, PowerPoint, OpenDocument, ZIP, older Office, images, archives, plain text), so a renamed file is caught |
+| `study-groups` | How well a group's weekly meetings fit someone's commitments (share of free time and the clashes), ranking groups to join, and suggesting weekly meeting times free of every class session |
 | `planner` | Placing study slots on a day's grid, moving them by days and minutes and resizing them in quarter-hour steps (keeping the clock time across clock changes), clashes, and planned time per task |
 | `workload` | Daily workload per calendar day, load levels, and **deadline-clash assessment** with lighter-day suggestions |
 | `urgency` | Overdue / today / tomorrow / next 7 days / later, judged in the class's time zone |
