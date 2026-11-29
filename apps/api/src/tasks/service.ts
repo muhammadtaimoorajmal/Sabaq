@@ -25,6 +25,7 @@ import {
   UserModel,
 } from '../db/models/index.js';
 import { AppError } from '../lib/errors.js';
+import { NotificationService } from '../notifications/service.js';
 
 type TaskDocument = HydratedDocument<TaskRecord>;
 
@@ -69,8 +70,14 @@ export function serializeRule(rule: SubmissionRuleRecord | null): SubmissionRule
 export class TaskService {
   private readonly now: () => Date;
 
-  constructor({ now = () => new Date() }: { now?: () => Date } = {}) {
+  private readonly notifications: NotificationService;
+
+  constructor({
+    now = () => new Date(),
+    notifications = new NotificationService({ now }),
+  }: { now?: () => Date; notifications?: NotificationService } = {}) {
     this.now = now;
+    this.notifications = notifications;
   }
 
   async agenda(userId: string, { from, to }: AgendaQuery): Promise<Agenda> {
@@ -240,6 +247,7 @@ export class TaskService {
     }
     task.set({ submissionRule: rule });
     await task.save();
+    await this.notifyClass(userId, task, context.course);
     return this.serialize(task, context);
   }
 
@@ -255,6 +263,7 @@ export class TaskService {
       }),
     });
     await task.save();
+    await this.notifyClass(userId, task, course);
     return this.serialize(task, { ...context, course });
   }
 
@@ -283,6 +292,21 @@ export class TaskService {
   }
 
   // ---- Internals --------------------------------------------------------------------------
+
+  /** Tells everyone else in the class that a class task changed (personal tasks stay quiet). */
+  private async notifyClass(userId: string, task: TaskDocument, course: CourseSummary | null) {
+    if (!task.classId) return;
+    const others = await MembershipModel.find(
+      { classId: task.classId, userId: { $ne: new Types.ObjectId(userId) } },
+      { userId: 1 },
+    ).lean();
+    await this.notifications.send(
+      others.map((membership) => membership.userId),
+      'task.changed',
+      { taskId: String(task._id), title: task.title, course: course?.code ?? null },
+      `/tasks/${String(task._id)}`,
+    );
+  }
 
   private async classesOf(userId: string) {
     const memberships = await MembershipModel.find({ userId });

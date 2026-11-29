@@ -9,6 +9,8 @@ import { databaseHealthCheck } from './db/connection.js';
 import { setUpDatabase } from './db/setup.js';
 import { createLogger } from './lib/logger.js';
 import { createMailer } from './mail/mailer.js';
+import { startDigestJob } from './notifications/jobs.js';
+import { NotificationService } from './notifications/service.js';
 import { startServer } from './server.js';
 
 function readConfig(): Config {
@@ -30,7 +32,16 @@ try {
   const onShutdown = await setUpDatabase(config, logger);
   const mailer = createMailer(config, logger);
   const app = createApp({ config, logger, mailer, healthChecks: [databaseHealthCheck] });
-  const running = await startServer({ app, config, logger, onShutdown });
+  const stopDigests = startDigestJob({
+    service: new NotificationService({ mailer, logger, appUrl: config.appUrl }),
+    logger,
+  });
+  const running = await startServer({
+    app,
+    config,
+    logger,
+    onShutdown: [async () => stopDigests(), ...onShutdown],
+  });
   logger.info({ env: config.env, url: running.url }, `Sabaq API listening on ${running.url}`);
 
   const stop = (reason: string, exitCode: number) => {

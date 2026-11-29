@@ -2,7 +2,6 @@ import {
   can,
   type CreateStudyGroupInput,
   type DecideJoinRequestInput,
-  deliveryTime,
   groupFit,
   type JoinRequest,
   type JoinStudyGroupInput,
@@ -20,12 +19,12 @@ import {
   CourseModel,
   JoinRequestModel,
   MembershipModel,
-  NotificationModel,
   StudyGroupModel,
   type StudyGroupRecord,
   UserModel,
 } from '../db/models/index.js';
 import { AppError } from '../lib/errors.js';
+import { NotificationService } from '../notifications/service.js';
 
 type GroupDocument = HydratedDocument<StudyGroupRecord>;
 
@@ -45,12 +44,17 @@ function placeOf(input: CreateStudyGroupInput['place']) {
 /** Study groups: formed by students of a class around one of its courses. */
 export class GroupService {
   private readonly now: () => Date;
+  private readonly notifications: NotificationService;
 
   constructor(
     private readonly classes: ClassService,
-    { now = () => new Date() }: { now?: () => Date } = {},
+    {
+      now = () => new Date(),
+      notifications = new NotificationService({ now }),
+    }: { now?: () => Date; notifications?: NotificationService } = {},
   ) {
     this.now = now;
+    this.notifications = notifications;
   }
 
   /** Every group of a class (optionally one course), best fit first. */
@@ -277,20 +281,12 @@ export class GroupService {
     group: GroupDocument,
     params: Record<string, string>,
   ) {
-    const user = await UserModel.findById(recipient, { preferences: 1 });
-    if (!user) return;
-    await NotificationModel.create({
-      userId: recipient,
+    await this.notifications.send(
+      [recipient],
       type,
-      params: { group: group.name, ...params },
-      link: groupLink(String(group._id)),
-      deliverAt: deliveryTime(
-        this.now(),
-        user.preferences.notifications.quietHours,
-        user.preferences.timeZone,
-      ),
-      readAt: null,
-    });
+      { group: group.name, ...params },
+      groupLink(String(group._id)),
+    );
   }
 
   private async detail(userId: string, group: GroupDocument): Promise<StudyGroupDetail> {

@@ -7,7 +7,6 @@ import {
   canManageItem,
   changedAnnouncementFields,
   type CreateAnnouncementInput,
-  deliveryTime,
   type EditableAnnouncementField,
   isImportantChange,
   type MembershipRole,
@@ -32,6 +31,7 @@ import {
   UserModel,
 } from '../db/models/index.js';
 import { AppError } from '../lib/errors.js';
+import { NotificationService } from '../notifications/service.js';
 
 type AnnouncementDocument = HydratedDocument<AnnouncementRecord>;
 
@@ -66,9 +66,20 @@ export class AnnouncementService {
   private readonly logger: Logger;
   private readonly now: () => Date;
 
-  constructor({ logger, now = () => new Date() }: { logger: Logger; now?: () => Date }) {
+  private readonly notifications: NotificationService;
+
+  constructor({
+    logger,
+    now = () => new Date(),
+    notifications = new NotificationService({ now }),
+  }: {
+    logger: Logger;
+    now?: () => Date;
+    notifications?: NotificationService;
+  }) {
     this.logger = logger;
     this.now = now;
+    this.notifications = notifications;
   }
 
   // ---- Reading ----------------------------------------------------------------------------
@@ -413,7 +424,7 @@ export class AnnouncementService {
     if (!exists) throw invalid('courseId', 'not_found', 'This course is not part of the class.');
   }
 
-  /** Notifies every other member, holding notifications back during their quiet hours. */
+  /** Notifies every other member; each is reached when their settings allow. */
   private async notifyMembers(
     access: ClassAccess,
     announcement: AnnouncementDocument,
@@ -423,30 +434,15 @@ export class AnnouncementService {
       { classId: announcement.classId, userId: { $ne: new Types.ObjectId(access.userId) } },
       { userId: 1 },
     ).lean();
-    const users = await UserModel.find(
-      { _id: { $in: memberships.map((membership) => membership.userId) } },
-      { preferences: 1 },
-    ).lean();
-    const now = this.now();
-    const link = announcementLink(String(announcement.classId), String(announcement._id));
-    if (users.length === 0) return;
-    await NotificationModel.insertMany(
-      users.map((user) => ({
-        userId: user._id,
-        type,
-        params: {
-          title: announcement.title,
-          kind: announcement.type,
-          className: access.classDoc.name,
-        },
-        link,
-        deliverAt: deliveryTime(
-          now,
-          user.preferences.notifications.quietHours,
-          user.preferences.timeZone,
-        ),
-        readAt: null,
-      })),
+    await this.notifications.send(
+      memberships.map((membership) => membership.userId),
+      type,
+      {
+        title: announcement.title,
+        kind: announcement.type,
+        className: access.classDoc.name,
+      },
+      announcementLink(String(announcement.classId), String(announcement._id)),
     );
   }
 

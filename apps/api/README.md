@@ -127,6 +127,16 @@ Members are notified of new posts and important changes. A notification created 
 | `POST /api/groups/:id/requests/:requestId` | The organiser accepts (the person is notified) or declines a request |
 | `DELETE /api/groups/:id/membership`, `DELETE /api/groups/:id/members/:userId` | Leave (when the organiser leaves, the longest-standing member takes over; the last member leaving ends the group); the organiser removes a member |
 
+### Notifications (`/api/notifications`)
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/notifications` (`before`, `limit`) | Delivered notifications, newest first, in pages. Each is a type with parameters (rendered in the reader's language) and a link to its source |
+| `GET /api/notifications/unread` | How many delivered notifications are unread |
+| `POST /api/notifications/read` | Mark the given `ids`, or all, as read |
+
+Every notification goes through one service: it is created only for people who want that kind (announcements, deadlines, changes, groups, classes), and delivered only after their focus mode ends, at their digest time (hourly or 18:00), and never during their quiet hours. Triggers: new and changed announcements, deadlines within a day (once per task, created when people look, so no background clock is needed), changes to class tasks and their submission rules, study group requests and answers, and role changes. People who turn on e-mail updates get one digest e-mail for their new notifications, sent hourly outside their quiet hours and focus mode.
+
 ### Your account (`/api/account`)
 
 Every route needs a session and acts on the signed-in person only.
@@ -231,6 +241,7 @@ src/
 ├── auth/             Sign-in, sessions, tokens, e-mail verification, passwords
 ├── classes/          Classes, memberships, roles and courses
 ├── groups/           Study groups, join requests and membership
+├── notifications/    Delivery rules, the notification center, reminders and e-mail digests
 ├── planner/          Study slots
 ├── tasks/            The agenda, personal tasks and completion
 ├── workload/         Daily load for a person or a class

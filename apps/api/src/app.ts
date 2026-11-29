@@ -18,6 +18,8 @@ import { AppError } from './lib/errors.js';
 import { tasksRouter } from './tasks/routes.js';
 import { classGroupsRouter, groupsRouter } from './groups/routes.js';
 import { GroupService } from './groups/service.js';
+import { notificationsRouter } from './notifications/routes.js';
+import { NotificationService } from './notifications/service.js';
 import { plannerRouter } from './planner/routes.js';
 import { PlannerService } from './planner/service.js';
 import { TaskService } from './tasks/service.js';
@@ -103,8 +105,9 @@ export function createApp({
   const auth = new AuthService({ config, mailer, logger, now });
   app.use('/api/auth', authRouter({ service: auth, config, now }));
   const authenticated = requireAuth({ service: auth, secret: config.auth.jwtSecret, now });
-  const classes = new ClassService();
-  const announcements = new AnnouncementService({ logger, now });
+  const notifications = new NotificationService({ now, mailer, logger, appUrl: config.appUrl });
+  const classes = new ClassService({ notifications });
+  const announcements = new AnnouncementService({ logger, now, notifications });
   // Mounted before the classes router, which answers every other /api/classes path.
   app.use(
     '/api/classes/:classId/announcements',
@@ -115,14 +118,15 @@ export function createApp({
     '/api/classes/:classId/workload',
     classWorkloadRouter({ service: workload, authenticated }),
   );
-  const groups = new GroupService(classes, { now });
+  const groups = new GroupService(classes, { now, notifications });
   app.use('/api/classes/:classId/groups', classGroupsRouter({ service: groups, authenticated }));
   app.use('/api/classes', classesRouter({ service: classes, authenticated }));
   app.use('/api/groups', groupsRouter({ service: groups, authenticated }));
   app.use('/api/workload', workloadRouter({ service: workload, authenticated }));
+  app.use('/api/notifications', notificationsRouter({ service: notifications, authenticated }));
   app.use('/api/planner', plannerRouter({ service: new PlannerService(), authenticated }));
   app.use('/api/announcements', announcementFeedRouter({ service: announcements, authenticated }));
-  app.use('/api', tasksRouter({ service: new TaskService({ now }), authenticated }));
+  app.use('/api', tasksRouter({ service: new TaskService({ now, notifications }), authenticated }));
   const account = new AccountService({ logger, now });
   app.use('/api/account', accountRouter({ service: account, authenticated, config }));
   app.use('/api/users', usersRouter({ service: account }));

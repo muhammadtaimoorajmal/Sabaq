@@ -7,6 +7,8 @@ import {
   AnnouncementReceiptModel,
   ClassModel,
   MembershipModel,
+  NotificationModel,
+  StudyGroupModel,
   TaskCompletionModel,
   TaskModel,
   UserModel,
@@ -88,6 +90,34 @@ describe('seedDemoData', () => {
     const seen = await AnnouncementReceiptModel.countDocuments({ userId: student._id });
     expect(seen).toBeLessThan(await AnnouncementModel.countDocuments());
     expect(await AnnouncementModel.countDocuments({ 'edits.0': { $exists: true } })).toBe(1);
+  });
+});
+
+describe('demo notifications', () => {
+  it('each open a page the app has, about something that exists', async () => {
+    await seedDemoData({ passwordHash: 'hash', now: NOW });
+    const id = String.raw`([a-f\d]{24})`;
+    const routes = [
+      new RegExp(String.raw`^/classes/${id}\?tab=announcements&announcement=${id}$`),
+      new RegExp(`^/classes/${id}$`),
+      new RegExp(`^/tasks/${id}$`),
+      new RegExp(`^/groups/${id}$`),
+    ];
+    const notifications = await NotificationModel.find().lean();
+    expect(notifications.length).toBeGreaterThan(3);
+    for (const { link } of notifications) {
+      const match = routes.map((route) => route.exec(link)).find(Boolean);
+      expect(match, link).toBeTruthy();
+      const [, first, second] = match as RegExpExecArray;
+      const target = link.startsWith('/tasks/')
+        ? await TaskModel.exists({ _id: first })
+        : link.startsWith('/groups/')
+          ? await StudyGroupModel.exists({ _id: first })
+          : second
+            ? await AnnouncementModel.exists({ _id: second, classId: first })
+            : await ClassModel.exists({ _id: first });
+      expect(target, link).toBeTruthy();
+    }
   });
 });
 

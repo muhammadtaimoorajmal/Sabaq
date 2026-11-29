@@ -395,7 +395,9 @@ export async function seedDemoData({
 
   // Notifications for the demo student -----------------------------------------------------
   const venueChange = announcements.find((item) => item.type === 'venue_change')?._id as Id;
-  const announcementLink = (id: Id) => `/classes/${String(classId)}/announcements/${String(id)}`;
+  // The same address the app opens for an announcement (see the announcements service).
+  const announcementLink = (id: Id) =>
+    `/classes/${String(classId)}?tab=announcements&announcement=${String(id)}`;
   const notification = (
     type: NotificationRecord['type'],
     params: NotificationRecord['params'],
@@ -421,7 +423,11 @@ export async function seedDemoData({
     ),
     notification(
       'task.due_soon',
-      { title: 'Lab 10: Normalization exercises', course: 'CS-363' },
+      {
+        taskId: String(taskIds.get('db-lab-10')),
+        title: 'Lab 10: Normalization exercises',
+        course: 'CS-363',
+      },
       `/tasks/${String(taskIds.get('db-lab-10'))}`,
       past(at(0, '09:00')),
       false,
@@ -429,7 +435,7 @@ export async function seedDemoData({
     notification(
       'study_group.join_requested',
       { name: 'Noor Fatima', group: 'Heuristic Hunters' },
-      `/study-groups/${String(hciGroup)}`,
+      `/groups/${String(hciGroup)}`,
       requested,
       false,
     ),

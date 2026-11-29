@@ -24,6 +24,7 @@ import {
   UserModel,
 } from '../db/models/index.js';
 import { AppError } from '../lib/errors.js';
+import { NotificationService } from '../notifications/service.js';
 
 const MANAGER_ROLES: readonly MembershipRole[] = ['instructor', 'class_rep'];
 const ROLE_ORDER: Record<MembershipRole, number> = { instructor: 0, class_rep: 1, student: 2 };
@@ -76,6 +77,14 @@ function serializeCourse(course: HydratedDocument<CourseRecord>): Course {
 
 /** Classes, memberships and courses, with every permission rule in one place. */
 export class ClassService {
+  private readonly notifications: NotificationService;
+
+  constructor({
+    notifications = new NotificationService(),
+  }: { notifications?: NotificationService } = {}) {
+    this.notifications = notifications;
+  }
+
   // ---- Access -----------------------------------------------------------------------------
 
   /** Resolves a class for a person; non-members (other than admins) cannot tell it exists. */
@@ -316,6 +325,12 @@ export class ClassService {
     if (!MANAGER_ROLES.includes(role)) await this.assertNotLastManager(access, membership);
     membership.role = role;
     await membership.save();
+    await this.notifications.send(
+      [membership.userId],
+      'class.role_changed',
+      { className: access.classDoc.name, role },
+      `/classes/${String(access.classDoc._id)}`,
+    );
     return this.members(access);
   }
 
