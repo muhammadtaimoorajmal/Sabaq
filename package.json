@@ -37,7 +37,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "build": "npm run build --workspaces --if-present",
-    "check": "npm run format:check && npm run lint && npm run lint:md && npm run lint:links && npm run lint:progress && npm run lint:research && npm run lint:secrets && npm run typecheck && npm run test && npm run build",
+    "size": "node scripts/check-bundle.mjs",
+    "check": "npm run format:check && npm run lint && npm run lint:md && npm run lint:links && npm run lint:progress && npm run lint:research && npm run lint:secrets && npm run typecheck && npm run test && npm run build && npm run size",
     "research:survey": "node scripts/research/analyze-survey.mjs",
     "prepare": "husky"
   },
