@@ -45,6 +45,8 @@ export interface UserRecord extends Timestamps {
   /** Sign-in is refused until this time after too many failures. */
   lockedUntil: Date | null;
   passwordChangedAt: Date | null;
+  /** Set by an admin: the account cannot sign in until it is lifted. */
+  suspendedAt: Date | null;
 }
 
 /** A small square photo, resized in the browser before upload. */
@@ -117,6 +119,7 @@ const userSchema = new Schema<UserRecord>(
     failedLoginCount: { type: Number, min: 0, default: 0 },
     lockedUntil: { type: Date, default: null },
     passwordChangedAt: { type: Date, default: null },
+    suspendedAt: { type: Date, default: null },
   },
   baseOptions('users'),
 );

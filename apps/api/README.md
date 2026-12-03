@@ -152,6 +152,18 @@ Every notification goes through one service: it is created only for people who w
 | `DELETE /api/account/calendar` | Turn export off |
 | `GET /api/calendar/:token.ics` | The calendar itself (`text/calendar`, RFC 5545) for calendar apps, which fetch it without signing in: tasks from 30 days ago to 120 days ahead with a reminder a day before (done ones marked ✓), planned sessions (cancelled ones marked as cancelled) and study time. The token is the only key, so it is random, long and never written to the logs |
 
+### Admin console (`/api/admin`)
+
+Every route needs a session of an admin who is not suspended, checked on each request. Changes are written to the log with the admin's and the account's ids.
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/admin/overview` | Accounts (total, confirmed, admins, suspended, new and active in the last week), classes (total, archived), announcements, tasks and study groups |
+| `GET /api/admin/users` (`q`, `role`, `status`, `page`) | Accounts, newest first, 25 a page: name, e-mail address, role, suspension, last sign-in and number of classes; never passwords, tokens or preferences. `q` matches name, e-mail address or student ID as text |
+| `PATCH /api/admin/users/:id` | Change the platform role or suspend (`{ "suspended": true }`). Suspension ends every session at once, and signing in is refused with `account_suspended` (403), only after the right password, so it never reveals that an address has an account. Admins cannot change their own account (403), and a change that would leave no active admin is refused with `last_admin` (409) |
+| `GET /api/admin/classes` (`q`, `status`, `page`) | Classes, newest first: program, term, institution, member count and the names of their instructors and class representatives |
+| `PATCH /api/admin/classes/:id` | Archive (`{ "archived": true }`) or restore a class; archiving hides it from its members without deleting anything |
+
 ### Your account (`/api/account`)
 
 Every route needs a session and acts on the signed-in person only.
@@ -252,6 +264,7 @@ src/
 ├── server.ts         Listening and graceful shutdown
 ├── config/env.ts     Environment variables and their validation
 ├── account/          Profile, photo, preferences, welcome steps, data export, account deletion
+├── admin/            The admin console: platform figures, accounts and classes
 ├── announcements/    Structured announcements, receipts and the unread feed
 ├── auth/             Sign-in, sessions, tokens, e-mail verification, passwords
 ├── calendar/         Calendar export: the private address and the iCalendar feed

@@ -5,6 +5,8 @@ import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import type { Logger } from 'pino';
 import { accountRouter, usersRouter } from './account/routes.js';
+import { adminRouter } from './admin/routes.js';
+import { AdminService } from './admin/service.js';
 import { AccountService } from './account/service.js';
 import { announcementFeedRouter, classAnnouncementsRouter } from './announcements/routes.js';
 import { AnnouncementService } from './announcements/service.js';
@@ -138,6 +140,7 @@ export function createApp({
   app.use('/api/calendar', calendarFeedRouter({ service: calendar }));
   app.use('/api/account', accountRouter({ service: account, authenticated, config }));
   app.use('/api/users', usersRouter({ service: account }));
+  app.use('/api/admin', adminRouter({ service: new AdminService({ logger, now }), authenticated }));
   if (!config.isProduction && mailer.outbox) {
     app.use('/api', devRouter({ outbox: mailer.outbox }));
   }

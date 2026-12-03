@@ -126,6 +126,13 @@ export class AuthService {
       throw invalidCredentials();
     }
 
+    // Only after the right password, so a suspension never reveals that an address has an account.
+    if (user.suspendedAt) {
+      throw new AppError(
+        'account_suspended',
+        'This account has been suspended. Contact the people who run Sabaq for your institution.',
+      );
+    }
     user.failedLoginCount = 0;
     user.lockedUntil = null;
     user.lastLoginAt = now;
