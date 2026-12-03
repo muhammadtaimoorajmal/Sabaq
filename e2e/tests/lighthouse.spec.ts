@@ -59,4 +59,50 @@ test.describe('Lighthouse', () => {
       await chrome.kill();
     }
   });
+
+  // Lighthouse's default: a mid-range phone on a slow 4G connection (simulated throttling).
+  // A regression guard at the level measured in docs/testing/performance.md; the goal of 90 is
+  // open work recorded there. Layout never shifts.
+  test('keeps performance on a phone from getting worse', async () => {
+    test.skip(test.info().project.name !== 'desktop', 'Runs once; Lighthouse emulates the phone');
+    const chrome = await chromeLauncher.launch({
+      chromePath: process.env.CI ? chromium.executablePath() : undefined,
+      chromeFlags: ['--headless=new', '--no-sandbox'],
+    });
+    try {
+      const cookie = await sessionCookie();
+      for (const [path, signedIn] of [
+        ['/sign-in', false],
+        ['/', true],
+        ['/timeline', true],
+      ] as const) {
+        const result = await lighthouse(`${WEB_URL}${path}`, {
+          port: chrome.port,
+          onlyCategories: ['performance'],
+          formFactor: 'mobile',
+          output: 'json',
+          logLevel: 'error',
+          ...(signedIn && { extraHeaders: { Cookie: cookie } }),
+        });
+        const audits = result?.lhr.audits ?? {};
+        const metrics = [
+          'first-contentful-paint',
+          'largest-contentful-paint',
+          'total-blocking-time',
+          'cumulative-layout-shift',
+        ]
+          .map((id) => `${id} ${audits[id]?.displayValue ?? '?'}`)
+          .join(', ');
+        test.info().annotations.push({ type: path, description: metrics });
+        expect(
+          result?.lhr.categories.performance?.score ?? 0,
+          `${path}: ${metrics}`,
+        ).toBeGreaterThanOrEqual(0.5);
+        expect(audits['first-contentful-paint']?.numericValue ?? Infinity, path).toBeLessThan(1800);
+        expect(audits['cumulative-layout-shift']?.numericValue ?? Infinity, path).toBeLessThan(0.1);
+      }
+    } finally {
+      await chrome.kill();
+    }
+  });
 });

@@ -1,12 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-  DEMO,
-  expectNoViolations,
-  scrollsSideways,
-  signIn,
-  signUp,
-  usePreferences,
-} from './helpers';
+import { DEMO, scrollsSideways, signIn, signUp, usePreferences } from './helpers';
 
 test.describe('signing in', () => {
   test('takes the demo student to Today, and back to the page they wanted', async ({ page }) => {
@@ -91,26 +84,7 @@ const PAGES = [
   { path: '/no-such-page', signedIn: false },
 ];
 
-const DISPLAYS = [
-  { name: 'light', preferences: { theme: 'light' } },
-  { name: 'dark', preferences: { theme: 'dark', density: 'compact' } },
-  { name: 'high contrast at 150%', preferences: { theme: 'high-contrast', textScale: 1.5 } },
-  { name: 'Urdu', preferences: { language: 'ur' } },
-];
-
-test.describe('accessibility in a real browser, including color contrast', () => {
-  for (const display of DISPLAYS) {
-    for (const { path, signedIn } of PAGES) {
-      test(`${path} (${display.name})`, async ({ page }) => {
-        await usePreferences(page, display.preferences);
-        if (signedIn) await signUp(page, display.preferences, path);
-        else await page.goto(path);
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-        await expectNoViolations(page);
-      });
-    }
-  }
-});
+// Every page in every display is audited with axe in audit.spec.ts.
 
 test.describe('small screens', () => {
   test.use({ viewport: { width: 320, height: 640 } });
