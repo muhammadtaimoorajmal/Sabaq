@@ -137,6 +137,21 @@ Members are notified of new posts and important changes. A notification created 
 
 Every notification goes through one service: it is created only for people who want that kind (announcements, deadlines, changes, groups, classes), and delivered only after their focus mode ends, at their digest time (hourly or 18:00), and never during their quiet hours. Triggers: new and changed announcements, deadlines within a day (once per task, created when people look, so no background clock is needed), changes to class tasks and their submission rules, study group requests and answers, and role changes. People who turn on e-mail updates get one digest e-mail for their new notifications, sent hourly outside their quiet hours and focus mode.
 
+### Search (`/api/search`)
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/search?q=` | Up to five matches each among tasks, announcements, classes, courses and study groups in the person's own classes (and their personal tasks), each with a title, context and the link that opens it. Words are matched literally, never as patterns |
+
+### Calendar export
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/account/calendar` | The person's private calendar address, or `null` while export is off |
+| `POST /api/account/calendar` | Create the address, or replace it so the old one stops working |
+| `DELETE /api/account/calendar` | Turn export off |
+| `GET /api/calendar/:token.ics` | The calendar itself (`text/calendar`, RFC 5545) for calendar apps, which fetch it without signing in: tasks from 30 days ago to 120 days ahead with a reminder a day before (done ones marked ✓), planned sessions (cancelled ones marked as cancelled) and study time. The token is the only key, so it is random, long and never written to the logs |
+
 ### Your account (`/api/account`)
 
 Every route needs a session and acts on the signed-in person only.
@@ -239,10 +254,12 @@ src/
 ├── account/          Profile, photo, preferences, welcome steps, data export, account deletion
 ├── announcements/    Structured announcements, receipts and the unread feed
 ├── auth/             Sign-in, sessions, tokens, e-mail verification, passwords
+├── calendar/         Calendar export: the private address and the iCalendar feed
 ├── classes/          Classes, memberships, roles and courses
 ├── groups/           Study groups, join requests and membership
 ├── notifications/    Delivery rules, the notification center, reminders and e-mail digests
 ├── planner/          Study slots
+├── search/           Search across the person's classes
 ├── tasks/            The agenda, personal tasks and completion
 ├── workload/         Daily load for a person or a class
 ├── system/           Health and readiness checks; the development mailbox

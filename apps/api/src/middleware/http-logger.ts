@@ -4,6 +4,10 @@ import { REQUEST_ID_HEADER, resolveRequestId } from './request-id.js';
 
 export const isHealthRequest = (url = '') => url.startsWith('/api/health');
 
+/** The path to log: without the query string, and with secrets in the path masked. */
+export const logPath = (url: string) =>
+  (url.split('?')[0] ?? '').replace(/^\/api\/calendar\/[^/]+$/, '/api/calendar/[secret].ics');
+
 /**
  * One log line per request, carrying the request ID. Logs record only what is needed to
  * debug: never headers, cookies, query strings or bodies, which may hold personal data.
@@ -20,7 +24,7 @@ export function httpLogger(logger: Logger): HttpLogger {
       req: (req: { id: unknown; method: string; url: string }) => ({
         id: req.id,
         method: req.method,
-        path: req.url.split('?')[0],
+        path: logPath(req.url),
       }),
       res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
     },

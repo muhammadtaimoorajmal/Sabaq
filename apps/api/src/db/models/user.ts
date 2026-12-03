@@ -31,6 +31,8 @@ export interface UserRecord extends Timestamps {
   passwordHash: string;
   studentId: string | null;
   avatarUrl: string | null;
+  /** The secret in the person's calendar feed address; `null` when the feed is off. */
+  calendarToken: string | null;
   /** The uploaded profile photo. Never selected unless explicitly requested. */
   avatar: AvatarRecord | null;
   platformRole: PlatformRole;
@@ -94,6 +96,7 @@ const userSchema = new Schema<UserRecord>(
     emailVerified: { type: Boolean, default: false },
     passwordHash: { type: String, required: true, select: false },
     studentId: nullableString(32),
+    calendarToken: { type: String, default: null },
     avatarUrl: nullableString(2048),
     avatar: {
       type: new Schema<AvatarRecord>(
@@ -119,5 +122,9 @@ const userSchema = new Schema<UserRecord>(
 );
 
 userSchema.index({ email: 1 }, { unique: true });
+userSchema.index(
+  { calendarToken: 1 },
+  { unique: true, partialFilterExpression: { calendarToken: { $type: 'string' } } },
+);
 
 export const UserModel = model<UserRecord>('User', userSchema);
