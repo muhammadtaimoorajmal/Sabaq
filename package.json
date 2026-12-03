@@ -28,6 +28,7 @@
     "lint": "eslint . --max-warnings=0",
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.course\" \"#test-results\" \"#playwright-report\"",
     "lint:links": "node scripts/check-links.mjs",
+    "lint:progress": "node scripts/check-progress.mjs",
     "lint:research": "node scripts/research/check-insights.mjs",
     "lint:secrets": "node scripts/check-secrets.mjs",
     "deps:outdated": "npm outdated --workspaces --include-workspace-root",
@@ -36,7 +37,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "build": "npm run build --workspaces --if-present",
-    "check": "npm run format:check && npm run lint && npm run lint:md && npm run lint:links && npm run lint:research && npm run lint:secrets && npm run typecheck && npm run test && npm run build",
+    "check": "npm run format:check && npm run lint && npm run lint:md && npm run lint:links && npm run lint:progress && npm run lint:research && npm run lint:secrets && npm run typecheck && npm run test && npm run build",
     "research:survey": "node scripts/research/analyze-survey.mjs",
     "prepare": "husky"
   },

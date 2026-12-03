@@ -8,7 +8,7 @@ An open-source academic companion that brings every deadline, announcement and s
 
 [![CI](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml)
 [![Status](https://img.shields.io/badge/status-in%20development-orange)](docs/roadmap.md)
-[![Roadmap](https://img.shields.io/badge/roadmap-20%20of%2030%20milestones-blue)](#roadmap)
+[![Roadmap](https://img.shields.io/badge/roadmap-21%20of%2030%20milestones-blue)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
@@ -127,6 +127,7 @@ npm run check      # everything CI runs: format, lint, docs, types, tests
 | `npm run lint` | Lints code with ESLint, including accessibility rules for interface files |
 | `npm run lint:md` | Lints the documentation with markdownlint |
 | `npm run lint:links` | Verifies that every link and heading anchor in the documentation resolves |
+| `npm run lint:progress` | Checks that the roadmap badge, the checklist below and the roadmap agree on which milestones are done |
 | `npm run lint:research` | Checks that every research insight cites at least two independent sources |
 | `npm run lint:secrets` | Fails if any tracked file contains something that looks like a real secret (a database address with a password, or a known token or key format) |
 | `npm run deps:outdated` | Lists dependencies with newer versions, to update on `main` |
