@@ -206,7 +206,7 @@ For the product itself, see the [vision](vision.md).
 - Notification center; triggers for announcements, approaching deadlines, task changes and group requests; batched digests; quiet hours and manual focus mode; optional email digest; per-type preferences.
 - **Done when:** nothing is delivered during quiet hours; every notification links to its source.
 
-### M27 · Power features and polish
+### M27 · Power features and polish ✅
 
 - Command palette (`Ctrl+K`); global search; keyboard shortcut reference (`?`); undo for every destructive action; contextual help and an optional short tour; installable PWA with offline support; motion that respects user preferences.
 - **Done when:** every primary action is reachable both from the interface and from the command palette.
