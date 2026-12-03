@@ -418,7 +418,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
                   index === active && 'bg-primary-soft text-primary-text',
                 )}
               >
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                <span className="min-w-0 flex-1 wrap-anywhere">
                   {option.label}
                   {option.detail && (
                     <span className="ms-2 text-sm text-muted">{option.detail}</span>

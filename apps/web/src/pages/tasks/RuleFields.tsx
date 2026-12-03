@@ -94,7 +94,7 @@ export function RuleFields({
         {preview && (
           <p className="rounded-md bg-surface-sunken p-3 text-sm text-text" aria-live="polite">
             {t('submission.editor.preview')}{' '}
-            <code dir="ltr" className="font-mono font-semibold [overflow-wrap:anywhere]">
+            <code dir="ltr" className="font-mono font-semibold wrap-anywhere">
               {preview}
             </code>
             <span className="block text-muted">{t('submission.editor.previewNote')}</span>

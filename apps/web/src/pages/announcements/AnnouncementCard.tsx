@@ -162,7 +162,7 @@ export function AnnouncementCard({
 
       {body && (
         <div className="flex flex-col items-start gap-1">
-          <p className="whitespace-pre-line text-text [overflow-wrap:anywhere]">{body}</p>
+          <p className="whitespace-pre-line text-text wrap-anywhere">{body}</p>
           {long && (
             <button
               type="button"

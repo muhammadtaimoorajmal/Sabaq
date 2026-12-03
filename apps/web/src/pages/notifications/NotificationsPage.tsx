@@ -61,7 +61,7 @@ function NotificationItem({
           <Icon className="size-5" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cn('text-text [overflow-wrap:anywhere]', unread && 'font-semibold')}>
+          <span className={cn('text-text wrap-anywhere', unread && 'font-semibold')}>
             {unread && <span className="sr-only">{t('notifications.new')}: </span>}
             {text}
           </span>

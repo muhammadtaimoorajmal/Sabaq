@@ -116,7 +116,7 @@ export function TaskPage() {
           <span>{t(`announcements.taskTypes.${item.type}`)}</span>
           <span>{item.className ?? t('task.personal')}</span>
         </p>
-        <h1 className="text-3xl font-bold text-text [overflow-wrap:anywhere]">{item.title}</h1>
+        <h1 className="text-3xl font-bold text-text wrap-anywhere">{item.title}</h1>
         <p className="flex flex-wrap items-center gap-2">
           <span className={overdue ? 'font-semibold text-danger-text' : 'font-semibold text-text'}>
             {overdue
@@ -138,9 +138,7 @@ export function TaskPage() {
             {t('task.details')}
           </h2>
           {item.description && (
-            <p className="whitespace-pre-line text-text [overflow-wrap:anywhere]">
-              {item.description}
-            </p>
+            <p className="whitespace-pre-line text-text wrap-anywhere">{item.description}</p>
           )}
           {item.announcementId && item.classId && (
             <Link

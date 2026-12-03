@@ -170,7 +170,7 @@ export function GroupPage() {
           <span>{item.className}</span>
           {item.role !== 'none' && <Badge tone="primary">{t(`groups.roles.${item.role}`)}</Badge>}
         </p>
-        <h1 className="text-display font-bold tracking-tight text-text [overflow-wrap:anywhere]">
+        <h1 className="text-display font-bold tracking-tight text-text wrap-anywhere">
           {item.name}
         </h1>
         <p className="text-muted">
@@ -252,7 +252,7 @@ export function GroupPage() {
           {item.topic && (
             <>
               <h2 className="text-xl font-bold text-text">{t('groups.aboutTitle')}</h2>
-              <p className="whitespace-pre-line text-text [overflow-wrap:anywhere]">{item.topic}</p>
+              <p className="whitespace-pre-line text-text wrap-anywhere">{item.topic}</p>
             </>
           )}
         </section>
@@ -268,7 +268,7 @@ export function GroupPage() {
                 className="flex items-center gap-3 rounded-lg border-default border-border bg-surface p-2"
               >
                 <Avatar name={person.name} src={person.avatarUrl} size="sm" decorative />
-                <span className="min-w-0 flex-1 text-text [overflow-wrap:anywhere]">
+                <span className="min-w-0 flex-1 text-text wrap-anywhere">
                   {person.name}
                   {person.id === user.id && (
                     <span className="text-muted"> ({t('groups.you')})</span>
@@ -319,7 +319,7 @@ export function GroupPage() {
                         {request.user.name}
                       </span>
                       {request.message && (
-                        <p className="text-text [overflow-wrap:anywhere]">{request.message}</p>
+                        <p className="text-text wrap-anywhere">{request.message}</p>
                       )}
                       <div className="flex flex-wrap gap-2">
                         {(['approved', 'declined'] as const).map((decision) => (

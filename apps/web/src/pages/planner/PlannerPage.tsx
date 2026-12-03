@@ -453,9 +453,7 @@ export function PlannerPage() {
                       className="mt-1 size-4 shrink-0 text-muted pointer-coarse:hidden"
                     />
                     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="font-semibold text-text [overflow-wrap:anywhere]">
-                        {task.title}
-                      </span>
+                      <span className="font-semibold text-text wrap-anywhere">{task.title}</span>
                       <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted">
                         {task.course && (
                           <CourseTag code={task.course.code} color={task.course.color} />

@@ -189,7 +189,7 @@ function ProfileSection() {
       <div className="flex flex-col gap-1">
         <span className="font-semibold text-text">{t('auth.fields.email')}</span>
         <p className="flex flex-wrap items-center gap-2 text-text" dir="ltr">
-          <span className="min-w-0 [overflow-wrap:anywhere]">{user.email}</span>
+          <span className="min-w-0 wrap-anywhere">{user.email}</span>
           <Badge tone={user.emailVerified ? 'success' : 'warning'}>
             {user.emailVerified ? t('account.profile.verified') : t('account.profile.unverified')}
           </Badge>

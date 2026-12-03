@@ -31,7 +31,7 @@ export function PlannedToday({ day, display }: { day: string; display: DisplaySe
                 end: clockTime(slot.end, display),
               })}
             </span>
-            <span className="text-text [overflow-wrap:anywhere]">{slot.title}</span>
+            <span className="text-text wrap-anywhere">{slot.title}</span>
           </li>
         ))}
       </ul>

@@ -89,7 +89,7 @@ function FileName({ name }: { name: string }) {
   return (
     <code
       dir="ltr"
-      className="rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono font-semibold text-text [overflow-wrap:anywhere]"
+      className="rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono font-semibold text-text wrap-anywhere"
     >
       {name}
     </code>
@@ -146,7 +146,7 @@ export function RuleSummary({ rule, values }: { rule: SubmissionRule; values: Na
             )}
             <span className="text-sm text-muted">
               {t('submission.summary.pattern')}{' '}
-              <code dir="ltr" className="font-mono [overflow-wrap:anywhere]">
+              <code dir="ltr" className="font-mono wrap-anywhere">
                 {rule.namingPattern}
               </code>
               {rule.caseSensitive && <> · {t('submission.summary.caseSensitive')}</>}
@@ -547,13 +547,13 @@ export function SubmissionChecker({
                 >
                   <Icon aria-hidden="true" className={cn('mt-0.5 size-5 shrink-0', className)} />
                   <div className="flex min-w-0 flex-col gap-1">
-                    <p className="text-text [overflow-wrap:anywhere]">
+                    <p className="text-text wrap-anywhere">
                       <span className="sr-only">
                         {t(`submission.checker.status.${item.status as 'pass'}`)}:{' '}
                       </span>
                       {text}
                     </p>
-                    {fix && <p className="text-sm text-muted [overflow-wrap:anywhere]">{fix}</p>}
+                    {fix && <p className="text-sm text-muted wrap-anywhere">{fix}</p>}
                     {profile && (
                       <Link
                         to="/settings#section-profile"

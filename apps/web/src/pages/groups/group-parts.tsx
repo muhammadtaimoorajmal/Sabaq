@@ -169,7 +169,7 @@ export function GroupCard({
           <h3 id={`group-${group.id}`} className="text-lg font-bold">
             <Link
               to={`/groups/${group.id}`}
-              className="text-text underline-offset-2 hover:underline [overflow-wrap:anywhere]"
+              className="text-text underline-offset-2 hover:underline wrap-anywhere"
             >
               {group.name}
             </Link>
@@ -185,7 +185,7 @@ export function GroupCard({
         </div>
         <JoinButton group={group} />
       </div>
-      {group.topic && <p className="text-text [overflow-wrap:anywhere]">{group.topic}</p>}
+      {group.topic && <p className="text-text wrap-anywhere">{group.topic}</p>}
       <ul className="flex flex-col gap-1 text-sm text-muted">
         {group.meetings.map((meeting) => (
           <li key={`${meeting.dayOfWeek}-${meeting.start}`} className="flex items-center gap-1.5">
@@ -202,7 +202,7 @@ export function GroupCard({
           ) : (
             <>
               <MapPin aria-hidden="true" className="size-4 shrink-0" />
-              <span className="[overflow-wrap:anywhere]">{group.place.location}</span>
+              <span className="wrap-anywhere">{group.place.location}</span>
             </>
           )}
         </li>

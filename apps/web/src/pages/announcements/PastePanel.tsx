@@ -31,7 +31,7 @@ export function HighlightedMessage({ text, matches }: { text: string; matches: P
     position = match.end;
   }
   parts.push(text.slice(position));
-  return <p className="whitespace-pre-line text-text [overflow-wrap:anywhere]">{parts}</p>;
+  return <p className="whitespace-pre-line text-text wrap-anywhere">{parts}</p>;
 }
 
 /**

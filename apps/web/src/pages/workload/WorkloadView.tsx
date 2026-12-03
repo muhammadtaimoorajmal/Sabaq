@@ -315,7 +315,7 @@ function ItemList({
         <li key={item.id} className="flex flex-col gap-1">
           <Link
             to={`/tasks/${item.id}`}
-            className="font-semibold text-primary-text underline underline-offset-2 hover:no-underline [overflow-wrap:anywhere]"
+            className="font-semibold text-primary-text underline underline-offset-2 hover:no-underline wrap-anywhere"
           >
             {item.title}
           </Link>
