@@ -153,6 +153,7 @@ Everything below runs on your computer with `npm run dev`, using a temporary dem
 | Study groups | Groups per course ranked by how well they fit your timetable, join requests, and suggested free meeting times |
 | Notifications | A notification center, reminders before deadlines, per-kind settings, digests, quiet hours, focus mode and an optional e-mail digest |
 | Power features | A command palette (Ctrl+K) that finds any page, action, task, announcement, class or group; keyboard shortcuts that can be turned off; help for every page and a short tour; deadlines and classes in Google Calendar, Outlook or Apple Calendar; installable as an app; undo after deleting a personal task |
+| Admin | Platform figures, people (make or remove admins, suspend accounts and lift suspensions) and classes (archive and restore), with search and filters |
 | Personalization | Light, dark and high-contrast themes, text size, density, reduced motion, English and Urdu (right to left), settings that follow you to every device |
 
 Still to come: hardening, the usability benchmark and the hosted launch. See the [roadmap](#roadmap).
