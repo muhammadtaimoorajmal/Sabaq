@@ -22,6 +22,7 @@ import { relativeTime } from '../../lib/dates';
 import { PreferencesPanel } from '../../preferences/PreferencesPanel';
 import { AccountDataCard } from './AccountDataCard';
 import { AvatarPicker } from './AvatarPicker';
+import { CalendarSettings } from './CalendarSettings';
 import { NotificationSettings } from './NotificationSettings';
 import { ProfileForm } from './ProfileForm';
 import { RegionalSettings } from './RegionalSettings';
@@ -139,7 +140,15 @@ function Devices() {
   );
 }
 
-const SECTIONS = ['profile', 'display', 'regional', 'notifications', 'security', 'data'] as const;
+const SECTIONS = [
+  'profile',
+  'display',
+  'regional',
+  'notifications',
+  'calendar',
+  'security',
+  'data',
+] as const;
 type Section = (typeof SECTIONS)[number];
 
 /** A settings card with its heading, which the "On this page" links point to. */
@@ -234,6 +243,9 @@ export function SettingsPage() {
           </SettingsSection>
           <SettingsSection id="notifications">
             <NotificationSettings />
+          </SettingsSection>
+          <SettingsSection id="calendar">
+            <CalendarSettings />
           </SettingsSection>
           <section
             id="section-security"

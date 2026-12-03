@@ -7,9 +7,11 @@ import { Card, Spinner } from '../../components/ui';
 import { useMediaQuery, WIDE_SCREEN } from '../../lib/useMediaQuery';
 import { VerifyEmailBanner } from '../../pages/auth/VerifyEmailPage';
 import { FocusBanner } from '../../pages/notifications/focus';
+import { PaletteButton, ShellCommands } from './ShellCommands';
 import {
   AccountMenu,
   DisplaySettingsButton,
+  NARROW_HEADER,
   Logo,
   NotificationBell,
   PrimaryNavigation,
@@ -64,32 +66,36 @@ export function RequireAuth() {
 /** The frame of every signed-in page: header, navigation and the page itself. */
 export function AppLayout() {
   const wide = useMediaQuery(WIDE_SCREEN);
+  const narrow = useMediaQuery(NARROW_HEADER);
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b-default border-border bg-surface/95 px-4 backdrop-blur">
-        <Logo />
-        <div className="ms-auto flex items-center gap-1">
-          <NotificationBell />
-          <DisplaySettingsButton />
-          <AccountMenu />
-        </div>
-      </header>
-      <div className="flex flex-1">
-        {wide && <PrimaryNavigation />}
-        <main
-          id="main"
-          tabIndex={-1}
-          className="min-w-0 flex-1 px-4 py-6 pb-24 focus:outline-none sm:px-6 lg:px-10 lg:pb-10"
-        >
-          <div className="mx-auto max-w-4xl">
-            <VerifyEmailBanner />
-            <FocusBanner />
-            <Outlet />
+    <ShellCommands>
+      <div className="flex min-h-dvh flex-col">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b-default border-border bg-surface/95 px-4 backdrop-blur">
+          <Logo />
+          <div className="ms-auto flex items-center gap-1">
+            <PaletteButton />
+            <NotificationBell />
+            {!narrow && <DisplaySettingsButton />}
+            <AccountMenu />
           </div>
-        </main>
+        </header>
+        <div className="flex flex-1">
+          {wide && <PrimaryNavigation />}
+          <main
+            id="main"
+            tabIndex={-1}
+            className="min-w-0 flex-1 px-4 py-6 pb-24 focus:outline-none sm:px-6 lg:px-10 lg:pb-10"
+          >
+            <div className="mx-auto max-w-4xl">
+              <VerifyEmailBanner />
+              <FocusBanner />
+              <Outlet />
+            </div>
+          </main>
+        </div>
+        {!wide && <PrimaryNavigation />}
       </div>
-      {!wide && <PrimaryNavigation />}
-    </div>
+    </ShellCommands>
   );
 }
 

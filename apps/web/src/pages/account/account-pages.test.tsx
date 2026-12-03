@@ -110,6 +110,7 @@ describe('settings', () => {
       'Display',
       'Date and time',
       'Notifications',
+      'Calendar',
       'Password and devices',
       'Your data',
     ]);

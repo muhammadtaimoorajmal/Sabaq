@@ -36,12 +36,34 @@ function RouteEffects() {
       firstRender.current = false;
       return;
     }
-    const heading = document.querySelector<HTMLElement>('main h1');
-    if (heading) {
+    const focusHeading = (heading: HTMLElement | null) => {
+      if (!heading) return;
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
+    };
+    const id = location.hash.slice(1);
+    if (!id) {
+      focusHeading(document.querySelector<HTMLElement>('main h1'));
+      return;
     }
-  }, [location.pathname]);
+    // A link to part of a page (such as /settings#section-calendar): wait briefly for that part
+    // to render, then bring it into view and move focus to its heading.
+    let frame = 0;
+    const until = Date.now() + 2000;
+    const find = () => {
+      const target = document.getElementById(decodeURIComponent(id));
+      if (target) {
+        target.scrollIntoView({ block: 'start' });
+        focusHeading(target.querySelector<HTMLElement>('h2, h3') ?? target);
+      } else if (Date.now() < until) {
+        frame = requestAnimationFrame(find);
+      } else {
+        focusHeading(document.querySelector<HTMLElement>('main h1'));
+      }
+    };
+    find();
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
 
   return null;
 }

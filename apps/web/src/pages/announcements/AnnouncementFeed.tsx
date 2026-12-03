@@ -8,6 +8,7 @@ import {
 import { useMutation, useQueries, useQueryClient } from '@tanstack/react-query';
 import { CheckCheck, Megaphone, Plus, Search } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useOpenFromAddress } from '../../lib/useOpenFromAddress';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import { toast } from 'sonner';
@@ -102,6 +103,7 @@ export function AnnouncementFeed({ classId }: { classId?: string }) {
     (cls) => (!classId || cls.id === classId) && allowed(user, cls, 'announcement.create'),
   );
   const managesAny = postable.length > 0;
+  useOpenFromAddress('announcement', () => setComposing({ announcement: null }), managesAny);
   const feed = useAnnouncementFeed(filters, { live: managesAny });
   const items = useMemo(() => feed.data?.pages.flatMap((page) => page.items) ?? [], [feed.data]);
   const onSeen = useSeenBatcher();

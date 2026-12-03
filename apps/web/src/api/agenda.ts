@@ -149,3 +149,33 @@ export function useDeleteTask() {
     },
   });
 }
+
+/**
+ * Brings back a personal task that was just deleted, as a new task with the same details (and
+ * done again, if it was done). Used by the "Undo" button on the confirmation.
+ */
+export function useRestoreTask() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (task: AgendaTask) => {
+      const input: CreateTaskInput = {
+        title: task.title,
+        type: task.type,
+        dueAt: task.dueAt,
+        description: task.description,
+        courseId: task.courseId,
+        effort: task.effort,
+        submissionRule: task.submissionRule,
+      };
+      const restored = await api<AgendaTask>('/tasks', { method: 'POST', body: input });
+      if (task.completedAt) await api(`/tasks/${restored.id}/completion`, { method: 'PUT' });
+      return restored;
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: agendaKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ['workload'] }),
+      ]);
+    },
+  });
+}

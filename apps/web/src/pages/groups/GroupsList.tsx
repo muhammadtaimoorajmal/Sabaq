@@ -15,6 +15,7 @@ import {
   Skeleton,
   Switch,
 } from '../../components/ui';
+import { useOpenFromAddress } from '../../lib/useOpenFromAddress';
 import { GroupCard } from './group-parts';
 import { GroupSheet } from './GroupSheet';
 
@@ -38,6 +39,7 @@ export function GroupsList({
   const [query, setQuery] = useState('');
   const [hasRoom, setHasRoom] = useState(false);
   const [creating, setCreating] = useState(false);
+  useOpenFromAddress('group', () => setCreating(true));
   const groups = useClassGroups(classId);
   const courses = useCourses(classId ?? '');
   const Heading = `h${headingLevel}` as const;

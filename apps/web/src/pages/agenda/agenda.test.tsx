@@ -232,7 +232,15 @@ describe('Today', () => {
     await user.click(await screen.findByRole('menuitem', { name: 'Delete' }));
     const confirm = await screen.findByRole('dialog', { name: /Delete “Revise chapter 4”/ });
     await user.click(within(confirm).getByRole('button', { name: 'Delete task' }));
-    expect(await screen.findByText('Task deleted.')).toBeInTheDocument();
+    const deleted = await screen.findByText('Deleted “Revise chapter 4”.');
+
+    // Undo brings the task back with the same details.
+    const toastElement = deleted.closest<HTMLElement>('[data-sonner-toast]');
+    if (!toastElement) throw new Error('The deletion toast is missing.');
+    await user.click(within(toastElement).getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(callsTo(fetchMock, 'POST', '/api/tasks')).toHaveLength(2));
+    const [, again] = callsTo(fetchMock, 'POST', '/api/tasks')[1] ?? [];
+    expect(JSON.parse(String(again?.body))).toMatchObject({ title: 'Revise chapter 4' });
   });
 
   it('teaches what to do when there is nothing yet', async () => {

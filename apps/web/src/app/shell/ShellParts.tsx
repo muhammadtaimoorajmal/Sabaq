@@ -1,4 +1,5 @@
-import { Bell, LogOut, Settings, SlidersHorizontal } from 'lucide-react';
+import { Bell, CircleHelp, Compass, LogOut, Settings, SlidersHorizontal } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { useUnreadCount } from '../../api/announcements';
@@ -22,6 +23,7 @@ import { cn } from '../../lib/cn';
 import { useMediaQuery, WIDE_SCREEN } from '../../lib/useMediaQuery';
 import { PreferencesPanel } from '../../preferences/PreferencesPanel';
 import { NAV_ITEMS } from './navigation';
+import { useShellActions } from './shell-actions';
 
 /** The product name, linking home. */
 export function Logo() {
@@ -54,6 +56,7 @@ export function NotificationBell() {
   return (
     <NavLink
       to="/notifications"
+      data-tour="notifications"
       className={({ isActive }) =>
         cn(
           'relative inline-flex size-control items-center justify-center rounded-full text-muted hover:bg-surface-sunken hover:text-text',
@@ -77,6 +80,12 @@ export function NotificationBell() {
   );
 }
 
+/**
+ * Below this width the header has no room for every button once text is enlarged, so display
+ * settings move into the account menu instead.
+ */
+export const NARROW_HEADER = '(max-width: 24rem)';
+
 /** Opens the display settings from anywhere, even before signing in. */
 export function DisplaySettingsButton() {
   const { t } = useTranslation();
@@ -97,36 +106,57 @@ export function AccountMenu() {
   const user = useCurrentUser();
   const { signOut } = useAuth();
   const navigate = useNavigate();
+  const shell = useShellActions();
+  const narrow = useMediaQuery(NARROW_HEADER);
+  const [displayOpen, setDisplayOpen] = useState(false);
   return (
-    <Menu>
-      <MenuTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex size-control items-center justify-center rounded-full"
-        >
-          {/* The name comes from this text, not an aria-label, so the visible initials never
+    <>
+      <Menu>
+        <MenuTrigger asChild>
+          <button
+            type="button"
+            className="inline-flex size-control items-center justify-center rounded-full"
+          >
+            {/* The name comes from this text, not an aria-label, so the visible initials never
               contradict it (WCAG 2.5.3, Label in Name). */}
-          <Avatar name={user.name} src={apiAsset(user.avatarUrl)} size="sm" decorative />
-          <span className="sr-only">{t('shell.account', { name: user.name })}</span>
-        </button>
-      </MenuTrigger>
-      <MenuContent>
-        <div className="px-3 py-2">
-          <p className="text-xs text-muted">{t('shell.signedInAs')}</p>
-          <p className="font-semibold text-text">{user.name}</p>
-          <p className="truncate text-sm text-muted" dir="ltr">
-            {user.email}
-          </p>
-        </div>
-        <MenuSeparator />
-        <MenuItem icon={<Settings />} onSelect={() => void navigate('/settings')}>
-          {t('nav.settings')}
-        </MenuItem>
-        <MenuItem icon={<LogOut />} onSelect={() => void signOut()}>
-          {t('shell.signOut')}
-        </MenuItem>
-      </MenuContent>
-    </Menu>
+            <Avatar name={user.name} src={apiAsset(user.avatarUrl)} size="sm" decorative />
+            <span className="sr-only">{t('shell.account', { name: user.name })}</span>
+          </button>
+        </MenuTrigger>
+        <MenuContent>
+          <div className="px-3 py-2">
+            <p className="text-xs text-muted">{t('shell.signedInAs')}</p>
+            <p className="font-semibold text-text">{user.name}</p>
+            <p className="truncate text-sm text-muted" dir="ltr">
+              {user.email}
+            </p>
+          </div>
+          <MenuSeparator />
+          <MenuItem icon={<Settings />} onSelect={() => void navigate('/settings')}>
+            {t('nav.settings')}
+          </MenuItem>
+          {narrow && (
+            <MenuItem icon={<SlidersHorizontal />} onSelect={() => setDisplayOpen(true)}>
+              {t('shell.display')}
+            </MenuItem>
+          )}
+          <MenuItem icon={<CircleHelp />} onSelect={shell.openHelp}>
+            {t('help.title')}
+          </MenuItem>
+          <MenuItem icon={<Compass />} onSelect={shell.startTour}>
+            {t('help.tour')}
+          </MenuItem>
+          <MenuItem icon={<LogOut />} onSelect={() => void signOut()}>
+            {t('shell.signOut')}
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+      <Sheet open={displayOpen} onOpenChange={setDisplayOpen}>
+        <SheetContent title={t('preferences.title')} description={t('preferences.description')}>
+          <PreferencesPanel />
+        </SheetContent>
+      </Sheet>
+    </>
   );
 }
 

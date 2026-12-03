@@ -24,12 +24,14 @@ import {
   Skeleton,
 } from '../../components/ui';
 import { todayKey, useNow } from '../../lib/calendar';
+import { useOpenFromAddress } from '../../lib/useOpenFromAddress';
 import { formatWhen, relativeTime } from '../../lib/dates';
 import { SessionItem, TaskItem, useToggleDone } from '../agenda/AgendaItems';
 import { useTaskEditor } from '../agenda/TaskSheet';
 import type { DisplaySettings } from '../announcements/meta';
 import { ClassActions } from '../classes/ClassesPage';
 import { PlannedToday } from '../planner/PlannedToday';
+import { InstallOffer, TourOffer } from './TodayOffers';
 
 /** The part of the day in the person's own time zone. */
 export function partOfDay(now: Date, timeZone: string): 'morning' | 'afternoon' | 'evening' {
@@ -180,6 +182,7 @@ export function TodayPage() {
   const agenda = useAgenda(today, addDays(today, 7));
   const toggle = useToggleDone();
   const editor = useTaskEditor();
+  useOpenFromAddress('task', () => editor.add());
   const display: DisplaySettings = {
     language: i18n.language,
     timeZone,
@@ -230,7 +233,14 @@ export function TodayPage() {
           </Link>
         </div>
       </header>
-      {!user.onboardedAt && <FinishSetupCard />}
+      {!user.onboardedAt ? (
+        <FinishSetupCard />
+      ) : (
+        <>
+          <TourOffer />
+          <InstallOffer />
+        </>
+      )}
 
       {agenda.isPending && (
         <div aria-hidden="true" className="flex flex-col gap-3">

@@ -41,6 +41,16 @@ Open <http://localhost:5173> and sign in with the demo student `zara.ahmed@north
 - **Responsive navigation.** A sidebar on wide screens, a bottom bar within thumb reach on phones; only one is rendered at a time.
 - **Failures are recoverable.** Pages that fail show a way forward and a support reference; even a crash outside the router shows a bilingual reload message instead of a blank screen.
 
+## Power features
+
+- **Command palette.** Ctrl+K (Cmd+K on a Mac), `/` or the search button in the header opens it. Type to find any page or primary action, or a task, announcement, class, course or study group in your classes; the arrow keys choose and Enter opens. It is a combobox with a grouped listbox, so screen readers announce every option and the number of results. Every primary action is reachable both from the interface and from the palette (checked end to end).
+- **Keyboard shortcuts.** `?` opens help, and `g` then a letter goes to a page (`g` `t` Today, `g` `p` Planner, `g` `i` Inbox …). They never fire while typing, and can be turned off in Help for people who use speech input (WCAG 2.1.4); Ctrl+K always works.
+- **Help and the tour.** Help, from the account menu or `?`, gives a tip for the page you are on and lists every shortcut. The four-step tour outlines what each step describes without moving focus out of its dialog; it is offered once on Today.
+- **Calendar export.** Settings › Calendar gives a private address to subscribe to in Google Calendar, Outlook or Apple Calendar, with copy, a one-off download, replace and turn off.
+- **Install as an app.** A web app manifest and icons (drawn from the logo by `scripts/make-app-icons.mjs`); where the browser offers installation, Today and the palette offer it too.
+- **Undo, or a clear question.** Changes that only affect you can be undone: marking work done, deleting a personal task, every planner change. Actions that reach other people (deleting an announcement or a group, removing a member) ask first instead, because undoing them could not take back what others already saw.
+- **Opening a form from an address.** `?new=task` on Today, `?new=slot` on the Planner, `?new=announcement` in the Inbox and `?new=group` on Study groups open the form, then tidy the address, so the palette and app shortcuts can start these actions.
+
 ## Account screens
 
 | Screen | Path | Highlights |
@@ -174,7 +184,7 @@ The composer starts with "Paste a message": a message from the class chat fills 
 ```text
 src/
 ├── api/              API client (silent session refresh), connection status, data caching
-├── app/              Providers, routes and the app shell (layouts, navigation)
+├── app/              Providers, routes and the app shell (layouts, navigation, command palette, help and tour)
 ├── auth/             The session: restore, sign in, sign out
 ├── components/ui/    The component library (see docs/design-system)
 ├── i18n/             Translations (English, Urdu) and setup
@@ -186,6 +196,7 @@ src/
 │   ├── classes/          Classes, join, create, a class with its tabs
 │   ├── design-system/    The living style guide
 │   ├── groups/           Study groups and a group's page
+│   ├── notifications/    The notification center and focus mode
 │   ├── onboarding/       Welcome steps
 │   ├── planner/          The weekly planner
 │   ├── status/           Not found and error pages

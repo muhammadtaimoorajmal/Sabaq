@@ -30,6 +30,7 @@ import { formatDay, startOfWeek, todayKey, useNow, weekRange } from '../../lib/c
 import { formatWhen } from '../../lib/dates';
 import { type Step, useHistory } from '../../lib/history';
 import { useMediaQuery, WIDE_SCREEN } from '../../lib/useMediaQuery';
+import { useOpenFromAddress } from '../../lib/useOpenFromAddress';
 import { clockTime } from '../agenda/AgendaItems';
 import type { DisplaySettings } from '../announcements/meta';
 import { formatDuration } from './planner-format';
@@ -273,6 +274,7 @@ export function PlannerPage() {
         length: DEFAULT_LENGTH,
       },
     });
+  useOpenFromAddress('slot', () => openAdd(), Boolean(slotsQuery.data));
   const openEdit = (slot: StudySlot) =>
     setSheet({
       mode: 'edit',

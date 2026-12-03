@@ -203,6 +203,15 @@
 }
 
 @layer base {
+  /* What the tour is describing: outlined above the dialog's dimmed background. */
+  [data-tour-highlight] {
+    position: relative;
+    z-index: 51;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+  }
+
   /* Fieldsets otherwise refuse to shrink below their content, which breaks reflow on small screens. */
   fieldset {
     min-width: 0;

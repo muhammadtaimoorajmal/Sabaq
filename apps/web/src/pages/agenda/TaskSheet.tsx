@@ -3,7 +3,7 @@ import { useQueries } from '@tanstack/react-query';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { useDeleteTask, useSaveTask } from '../../api/agenda';
+import { useDeleteTask, useRestoreTask, useSaveTask } from '../../api/agenda';
 import { classKeys, useClasses } from '../../api/classes';
 import { api, ApiRequestError } from '../../api/client';
 import { useCurrentUser } from '../../auth/AuthProvider';
@@ -193,6 +193,7 @@ export function useTaskEditor() {
   } | null>(null);
   const [deleting, setDeleting] = useState<AgendaTask | null>(null);
   const remove = useDeleteTask();
+  const restore = useRestoreTask();
   const node = (
     <>
       {editing && (
@@ -216,9 +217,21 @@ export function useTaskEditor() {
         pending={remove.isPending}
         onConfirm={() => {
           if (!deleting) return;
-          remove.mutate(deleting.id, {
+          const task = deleting;
+          remove.mutate(task.id, {
             onSuccess: () => {
-              toast(t('agenda.deleted'));
+              toast(t('agenda.deletedUndo', { title: task.title }), {
+                action: {
+                  label: t('agenda.undo'),
+                  onClick: () =>
+                    restore.mutate(task, {
+                      onError: (error) =>
+                        toast.error(
+                          t(errorKey(error instanceof ApiRequestError ? error.code : undefined)),
+                        ),
+                    }),
+                },
+              });
               setDeleting(null);
             },
             onError: (error) =>
