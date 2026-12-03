@@ -3,7 +3,7 @@ import type { Config } from '../config/env.js';
 import { hashPassword } from '../lib/password.js';
 import type { ShutdownHook } from '../server.js';
 import { connectDatabase, disconnectDatabase } from './connection.js';
-import { startMemoryDatabase } from './memory.js';
+import { LOCAL_DATABASE_FOLDER, startMemoryDatabase } from './memory.js';
 import { DEMO_PASSWORD, DEMO_STUDENT } from './seed/demo-data.js';
 import { seedDemoData } from './seed/seed.js';
 
@@ -27,7 +27,7 @@ export async function setUpDatabase(
   logger.warn(
     'MONGODB_URI is not set: using a temporary in-memory database with demo data. Changes are lost when the server stops.',
   );
-  const memory = await startMemoryDatabase();
+  const memory = await startMemoryDatabase({ folder: LOCAL_DATABASE_FOLDER });
   await connectDatabase({ uri: memory.uri, dbName: name, logger });
   await seedDemoData({ passwordHash: await hashPassword(DEMO_PASSWORD) });
   logger.info({ email: DEMO_STUDENT.email, password: DEMO_PASSWORD }, 'Demo data is ready');
