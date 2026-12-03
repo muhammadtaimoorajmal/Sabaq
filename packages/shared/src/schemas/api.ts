@@ -72,3 +72,26 @@ export const readinessSchema = z.object({
   ),
 });
 export type Readiness = z.infer<typeof readinessSchema>;
+
+/** `GET /api/search?q=`: words to look for, at least two characters. */
+export const searchQuerySchema = z.object({ q: z.string().trim().min(2).max(100) });
+
+const searchHitSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  /** Context for the result, such as the course code or the class name. */
+  detail: z.string().nullable(),
+  /** Where the result opens in the app. */
+  link: z.string().startsWith('/'),
+});
+export type SearchHit = z.infer<typeof searchHitSchema>;
+
+/** What matched, grouped by kind, at most a few of each, from the person's own classes. */
+export const searchResultsSchema = z.object({
+  tasks: z.array(searchHitSchema),
+  announcements: z.array(searchHitSchema),
+  classes: z.array(searchHitSchema),
+  courses: z.array(searchHitSchema),
+  groups: z.array(searchHitSchema),
+});
+export type SearchResults = z.infer<typeof searchResultsSchema>;
