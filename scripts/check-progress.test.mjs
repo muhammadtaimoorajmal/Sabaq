@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { checkProgress } from './check-progress.mjs';
 
+/**
+ * @param {string} badge
+ * @param {string} items
+ */
 const readme = (badge, items) =>
   `[![Roadmap](https://img.shields.io/badge/roadmap-${badge}%20milestones-blue)](#roadmap)\n\n${items}\n`;
 const ITEMS = '- [x] M01 · Foundation\n- [x] M02 · Research kit\n- [ ] M03 · Tooling';
