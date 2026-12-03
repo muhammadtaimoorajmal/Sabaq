@@ -46,6 +46,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- In the planner, an undo pressed while a change was still being saved took back the change before it; undo and redo now wait for changes in progress.
 - A development dependency (`cross-spawn`, used by ESLint) had a critical advisory; updated, and `npm audit` reports no vulnerabilities.
 - Demo notifications for announcements and study groups opened pages that do not exist; every demo notification now opens its source, checked by a test.
 

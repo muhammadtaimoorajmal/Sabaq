@@ -13,6 +13,30 @@ const step = (label: string, log: string[]) => ({
 });
 
 describe('useHistory', () => {
+  it('waits for a change still being saved, so undo takes back that change', async () => {
+    const log: string[] = [];
+    const { result } = renderHook(() => useHistory());
+    act(() => result.current.record(step('add', log)));
+    let saved: (value: unknown) => void = () => undefined;
+    const saving = new Promise((resolve) => {
+      saved = resolve;
+    });
+    // The resize is still saving when undo is pressed.
+    void result.current.track(saving.then(() => result.current.record(step('resize', log))));
+    const undone = result.current.undo();
+    await act(async () => {
+      saved(null);
+      await undone;
+    });
+    expect(log).toEqual(['undo resize']);
+    // A change that fails to save leaves the list as it was.
+    void result.current.track(Promise.reject(new Error('offline')));
+    await act(async () => {
+      await result.current.undo();
+    });
+    expect(log).toEqual(['undo resize', 'undo add']);
+  });
+
   it('undoes and redoes in order, and a new change clears what could be redone', async () => {
     const log: string[] = [];
     const { result } = renderHook(() => useHistory(2));

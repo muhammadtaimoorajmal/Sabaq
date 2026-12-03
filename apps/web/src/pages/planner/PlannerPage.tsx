@@ -143,26 +143,30 @@ export function PlannerPage() {
     return created.id;
   };
 
-  const add = async (fields: SlotFields) => {
-    try {
-      let id = await createSlot(fields);
-      focusSlot.current = id;
-      setAnnouncement(t('planner.moved', { title: fields.title, ...whenOf(fields) }));
-      history.record({
-        label: t('planner.actions.add', { title: fields.title }),
-        undo: async () => {
-          await remove.mutateAsync(resolve(id));
-        },
-        redo: async () => {
-          const next = await createSlot(fields);
-          aliases.current.set(id, next);
-          id = next;
-        },
-      });
-    } catch (error) {
-      failed(error);
-    }
-  };
+  // Each change is saved, then recorded, as one tracked task: an undo pressed meanwhile waits.
+  const add = (fields: SlotFields) =>
+    history.track(
+      (async () => {
+        try {
+          let id = await createSlot(fields);
+          focusSlot.current = id;
+          setAnnouncement(t('planner.moved', { title: fields.title, ...whenOf(fields) }));
+          history.record({
+            label: t('planner.actions.add', { title: fields.title }),
+            undo: async () => {
+              await remove.mutateAsync(resolve(id));
+            },
+            redo: async () => {
+              const next = await createSlot(fields);
+              aliases.current.set(id, next);
+              id = next;
+            },
+          });
+        } catch (error) {
+          failed(error);
+        }
+      })(),
+    );
 
   const change = (slot: StudySlot, next: Partial<SlotFields>, kind: ChangeKind | 'edit') => {
     const before = fieldsOf(slot);
@@ -171,11 +175,10 @@ export function PlannerPage() {
     const day = dayKeyOf(after.start, timeZone);
     if (week.days.includes(day)) setPhoneDay(day);
     setAnnouncement(t('planner.moved', { title: after.title, ...whenOf(after) }));
-    update.mutate(
-      { id: slot.id, change: next },
-      {
-        onError: failed,
-        onSuccess: () =>
+    void history.track(
+      (async () => {
+        try {
+          await update.mutateAsync({ id: slot.id, change: next });
           history.record({
             label: t(`planner.actions.${kind}`, { title: after.title }),
             undo: async () => {
@@ -184,32 +187,39 @@ export function PlannerPage() {
             redo: async () => {
               await update.mutateAsync({ id: resolve(slot.id), change: next });
             },
-          }),
-      },
+          });
+        } catch (error) {
+          failed(error);
+        }
+      })(),
     );
   };
 
   const removeSlot = (slot: StudySlot) => {
     const fields = fieldsOf(slot);
     setAnnouncement(t('planner.deleted', { title: slot.title }));
-    remove.mutate(slot.id, {
-      onError: failed,
-      onSuccess: () => {
-        let id = slot.id;
-        history.record({
-          label: t('planner.actions.remove', { title: slot.title }),
-          undo: async () => {
-            const next = await createSlot(fields);
-            aliases.current.set(id, next);
-            id = next;
-            focusSlot.current = next;
-          },
-          redo: async () => {
-            await remove.mutateAsync(resolve(id));
-          },
-        });
-      },
-    });
+    void history.track(
+      (async () => {
+        try {
+          await remove.mutateAsync(slot.id);
+          let id = slot.id;
+          history.record({
+            label: t('planner.actions.remove', { title: slot.title }),
+            undo: async () => {
+              const next = await createSlot(fields);
+              aliases.current.set(id, next);
+              id = next;
+              focusSlot.current = next;
+            },
+            redo: async () => {
+              await remove.mutateAsync(resolve(id));
+            },
+          });
+        } catch (error) {
+          failed(error);
+        }
+      })(),
+    );
   };
 
   const whenOf = (range: { start: string; end: string }) => {

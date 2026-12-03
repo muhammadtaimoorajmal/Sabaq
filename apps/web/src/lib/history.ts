@@ -28,6 +28,15 @@ export function useHistory(limit = 50) {
     [limit],
   );
 
+  /**
+   * A change that is still being saved, and recorded once saved: undo and redo wait for it, so
+   * pressing undo straight away takes back this change, not the one before it.
+   */
+  const track = useCallback(<Result>(work: Promise<Result>): Promise<Result> => {
+    queue.current = queue.current.then(() => work).catch(() => undefined);
+    return work;
+  }, []);
+
   const enqueue = (direction: 'undo' | 'redo'): Promise<Step | null> => {
     const run = queue.current.then(async () => {
       const [from, to] = direction === 'undo' ? [past, future] : [future, past];
@@ -46,6 +55,7 @@ export function useHistory(limit = 50) {
 
   return {
     record,
+    track,
     undo: () => enqueue('undo'),
     redo: () => enqueue('redo'),
     nextUndo: past.current.at(-1) ?? null,
