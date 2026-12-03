@@ -40,12 +40,36 @@
         } catch (error) {
           /* Defaults apply. */
         }
+        // On a device that was signed in, start restoring the session while the app downloads,
+        // instead of after. src/api/client.ts uses the response (or asks again if this failed).
+        try {
+          if (localStorage.getItem('sabaq.offlineUser')) {
+            window.sabaqEarlySession = fetch('/api/auth/refresh', {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              credentials: 'include',
+            }).catch(function () {
+              return null;
+            });
+          }
+        } catch (error) {
+          /* The app restores the session itself. */
+        }
       })();
     </script>
   </head>
   <body>
     <noscript>Sabaq needs JavaScript to run. Please enable it in your browser.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app has loaded, so a slow connection never shows a blank page.
+           React replaces it on its first render. -->
+      <div class="app-shell" role="status">
+        <img src="/favicon.svg" alt="" width="56" height="56" />
+        <p class="app-shell-name">Sabaq</p>
+        <p class="app-shell-note" lang="en">Opening your day…</p>
+        <p class="app-shell-note" lang="ur" dir="rtl">آپ کا دن کھل رہا ہے…</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

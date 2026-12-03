@@ -1,3 +1,4 @@
+import { dateTimeFormat } from './intl.js';
 import type { AnnouncementType } from '../schemas/announcement.js';
 import type { TaskType } from '../schemas/task.js';
 import type { NamingToken, SubmissionChannelKind } from './submission.js';
@@ -304,7 +305,7 @@ function findTime(text: string): TimeCandidate | null {
 }
 
 const clockOf = (instant: Date, timeZone: string) =>
-  new Intl.DateTimeFormat('en-GB', {
+  dateTimeFormat('en-GB', {
     timeZone,
     hour: '2-digit',
     minute: '2-digit',

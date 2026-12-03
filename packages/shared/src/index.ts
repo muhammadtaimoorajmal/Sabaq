@@ -28,6 +28,7 @@ export * from './domain/preferences.js';
 export * from './domain/file-kind.js';
 export * from './domain/study-groups.js';
 export * from './domain/submission.js';
+export * from './domain/intl.js';
 export * from './domain/time.js';
 export * from './domain/urgency.js';
 export * from './domain/workload.js';

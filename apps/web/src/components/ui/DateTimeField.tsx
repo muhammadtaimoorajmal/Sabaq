@@ -1,4 +1,4 @@
-import { addDays, dayKeyOf, zonedDateTime } from '@sabaq/shared';
+import { addDays, dayKeyOf, zonedDateTime, dateTimeFormat } from '@sabaq/shared';
 import { AlertCircle } from 'lucide-react';
 import { type ReactNode, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +14,7 @@ const inputClasses =
 function partsOf(value: string | null, timeZone: string): { date: string; time: string } {
   if (!value) return { date: '', time: '' };
   const instant = new Date(value);
-  const time = new Intl.DateTimeFormat('en-GB', {
+  const time = dateTimeFormat('en-GB', {
     timeZone,
     hour: '2-digit',
     minute: '2-digit',
@@ -76,7 +76,7 @@ export function DateTimeField({
     .filter(Boolean)
     .join(' ');
   const confirmation = value
-    ? new Intl.DateTimeFormat(i18n.language, {
+    ? dateTimeFormat(i18n.language, {
         dateStyle: 'full',
         timeStyle: 'short',
         timeZone,

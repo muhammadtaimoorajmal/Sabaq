@@ -1,4 +1,4 @@
-import { addDays, type AgendaTask, groupByUrgency } from '@sabaq/shared';
+import { addDays, type AgendaTask, groupByUrgency, dateTimeFormat } from '@sabaq/shared';
 import {
   CalendarCheck,
   CalendarClock,
@@ -36,7 +36,7 @@ import { InstallOffer, TourOffer } from './TodayOffers';
 /** The part of the day in the person's own time zone. */
 export function partOfDay(now: Date, timeZone: string): 'morning' | 'afternoon' | 'evening' {
   const hour = Number(
-    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone }).format(now),
+    dateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone }).format(now),
   );
   if (hour < 12) return 'morning';
   return hour < 17 ? 'afternoon' : 'evening';
@@ -188,7 +188,7 @@ export function TodayPage() {
     timeZone,
     timeFormat: user.preferences.timeFormat,
   };
-  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'full', timeZone }).format(now);
+  const date = dateTimeFormat(i18n.language, { dateStyle: 'full', timeZone }).format(now);
 
   const tasks = agenda.data?.tasks ?? [];
   const open = tasks.filter((task) => task.completedAt === null);

@@ -1,3 +1,4 @@
+import { numberFormat } from '@sabaq/shared';
 import type { ParseKeys } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useAdminOverview } from '../../api/admin';
@@ -7,7 +8,7 @@ type Figure = [label: ParseKeys, value: number];
 
 function Figures({ id, title, figures }: { id: string; title: ParseKeys; figures: Figure[] }) {
   const { t, i18n } = useTranslation();
-  const format = new Intl.NumberFormat(i18n.language);
+  const format = numberFormat(i18n.language);
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
       <h2 id={id} className="text-xl font-bold text-text">

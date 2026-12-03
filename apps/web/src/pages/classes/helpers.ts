@@ -1,9 +1,15 @@
-import { can, type ClassAction, type ClassForMember, type User } from '@sabaq/shared';
+import {
+  can,
+  type ClassAction,
+  type ClassForMember,
+  type User,
+  dateTimeFormat,
+} from '@sabaq/shared';
 
 /** "09:00" as "9:00 AM" or "09:00", following the person's 12- or 24-hour preference. */
 export function formatTime(time: string, language: string, timeFormat: '12h' | '24h'): string {
   const [hours = 0, minutes = 0] = time.split(':').map(Number);
-  return new Intl.DateTimeFormat(language, {
+  return dateTimeFormat(language, {
     hour: 'numeric',
     minute: '2-digit',
     hour12: timeFormat === '12h',

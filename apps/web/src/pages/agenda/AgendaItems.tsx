@@ -1,3 +1,4 @@
+import { dateTimeFormat } from '@sabaq/shared';
 import type { AgendaSession, AgendaTask } from '@sabaq/shared';
 import { ChevronRight, FileCheck, MapPin, MoreVertical, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -52,7 +53,7 @@ export function useToggleDone() {
 
 /** The clock time of an instant in the person's time zone and format. */
 export const clockTime = (iso: string, display: DisplaySettings) =>
-  new Intl.DateTimeFormat(display.language, {
+  dateTimeFormat(display.language, {
     hour: 'numeric',
     minute: '2-digit',
     hour12: display.timeFormat === '12h',

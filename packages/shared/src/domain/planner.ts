@@ -1,3 +1,4 @@
+import { dateTimeFormat } from './intl.js';
 /**
  * The study planner: blocks of time a student reserves for their work. These functions place
  * slots on a day's grid, move and resize them in whole steps, and find what they clash with.
@@ -32,7 +33,7 @@ export function snapMinutes(minutes: number, step = SNAP_MINUTES): number {
 
 /** Minutes since midnight of an instant on the wall clock in `timeZone`. */
 export function minuteOfDay(instant: Instant, timeZone: string): number {
-  const parts = new Intl.DateTimeFormat('en-GB', {
+  const parts = dateTimeFormat('en-GB', {
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',

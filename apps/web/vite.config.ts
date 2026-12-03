@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { createHash } from 'node:crypto';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 /** Changes with every build, so the service worker and offline data are replaced together. */
 const BUILD_ID = Date.now().toString(36);
@@ -28,8 +28,53 @@ function precacheManifest(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), precacheManifest()],
+/**
+ * Adds a strict Content Security Policy to the built page, so injected markup cannot run
+ * scripts or send data anywhere but Sabaq's own API. The one inline script (which applies display
+ * preferences before the first paint) is allowed by its hash. Styles allow `unsafe-inline` because
+ * the component libraries position popovers and toasts with inline styles; styles cannot run code.
+ * The host adds `frame-ancestors`, which a <meta> policy cannot set.
+ */
+function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
+  const api = apiUrl && /^https?:\/\//.test(apiUrl) ? ` ${new URL(apiUrl).origin}` : '';
+  return {
+    name: 'sabaq-content-security-policy',
+    apply: 'build',
+    transformIndexHtml(html) {
+      const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+        ([, body]) =>
+          `'sha256-${createHash('sha256')
+            .update(body ?? '')
+            .digest('base64')}'`,
+      );
+      const policy = [
+        "default-src 'self'",
+        `script-src 'self' ${scripts.join(' ')}`,
+        "style-src 'self' 'unsafe-inline'",
+        `img-src 'self' data: blob:${api}`,
+        `connect-src 'self'${api}`,
+        "font-src 'self'",
+        "manifest-src 'self'",
+        "worker-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ].join('; ');
+      return html.replace(
+        '<meta charset="UTF-8" />',
+        `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`,
+      );
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    react(),
+    tailwindcss(),
+    precacheManifest(),
+    contentSecurityPolicy(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL),
+  ],
   define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   resolve: {
     // Use @sabaq/shared's TypeScript sources directly, so changes apply without a build.
@@ -45,15 +90,17 @@ export default defineConfig({
     sourcemap: true,
     rolldownOptions: {
       output: {
-        // Libraries change rarely: separate chunks stay cached when only the app changes.
+        // The largest libraries change rarely: separate chunks stay cached when only the app
+        // changes. Other libraries stay with the pages that use them, so a phone never downloads
+        // or runs code for pages it has not opened.
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
-            { name: 'validation', test: /node_modules[\\/]zod[\\/]/ },
-            { name: 'vendor', test: /node_modules[\\/]/ },
+            // Zod and its set-up together, so the set-up runs before any schema is created.
+            { name: 'validation', test: /node_modules[\\/]zod[\\/]|src[\\/]validation-setup/ },
           ],
         },
       },
     },
   },
-});
+}));

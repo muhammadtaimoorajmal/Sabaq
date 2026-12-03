@@ -1,4 +1,4 @@
-import { addDays, dayKeyOf, dayOfWeekOf, eachDay } from '@sabaq/shared';
+import { addDays, dayKeyOf, dayOfWeekOf, eachDay, dateTimeFormat } from '@sabaq/shared';
 import { useEffect, useState } from 'react';
 
 /** Today's calendar day in the person's time zone. */
@@ -33,7 +33,7 @@ export function formatDay(
   language: string,
   options: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' },
 ): string {
-  return new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' }).format(
+  return dateTimeFormat(language, { ...options, timeZone: 'UTC' }).format(
     new Date(`${day}T12:00:00Z`),
   );
 }

@@ -1,4 +1,11 @@
-import { addDays, assessDueDate, dayKeyOf, type TaskType, zonedDateTime } from '@sabaq/shared';
+import {
+  addDays,
+  assessDueDate,
+  dayKeyOf,
+  type TaskType,
+  zonedDateTime,
+  dateTimeFormat,
+} from '@sabaq/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWorkload } from '../../api/workload';
@@ -11,7 +18,7 @@ const WINDOW_DAYS = 3;
 
 /** The clock time of an instant in a time zone, as "HH:mm". */
 const timeOfDay = (iso: string, timeZone: string) =>
-  new Intl.DateTimeFormat('en-GB', {
+  dateTimeFormat('en-GB', {
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',

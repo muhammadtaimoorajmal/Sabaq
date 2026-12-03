@@ -38,6 +38,19 @@ describe('api', () => {
     expect(callsTo(fetchMock, 'POST', '/api/auth/refresh')).toHaveLength(1);
   });
 
+  it('uses the refresh the page started while the app downloaded, once', async () => {
+    const fetchMock = mockApi({ 'POST /api/auth/refresh': () => json(200, session()) });
+    window.sabaqEarlySession = Promise.resolve(json(200, session()));
+    await expect(refreshSession()).resolves.toMatchObject({ accessToken: expect.any(String) });
+    expect(callsTo(fetchMock, 'POST', '/api/auth/refresh')).toHaveLength(0);
+    expect(window.sabaqEarlySession).toBeUndefined();
+
+    // The early request failed (no connection then): ask again.
+    window.sabaqEarlySession = Promise.resolve(null);
+    await refreshSession();
+    expect(callsTo(fetchMock, 'POST', '/api/auth/refresh')).toHaveLength(1);
+  });
+
   it('ends the session when the refresh fails', async () => {
     mockApi({ 'GET /api/me': () => apiError(401, 'session_expired') });
     const listener = vi.fn();

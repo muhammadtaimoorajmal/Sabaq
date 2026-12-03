@@ -3,6 +3,7 @@ import {
   type Member,
   MEMBERSHIP_ROLES,
   type MembershipRole,
+  dateTimeFormat,
 } from '@sabaq/shared';
 import { LogOut, MoreVertical, UserMinus, UserCog } from 'lucide-react';
 import { useState } from 'react';
@@ -43,7 +44,7 @@ export function MembersTab({ cls }: { cls: ClassForMember }) {
   const onError = (error: Error) =>
     toast.error(t(errorKey(error instanceof ApiRequestError ? error.code : undefined)));
   const joined = (iso: string) =>
-    new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(iso));
+    dateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(iso));
 
   const leaving = removing?.user.id === user.id;
   const confirmRemoval = () => {

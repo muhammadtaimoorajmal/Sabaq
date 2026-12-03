@@ -1,3 +1,4 @@
+import { dateTimeFormat } from './intl.js';
 import type { QuietHours } from '../schemas/user.js';
 import { addDays, dayKeyOf, type Instant, toTimestamp, zonedDateTime } from './time.js';
 
@@ -60,7 +61,7 @@ export function deliveryTime(now: Instant, quietHours: QuietHours, timeZone: str
   if (!quietHours.enabled || start === end) return instant;
 
   const today = dayKeyOf(instant, timeZone);
-  const clock = new Intl.DateTimeFormat('en-GB', {
+  const clock = dateTimeFormat('en-GB', {
     timeZone,
     hour: '2-digit',
     minute: '2-digit',

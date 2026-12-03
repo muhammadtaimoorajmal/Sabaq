@@ -1,3 +1,4 @@
+import { dateTimeFormat } from '@sabaq/shared';
 import type { CourseSession, StudyGroupForUser } from '@sabaq/shared';
 import { AlertTriangle, CheckCircle2, Clock, MapPin, Users, Video } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +31,7 @@ export function useWallTime() {
   const user = useCurrentUser();
   return (time: string) => {
     const [hours = 0, minutes = 0] = time.split(':').map(Number);
-    return new Intl.DateTimeFormat(i18n.language, {
+    return dateTimeFormat(i18n.language, {
       hour: 'numeric',
       minute: '2-digit',
       hour12: user.preferences.timeFormat === '12h',

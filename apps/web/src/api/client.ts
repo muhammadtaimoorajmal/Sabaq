@@ -113,10 +113,27 @@ async function toError(response: Response): Promise<ApiRequestError> {
   );
 }
 
+declare global {
+  interface Window {
+    /** Started by index.html while the app downloads, when this device was signed in. */
+    sabaqEarlySession?: Promise<Response | null>;
+  }
+}
+
+/** The session refresh index.html started early, if any; each one is used once. */
+async function takeEarlySession(): Promise<Response | null> {
+  const early = API_BASE === '/api' ? window.sabaqEarlySession : undefined;
+  delete window.sabaqEarlySession;
+  const response = (await early) ?? null;
+  if (response) clientState.reportNetwork(true);
+  return response;
+}
+
 /** Exchanges the refresh cookie for a new session; `null` when there is no valid session. */
 export function refreshSession(): Promise<AuthResponse | null> {
   return clientState.refreshOnce(async () => {
-    const response = await send('/auth/refresh', { method: 'POST', auth: false });
+    const response =
+      (await takeEarlySession()) ?? (await send('/auth/refresh', { method: 'POST', auth: false }));
     if (!response.ok) {
       clientState.setSession(null);
       return null;

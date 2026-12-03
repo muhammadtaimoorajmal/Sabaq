@@ -1,7 +1,8 @@
+import { dateTimeFormat, relativeTimeFormat } from '@sabaq/shared';
 /** "3 minutes ago", "yesterday" … in the interface language. */
 export function relativeTime(iso: string, language: string, now = Date.now()): string {
   const seconds = Math.round((new Date(iso).getTime() - now) / 1000);
-  const format = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
+  const format = relativeTimeFormat(language, { numeric: 'auto' });
   const units: [Intl.RelativeTimeFormatUnit, number][] = [
     ['day', 86_400],
     ['hour', 3600],
@@ -25,9 +26,8 @@ export function formatWhen(
   now = new Date(),
 ): string {
   const instant = new Date(iso);
-  const year = (date: Date) =>
-    new Intl.DateTimeFormat('en', { year: 'numeric', timeZone }).format(date);
-  return new Intl.DateTimeFormat(language, {
+  const year = (date: Date) => dateTimeFormat('en', { year: 'numeric', timeZone }).format(date);
+  return dateTimeFormat(language, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

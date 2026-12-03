@@ -5,6 +5,7 @@ import axe from 'axe-core';
 import type { ReactElement, ReactNode } from 'react';
 import { AppProviders } from '../app/AppProviders';
 import { createI18n } from '../i18n';
+import { ur } from '../i18n/locales/ur';
 import { mergePreferences } from '../preferences/preferences';
 
 /** Renders inside every app provider, with optional preference overrides. */
@@ -14,7 +15,7 @@ export function renderWithProviders(
 ): RenderResult & { user: ReturnType<typeof userEvent.setup>; preferences: Preferences } {
   const merged = mergePreferences(DEFAULT_PREFERENCES, preferences);
   const user = userEvent.setup();
-  const i18n = createI18n(merged.language);
+  const i18n = createI18n(merged.language, ur);
   // A wrapper (not a parent element) keeps the providers in place when tests rerender.
   const result = render(ui, {
     wrapper: ({ children }: { children: ReactNode }) => (

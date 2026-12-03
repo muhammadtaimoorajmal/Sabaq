@@ -1,4 +1,4 @@
-import { TIME_FORMATS } from '@sabaq/shared';
+import { TIME_FORMATS, dateTimeFormat } from '@sabaq/shared';
 import { useTranslation } from 'react-i18next';
 import { Button, Field, SegmentedControl, Select } from '../../components/ui';
 import { usePreferences } from '../../preferences/PreferencesProvider';
@@ -11,7 +11,7 @@ export function RegionalSettings({ id = 'regional' }: { id?: string }) {
   const { t, i18n } = useTranslation();
   const { preferences, update } = usePreferences();
   const device = browserTimeZone();
-  const days = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', timeZone: 'UTC' });
+  const days = dateTimeFormat(i18n.language, { weekday: 'long', timeZone: 'UTC' });
   // 4 January 2026 was a Sunday, so adding the day number gives that weekday.
   const dayName = (day: number) => days.format(new Date(Date.UTC(2026, 0, 4 + day)));
 

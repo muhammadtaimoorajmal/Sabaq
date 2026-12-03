@@ -38,6 +38,14 @@ describe('translations', () => {
     const t = createI18n('en').t;
     expect(t('form.errorSummaryTitle', { count: 1 })).toBe('There is 1 problem to fix');
     expect(t('form.errorSummaryTitle', { count: 3 })).toBe('There are 3 problems to fix');
-    expect(createI18n('ur').t('form.charactersLeft', { count: 5 })).toBe('5 حروف باقی ہیں');
+    expect(createI18n('ur', ur).t('form.charactersLeft', { count: 5 })).toBe('5 حروف باقی ہیں');
+  });
+
+  it('downloads Urdu only when someone switches to it', async () => {
+    const i18n = createI18n('en');
+    expect(i18n.hasResourceBundle('ur', 'translation')).toBe(false);
+    await i18n.changeLanguage('ur');
+    expect(i18n.language).toBe('ur');
+    expect(i18n.t('form.charactersLeft', { count: 5 })).toBe('5 حروف باقی ہیں');
   });
 });

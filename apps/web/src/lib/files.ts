@@ -1,4 +1,4 @@
-import { type FileKind, SNIFF_BYTES, sniffFileKind } from '@sabaq/shared';
+import { type FileKind, SNIFF_BYTES, sniffFileKind, numberFormat } from '@sabaq/shared';
 
 /**
  * What a file really is, read from its first bytes on this device. Nothing is uploaded.
@@ -24,7 +24,7 @@ export function formatSize(bytes: number, language: string): string {
       : bytes >= KB
         ? [bytes / KB, 'kilobyte']
         : [bytes, 'byte'];
-  return new Intl.NumberFormat(language, {
+  return numberFormat(language, {
     style: 'unit',
     unit,
     unitDisplay: unit === 'byte' ? 'long' : 'short',
