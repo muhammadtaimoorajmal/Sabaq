@@ -98,7 +98,7 @@ Sabaq/
 ├── packages/
 │   └── shared/       Types, validation schemas and domain logic
 ├── e2e/              End-to-end, accessibility and Lighthouse tests (Playwright)
-├── scripts/          Repository checks (links, secrets, research evidence) and survey analysis
+├── scripts/          Repository checks (links, secrets, research evidence), survey analysis, app icons
 ├── docs/             Vision, roadmap, research, design, decisions, testing
 ├── .github/          Workflows, issue and pull request templates, Dependabot
 ├── .husky/           Git hooks: formatting and linting before each commit, commit messages
@@ -151,9 +151,10 @@ Everything below runs on your computer with `npm run dev`, using a temporary dem
 | Planner | Drag tasks into study time, or plan entirely with the keyboard, with class clashes, undo and redo |
 | Study groups | Groups per course ranked by how well they fit your timetable, join requests, and suggested free meeting times |
 | Notifications | A notification center, reminders before deadlines, per-kind settings, digests, quiet hours, focus mode and an optional e-mail digest |
+| Power features | A command palette (Ctrl+K) that finds any page, action, task, announcement, class or group; keyboard shortcuts that can be turned off; help for every page and a short tour; deadlines and classes in Google Calendar, Outlook or Apple Calendar; installable as an app; undo after deleting a personal task |
 | Personalization | Light, dark and high-contrast themes, text size, density, reduced motion, English and Urdu (right to left), settings that follow you to every device |
 
-Still to come: power features and polish, hardening, the usability benchmark and the hosted launch. See the [roadmap](#roadmap).
+Still to come: hardening, the usability benchmark and the hosted launch. See the [roadmap](#roadmap).
 
 ## Roadmap
 
@@ -199,7 +200,7 @@ Sabaq is built in 30 milestones, each verified before release. Details are in th
 - [x] M24 · Planner
 - [x] M25 · Study Group Finder
 - [x] M26 · Notifications and focus mode
-- [ ] M27 · Power features and polish
+- [x] M27 · Power features and polish
 
 **Quality and launch**
 
