@@ -17,6 +17,7 @@ export * from './schemas/user.js';
 // Domain logic
 export * from './domain/agenda.js';
 export * from './domain/announcements.js';
+export * from './domain/calendar.js';
 export * from './domain/join-code.js';
 export * from './domain/notifications.js';
 export * from './domain/paste.js';

@@ -18,7 +18,7 @@ An open-source academic companion that brings every deadline, announcement and s
 ---
 
 > [!NOTE]
-> Sabaq is under active development and is not usable yet. This README only describes what already exists; the live app will be linked here once it is deployed.
+> Sabaq is under active development. Everything described here runs locally today with demo data (see [Getting started](#getting-started)); the hosted app will be linked here once it is deployed.
 
 ## Why Sabaq
 
@@ -129,13 +129,31 @@ npm run check      # everything CI runs: format, lint, docs, types, tests
 | `npm run lint:links` | Verifies that every link and heading anchor in the documentation resolves |
 | `npm run lint:research` | Checks that every research insight cites at least two independent sources |
 | `npm run lint:secrets` | Fails if any tracked file contains something that looks like a real secret (a database address with a password, or a known token or key format) |
+| `npm run deps:outdated` | Lists dependencies with newer versions, to update on `main` |
 | `npm run typecheck` | Type-checks with TypeScript in strict mode |
 | `npm run test` | Runs all tests with coverage (domain logic must stay at 100%) |
 | `npm run test:e2e` | Runs the end-to-end tests in a real browser: user journeys, keyboard access, accessibility scans with color contrast, small screens and Lighthouse |
 | `npm run build` | Builds every workspace package |
 | `npm run research:survey` | Validates the survey export and writes the analysis with charts and hypothesis verdicts |
 
-The API, its database and authentication are in place ([`apps/api`](apps/api/README.md), [data model](docs/data-model.md)), and so is the web app's [design system](docs/design-system/README.md), app shell and account screens ([`apps/web`](apps/web/README.md)): create an account, confirm the e-mail address, sign in (or use a demo account), recover a forgotten password, change the password and manage signed-in devices; create a class, invite with a code, link or QR code, join in seconds, manage members, roles and courses; a short welcome after sign-up; profile and photo; display, time and notification settings that follow you to every device; download your data or delete your account; structured announcements (deadlines become tasks for the whole class), an inbox with unread counts, edit history and live "seen by" receipts; paste a chat message to draft an announcement, with every detected detail highlighted for checking; Today (next deadline, overdue, due today, today's classes with cancellations and room changes) and a timeline in list, week and month views; personal tasks; mark as done with undo; works offline after the first visit; a Submission Checker that checks a file's name, type, real content, size and timing against the task's rules in the browser, before submitting, with the exact fixes; a workload calendar and table for each person and class, and a warning with lighter days when a new due date lands on a busy day; a weekly planner where tasks are dragged into study time, or planned entirely with the keyboard, with class clashes, undo and redo; study groups per course that rank by how well they fit your timetable, with join requests and suggested free meeting times; a notification center with reminders before deadlines, per-kind settings, digests, quiet hours and focus mode. No database or e-mail setup is needed for development. Product screens arrive in the next milestones; see the [roadmap](#roadmap).
+### What works today
+
+Everything below runs on your computer with `npm run dev`, using a temporary demo database and demo accounts; no database or e-mail setup is needed. See [`apps/web`](apps/web/README.md) for the screens and [`apps/api`](apps/api/README.md) for the API.
+
+| Area | What you can do |
+| --- | --- |
+| Accounts | Sign up, confirm your e-mail, sign in (or use a demo account), recover a password, manage signed-in devices, a short welcome, profile and photo, download your data or delete your account |
+| Classes | Create a class, invite with a code, link or QR code, join in seconds, manage members, roles, courses and timetables |
+| Announcements | Six structured types (a deadline becomes a task for the whole class), an inbox with unread counts, edit history, live "seen by" receipts, and paste-to-structure for chat messages |
+| Today and Timeline | The next deadline first, overdue work, today's classes with cancellations and room changes, list, week and month views, personal tasks, mark as done with undo, works offline after the first visit |
+| Submission Checker | Checks a file's name, type, real content, size and timing against the task's rules in the browser, before submitting, with the exact fixes |
+| Workload | A calendar and table of how heavy each day is, per person and per class, and lighter days suggested while choosing a due date |
+| Planner | Drag tasks into study time, or plan entirely with the keyboard, with class clashes, undo and redo |
+| Study groups | Groups per course ranked by how well they fit your timetable, join requests, and suggested free meeting times |
+| Notifications | A notification center, reminders before deadlines, per-kind settings, digests, quiet hours, focus mode and an optional e-mail digest |
+| Personalization | Light, dark and high-contrast themes, text size, density, reduced motion, English and Urdu (right to left), settings that follow you to every device |
+
+Still to come: power features and polish, hardening, the usability benchmark and the hosted launch. See the [roadmap](#roadmap).
 
 ## Roadmap
 

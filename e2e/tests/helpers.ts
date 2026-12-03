@@ -25,6 +25,17 @@ export async function signIn(page: Page, next = '/') {
 
 /** Every WCAG 2.2 A and AA rule axe knows, including color contrast, which needs a real browser. */
 export async function expectNoViolations(page: Page) {
+  // Scan confirmations at rest: halfway through fading in or out, their text measures as faint.
+  await page
+    .waitForFunction(
+      () =>
+        [...document.querySelectorAll<HTMLElement>('[data-sonner-toast]')].every(
+          (toast) => toast.getAnimations().length === 0 && getComputedStyle(toast).opacity === '1',
+        ),
+      undefined,
+      { timeout: 5_000 },
+    )
+    .catch(() => undefined);
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .analyze();

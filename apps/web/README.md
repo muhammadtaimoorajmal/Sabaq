@@ -3,7 +3,7 @@
 The Sabaq web app: React 19, TypeScript, Vite and Tailwind CSS 4, with accessible components built on Radix primitives. It shares validation and domain logic with the API through [`@sabaq/shared`](../../packages/shared/README.md).
 
 > [!NOTE]
-> The design system, app shell and account screens are in place: sign-up, e-mail confirmation, sign-in with optional demo accounts, password recovery, settings with password change and signed-in devices, and error and not-found pages. Product features arrive in the next milestones; see the [roadmap](../../docs/roadmap.md).
+> Every screen described below works today: accounts, classes, announcements, Today and the timeline, the Submission Checker, workload, the planner, study groups, notifications and personalization. What comes next is in the [roadmap](../../docs/roadmap.md).
 
 ## Running locally
 
