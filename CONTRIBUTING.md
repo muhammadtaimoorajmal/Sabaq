@@ -12,10 +12,15 @@ Thank you for helping make Sabaq better. This guide explains how to contribute; 
 
 ## Workflow
 
+The repository has one branch, `main`. Work lands there in small, verified steps, each one passing `npm run check`, the end-to-end tests and continuous integration.
+
 1. Open or pick an issue. Use the **Usability finding** form for anything confusing, slow or inaccessible.
-2. Create a branch from `main`, for example `feat/join-class`, `fix/timeline-focus-order` or `docs/personas`.
-3. Make the change and run `npm run check` before pushing. Git hooks already format and lint staged files and validate your commit message.
-4. Open a pull request using the template. Continuous integration must pass before merging.
+2. Fork the repository and make the change in your fork. Run `npm run check` (and `npm run test:e2e` for interface changes) before pushing. Git hooks already format and lint staged files and validate your commit message.
+3. Open a pull request against `main` using the template. Continuous integration must pass before it is merged.
+
+## Dependencies
+
+Dependencies are pinned to exact versions. They are not updated by bot pull requests: `npm run deps:outdated` lists what is newer, and updates are applied on `main` together, tested like any other change. Packages that must move together (for example the TanStack Query packages) are updated in one step, and major versions wait until every tool that depends on them supports them (see the notes in `.github/dependabot.yml`).
 
 ## Commit messages
 

@@ -1,3 +1,6 @@
+# All work happens on main, so Dependabot opens no pull requests (and creates no branches).
+# Updates are listed with `npm run deps:outdated` and applied on main, tested like any change.
+# The settings below still describe what an update may and may not include.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -5,7 +8,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       prefix: build
       include: scope
@@ -31,5 +34,6 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    open-pull-requests-limit: 0
     commit-message:
       prefix: ci
