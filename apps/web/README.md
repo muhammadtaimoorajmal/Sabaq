@@ -51,6 +51,12 @@ Open <http://localhost:5173> and sign in with the demo student `zara.ahmed@north
 - **Undo, or a clear question.** Changes that only affect you can be undone: marking work done, deleting a personal task, every planner change. Actions that reach other people (deleting an announcement or a group, removing a member) ask first instead, because undoing them could not take back what others already saw.
 - **Opening a form from an address.** `?new=task` on Today, `?new=slot` on the Planner, `?new=announcement` in the Inbox and `?new=group` on Study groups open the form, then tidy the address, so the palette and app shortcuts can start these actions.
 
+## Admin console
+
+| Screen | Path | Highlights |
+| --- | --- | --- |
+| Admin | `/admin` (in the sidebar, the account menu and the palette, for admins only) | Overview figures; people with search, role and status filters, to make or remove admins and to suspend accounts or lift suspensions; classes with search and status, to archive and restore. Each change asks first and names its effect; lists page 25 at a time and announce "26–50 of 112". The tab is kept in the address (`?tab=people`). People who are not admins see a clear message, and the API refuses them too |
+
 ## Account screens
 
 | Screen | Path | Highlights |
@@ -189,7 +195,8 @@ src/
 ├── components/ui/    The component library (see docs/design-system)
 ├── i18n/             Translations (English, Urdu) and setup
 ├── pages/            Screens, one folder per feature:
-│   ├── account/          Settings, profile, photo, password, data export
+│   ├── account/          Settings, profile, photo, password, data export, calendar
+│   ├── admin/            The admin console
 │   ├── agenda/           Timeline, task items, personal task editor
 │   ├── announcements/    Inbox, feed, composer, paste-to-structure, receipts
 │   ├── auth/             Sign in, sign up, password recovery, e-mail confirmation

@@ -37,6 +37,7 @@ type PageKey =
   | 'workload'
   | 'tasks'
   | 'settings'
+  | 'admin'
   | 'other';
 
 /** Which page's tip to show, from the address. */
@@ -53,6 +54,7 @@ export function pageOf(pathname: string): PageKey {
     'workload',
     'tasks',
     'settings',
+    'admin',
   ];
   return (known as string[]).includes(first) ? (first as PageKey) : 'other';
 }

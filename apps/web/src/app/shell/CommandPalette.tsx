@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { api } from '../../api/client';
 import { useClasses } from '../../api/classes';
-import { useAuth } from '../../auth/AuthProvider';
+import { useAuth, useCurrentUser } from '../../auth/AuthProvider';
 import { useFocus } from '../../pages/notifications/focus';
 import { usePreferences } from '../../preferences/PreferencesProvider';
 import { cn } from '../../lib/cn';
@@ -42,6 +42,7 @@ export function useCommands(): Command[] {
   const install = useInstallPrompt();
   const classes = useClasses().data ?? [];
   const manages = classes.some((cls) => MANAGER_ROLES.has(cls.role));
+  const isAdmin = useCurrentUser().platformRole === 'admin';
   const go = (path: string) => () => void navigate(path);
   const c = (key: string) => t(`palette.commands.${key as 'today'}`);
   const groups = {
@@ -101,6 +102,13 @@ export function useCommands(): Command[] {
       group: groups.go,
       keywords: 'preferences account profile',
       run: go('/settings'),
+    },
+    isAdmin && {
+      id: 'admin',
+      label: c('admin'),
+      group: groups.go,
+      keywords: 'admin users people accounts suspend classes archive',
+      run: go('/admin'),
     },
     {
       id: 'add-task',

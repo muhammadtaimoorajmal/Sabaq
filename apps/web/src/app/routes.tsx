@@ -160,6 +160,12 @@ export const routes: RouteObject[] = [
               })),
           },
           {
+            path: 'admin',
+            handle: handle('admin.title'),
+            lazy: () =>
+              import('../pages/admin/AdminPage').then((m) => ({ Component: m.AdminPage })),
+          },
+          {
             path: 'settings',
             handle: handle('nav.settings'),
             lazy: () =>

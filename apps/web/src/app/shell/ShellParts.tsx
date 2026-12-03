@@ -1,4 +1,12 @@
-import { Bell, CircleHelp, Compass, LogOut, Settings, SlidersHorizontal } from 'lucide-react';
+import {
+  Bell,
+  CircleHelp,
+  Compass,
+  LogOut,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useNavigate } from 'react-router';
@@ -140,6 +148,11 @@ export function AccountMenu() {
               {t('shell.display')}
             </MenuItem>
           )}
+          {user.platformRole === 'admin' && (
+            <MenuItem icon={<ShieldCheck />} onSelect={() => void navigate('/admin')}>
+              {t('nav.admin')}
+            </MenuItem>
+          )}
           <MenuItem icon={<CircleHelp />} onSelect={shell.openHelp}>
             {t('help.title')}
           </MenuItem>
@@ -167,6 +180,7 @@ export function AccountMenu() {
 export function PrimaryNavigation() {
   const { t } = useTranslation();
   const wide = useMediaQuery(WIDE_SCREEN);
+  const isAdmin = useCurrentUser().platformRole === 'admin';
   const { focusing } = useFocus();
   // Focus mode hides unread counts.
   const count = useUnreadCount().data?.total ?? 0;
@@ -180,7 +194,7 @@ export function PrimaryNavigation() {
           : 'fixed inset-x-0 bottom-0 z-30 flex border-t-default border-border bg-surface pb-[env(safe-area-inset-bottom)] shadow-lg',
       )}
     >
-      {NAV_ITEMS.filter((item) => wide || !item.wideOnly).map(
+      {NAV_ITEMS.filter((item) => (wide || !item.wideOnly) && (!item.adminOnly || isAdmin)).map(
         ({ to, label, icon: Icon, end, showsUnread }) => (
           <NavLink
             key={to}

@@ -20,6 +20,7 @@ export const DEMO_ACCOUNTS = [
   { role: 'demoStudent', email: 'zara.ahmed@northfield.example' },
   { role: 'demoClassRep', email: 'hamza.khan@northfield.example' },
   { role: 'demoInstructor', email: 'ayesha.siddiqui@northfield.example' },
+  { role: 'demoAdmin', email: 'admin@northfield.example' },
 ] as const;
 export const DEMO_PASSWORD = 'sabaq-demo';
 
