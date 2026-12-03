@@ -24,6 +24,8 @@ export const API_ERROR_CODES = [
   'unsupported_media_type',
   'rate_limited',
   'account_locked',
+  'account_suspended',
+  'last_admin',
   'internal_error',
   'service_unavailable',
 ] as const;

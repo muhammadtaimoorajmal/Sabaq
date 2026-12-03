@@ -1,4 +1,5 @@
 // Schemas and types
+export * from './schemas/admin.js';
 export * from './schemas/agenda.js';
 export * from './schemas/workload.js';
 export * from './schemas/announcement.js';
