@@ -213,10 +213,11 @@ For the product itself, see the [vision](vision.md).
 
 ## Quality and launch
 
-### M28 · Hardening
+### M28 · Hardening ✅
 
 - Admin console; full accessibility audit (automated checks on every page in CI, keyboard-only pass, screen-reader pass, 200% zoom, right-to-left pass); complete end-to-end suite; security review against the OWASP Top 10 and a dependency audit; performance budget (Lighthouse ≥ 90 on mobile).
 - **Done when:** all suites pass in CI with zero critical or serious accessibility violations.
+- **Results:** [accessibility audit](testing/accessibility-audit.md) (230 axe scans, no violations), [security review](testing/security-review.md) (no open findings, `npm audit` clean) and [performance](testing/performance.md). The size budget is enforced in CI; Lighthouse on a phone measures 60–86, so **the goal of 90 is still open**, with the cause and the next steps recorded. The screen-reader pass is run by people, following the [protocol](testing/screen-reader-protocol.md).
 
 ### M29 · Usability benchmark
 
