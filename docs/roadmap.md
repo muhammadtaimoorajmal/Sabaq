@@ -146,14 +146,14 @@ For the product itself, see the [vision](vision.md).
 - **Deliverables:** register, sign in, verify email, resend verification, forgot and reset password; validation in plain language at the right moment; password strength meter, show/hide toggle, Caps Lock warning; autocomplete that works with password managers; clear loading and success states; returning the user to where they were after the session expires.
 - **Done when:** end-to-end tests cover every flow; zero accessibility violations.
 
-### M16 · Deployment
+### M16 · Deployment ✅
 
 - **Goal:** Anyone can use Sabaq from anywhere.
 - **Depends on:** M15.
 - **Deliverables:** API on Render with a health check; web app on Vercel with the `/api` rewrite; production database and network rules; automatic deployment of `main`; deployment runbook; live link in the README.
 - **Done when:** register → verify → sign in works on the live site from a phone on mobile data.
 - **Requires:** Vercel and Render accounts connected to the repository.
-- **Progress:** live at <https://sabaq-study.vercel.app>. The API is on Render (`main` deploys once checks pass) and the data is on Atlas with the demo class loaded. The security headers and the refusal of other sites are verified on the live site, which scores 95–96 for performance on a simulated mid-range phone. The first test from a phone found sign-up hanging and no e-mail, because the host blocks SMTP: fixed by sending through Brevo's HTTPS API without making anyone wait. Still to check: register → confirm → sign in from a phone on mobile data, and that rate limits see each visitor's own address.
+- **Result:** live at <https://sabaq-study.vercel.app>: the web app on Vercel, the API on Render (`main` deploys once its checks pass, kept awake by a scheduled job), data on MongoDB Atlas with the demo class, e-mail through Brevo's HTTPS API. Register → confirm → sign in passed on a phone on mobile data. The security headers and the refusal of other sites are verified on the live site, which scores 95–96 for performance on a simulated mid-range phone. The first phone test found sign-up hanging and no e-mail, because the host blocks SMTP; it was fixed by sending through Brevo's HTTPS API without making anyone wait. Each release also publishes the API as a container image. Follow-up: confirm with `DEBUG_CLIENT_IP` that rate limits see each visitor's own address.
 
 ## Features (each built end to end: API, interface, tests)
 
