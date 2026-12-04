@@ -1,0 +1,44 @@
+# Render blueprint for the Sabaq API. See docs/guides/deployment.md.
+# Secrets are marked `sync: false`: Render asks for them once, in its dashboard, and they are
+# never stored in this repository.
+services:
+  - type: web
+    name: sabaq-api
+    runtime: node
+    plan: free
+    # Closest Render region to the database (AWS Mumbai) and to most people using Sabaq.
+    region: singapore
+    branch: main
+    # Deploy only commits whose checks passed on GitHub.
+    autoDeployTrigger: checksPass
+    # Dev dependencies hold the TypeScript compiler, so they are installed for the build.
+    buildCommand: npm ci --include=dev && npm run build -w @sabaq/shared && npm run build -w @sabaq/api
+    startCommand: npm run start -w @sabaq/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '22'
+      - key: MONGODB_DB_NAME
+        value: sabaq
+      # People reach the API through the web app's address (a rewrite on Vercel), so each
+      # request passes two proxies: Vercel's and Render's.
+      - key: TRUST_PROXY
+        value: '2'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: '587'
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
