@@ -5,7 +5,7 @@
   "buildCommand": "npm run build -w @sabaq/web",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://sabaq-api.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://sabaq-api-363v.onrender.com/api/:path*" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
