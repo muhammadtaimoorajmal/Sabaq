@@ -45,6 +45,7 @@ class ClientState {
 
   setSession(session: AuthResponse | null) {
     this.accessToken = session?.accessToken ?? null;
+    rememberSignedIn(session !== null);
     for (const listener of this.sessionListeners) listener(session);
   }
 
@@ -129,9 +130,37 @@ async function takeEarlySession(): Promise<Response | null> {
   return response;
 }
 
+/**
+ * Whether this device has a session to renew. Only the fact is kept, never a token (the session
+ * itself is an HTTP-only cookie the page cannot read), so someone who has never signed in here
+ * does not send a renewal that can only fail.
+ */
+export const SIGNED_IN_KEY = 'sabaq.signedIn';
+
+function rememberSignedIn(signedIn: boolean) {
+  try {
+    if (signedIn) localStorage.setItem(SIGNED_IN_KEY, '1');
+    else localStorage.removeItem(SIGNED_IN_KEY);
+  } catch {
+    // Storage can be unavailable (private modes); renewing is then always attempted.
+  }
+}
+
+function maySignIn(): boolean {
+  try {
+    return localStorage.getItem(SIGNED_IN_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+
 /** Exchanges the refresh cookie for a new session; `null` when there is no valid session. */
 export function refreshSession(): Promise<AuthResponse | null> {
   return clientState.refreshOnce(async () => {
+    if (!maySignIn()) {
+      clientState.setSession(null);
+      return null;
+    }
     const response =
       (await takeEarlySession()) ?? (await send('/auth/refresh', { method: 'POST', auth: false }));
     if (!response.ok) {

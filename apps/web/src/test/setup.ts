@@ -9,6 +9,8 @@ configure({ asyncUtilTimeout: 3000 });
 beforeEach(() => {
   // Every test starts signed out, with a healthy API; tests replace routes as needed.
   mockApi();
+  // As on a device that has signed in before, so the app asks the API whether a session is left.
+  localStorage.setItem('sabaq.signedIn', '1');
 });
 
 afterEach(() => {

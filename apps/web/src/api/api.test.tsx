@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { apiError, callsTo, json, mockApi, session } from '../test/api';
-import { api, ApiRequestError, clientState, refreshSession } from './client';
+import { api, ApiRequestError, clientState, refreshSession, SIGNED_IN_KEY } from './client';
 import { ConnectionProvider, RETRY_DELAYS_MS, useConnection, WAKING_AFTER_MS } from './connection';
 import { createQueryClient } from './query-client';
 
@@ -60,6 +60,19 @@ describe('api', () => {
     expect(listener).toHaveBeenLastCalledWith(null);
     expect(clientState.accessToken).toBeNull();
     stop();
+  });
+
+  it('does not ask to renew a session on a device that has never signed in', async () => {
+    localStorage.removeItem(SIGNED_IN_KEY);
+    const fetchMock = mockApi();
+    await expect(refreshSession()).resolves.toBeNull();
+    expect(callsTo(fetchMock, 'POST', '/api/auth/refresh')).toHaveLength(0);
+
+    // Signing in remembers it; the session ending forgets it.
+    clientState.setSession(session());
+    expect(localStorage.getItem(SIGNED_IN_KEY)).toBe('1');
+    clientState.setSession(null);
+    expect(localStorage.getItem(SIGNED_IN_KEY)).toBeNull();
   });
 
   it('turns API errors, unexpected bodies and network failures into ApiRequestError', async () => {

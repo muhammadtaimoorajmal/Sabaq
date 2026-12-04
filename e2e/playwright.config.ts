@@ -24,6 +24,12 @@ export default defineConfig({
     : 'list',
   use: {
     baseURL: WEB_URL,
+    // Tests often create accounts through the API rather than the sign-in screen, so each browser
+    // starts as a device that has signed in before; the app then asks whether a session is left.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: WEB_URL, localStorage: [{ name: 'sabaq.signedIn', value: '1' }] }],
+    },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
