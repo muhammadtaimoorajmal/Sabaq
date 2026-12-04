@@ -1,6 +1,6 @@
 {
   "name": "@sabaq/shared",
-  "version": "0.0.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Schemas, types and domain logic shared by the Sabaq web app and API.",
   "license": "MIT",

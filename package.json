@@ -1,6 +1,6 @@
 {
   "name": "sabaq",
-  "version": "0.0.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Open-source academic companion: every deadline, announcement and submission rule in one structured place.",
   "license": "MIT",
@@ -40,7 +40,8 @@
     "size": "node scripts/check-bundle.mjs",
     "check": "npm run format:check && npm run lint && npm run lint:md && npm run lint:links && npm run lint:progress && npm run lint:research && npm run lint:secrets && npm run typecheck && npm run test && npm run build && npm run size",
     "research:survey": "node scripts/research/analyze-survey.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "screenshots": "playwright test -c e2e/screenshots.config.ts && node scripts/make-tour.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -49,6 +50,7 @@
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.65.1",
     "@types/node": "22.20.7",
+    "@types/pngjs": "6.0.5",
     "@vitest/coverage-v8": "5.1.2",
     "chrome-launcher": "1.2.3",
     "concurrently": "10.0.7",
@@ -56,11 +58,13 @@
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react-hooks": "7.1.1",
+    "gifenc": "1.0.3",
     "globals": "17.14.0",
     "husky": "9.1.7",
     "lighthouse": "13.6.0",
     "lint-staged": "17.6.3",
     "markdownlint-cli2": "0.24.2",
+    "pngjs": "7.0.0",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",

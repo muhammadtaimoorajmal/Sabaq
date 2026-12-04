@@ -1,0 +1,13 @@
+# Keep the image small and free of secrets: only sources are sent to the build.
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.course
+docs
+e2e
+test-results
+playwright-report

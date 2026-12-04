@@ -5,7 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-04
+
+The public beta: every feature of the first version is built, tested and live at <https://sabaq-study.vercel.app>. Still to come before 1.0: the usability benchmark and the launch.
+
 ### Added
+
+- A container image of the API, published to GitHub Packages with every release (`ghcr.io/muhammadtaimoorajmal/sabaq-api`), with a health check and a non-root user; built from `apps/api/Dockerfile`.
+- Releases are published automatically: pushing a version tag builds the image and creates a GitHub release with that version's notes from this changelog.
+- Screenshots of every main screen on desktop and phone, in light, dark and Urdu, and an animated tour, all captured from the real app with `npm run screenshots`.
 
 - Visitor counts with Vercel Web Analytics on the hosted app: no cookies and nothing that identifies a person, served from Sabaq's own address; builds made anywhere else do not include it.
 - A scheduled job keeps the API awake, so visitors no longer wait up to a minute after a quiet spell.
@@ -81,3 +89,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Workspace packages build before the applications that depend on them, and type checks and tests read `@sabaq/shared` from its sources, so no build step is needed first.
 - Prettier, commitlint and lint-staged settings moved into `package.json` to keep the repository root tidy.
 - Dependabot no longer proposes major upgrades of ESLint, TypeScript and Node.js type definitions until the plugins that depend on them support the new versions.
+
+[Unreleased]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/muhammadtaimoorajmal/Sabaq/releases/tag/v0.9.0
