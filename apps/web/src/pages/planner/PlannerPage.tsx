@@ -39,7 +39,8 @@ import { type ChangeKind, type SlotChange, TASK_DRAG_TYPE, WeekGrid } from './We
 
 const DEFAULT_LENGTH = 60;
 /** Tasks listed before "Show all", so the week stays near the top on phones. */
-const WORK_SHOWN = 5;
+/** Tasks listed before "Show all": fewer on phones, so the day itself is close to the top. */
+const WORK_SHOWN = { wide: 5, narrow: 2 };
 const KEYS_ID = 'planner-keys';
 
 type SlotFields = Pick<StudySlot, 'title' | 'taskId' | 'start' | 'end'>;
@@ -85,6 +86,7 @@ export function PlannerPage() {
   const focusSlot = useRef<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [showAllWork, setShowAllWork] = useState(false);
+  const workShown = wide ? WORK_SHOWN.wide : WORK_SHOWN.narrow;
   const scroller = useRef<HTMLDivElement>(null);
   const [sheet, setSheet] = useState<
     | { mode: 'add'; values: SlotValues }
@@ -443,7 +445,7 @@ export function PlannerPage() {
             <p className="text-muted">{t('planner.nothingToPlan')}</p>
           ) : (
             <ul className="flex flex-col gap-2">
-              {tasks.slice(0, showAllWork ? 20 : WORK_SHOWN).map((task) => {
+              {tasks.slice(0, showAllWork ? 20 : workShown).map((task) => {
                 const minutes = planned.get(task.id) ?? 0;
                 return (
                   // Dragging is a shortcut for mouse users; the Plan button does the same.
@@ -491,7 +493,7 @@ export function PlannerPage() {
               })}
             </ul>
           )}
-          {tasks.length > WORK_SHOWN && (
+          {tasks.length > workShown && (
             <Button
               variant="ghost"
               size="sm"

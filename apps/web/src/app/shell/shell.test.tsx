@@ -89,6 +89,14 @@ describe('command palette', () => {
     await waitFor(() => expect(router.state.location.search).toBe(''));
   });
 
+  it('has a Close button, for touch screens without an Escape key', async () => {
+    const { user } = start();
+    await user.click(await screen.findByRole('button', { name: /Search and commands/ }));
+    const palette = await screen.findByRole('dialog', { name: 'Search and commands' });
+    await user.click(within(palette).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'Search and commands' })).not.toBeInTheDocument();
+  });
+
   it('searches tasks, announcements and more in the person’s classes', async () => {
     const results: SearchResults = {
       ...NO_RESULTS,

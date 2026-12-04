@@ -99,6 +99,10 @@ export const en = {
         'We sent a link to {{email}}. Confirming it lets you recover your account if you forget your password.',
       resend: 'Send the link again',
       resent: 'Sent. Check your inbox, and your spam folder.',
+      remindLater: 'Remind me later',
+      later_one: 'We will remind you again in {{count}} day. You can also confirm from Settings.',
+      later_other:
+        'We will remind you again in {{count}} days. You can also confirm from Settings.',
       checking: 'Confirming your e-mail address…',
       successTitle: 'E-mail address confirmed',
       successBody: 'Thank you. Your account is all set.',
@@ -200,6 +204,7 @@ export const en = {
     },
     share: {
       title: 'Invite your class',
+      studentTitle: 'Invite classmates',
       body: 'Anyone with this code or link can join as a student.',
       code: 'Join code',
       copyCode: 'Copy code',

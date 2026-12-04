@@ -332,6 +332,28 @@ describe('e-mail verification', () => {
     const [, init] = callsTo(fetchMock, 'POST', '/api/auth/resend-verification')[0] ?? [];
     expect(JSON.parse(String(init?.body))).toEqual({ email: TEST_USER.email });
   });
+
+  it('stays off the pages people work on, and can be put off for a week', async () => {
+    const { user, router } = start('/', {
+      'POST /api/auth/refresh': () => json(200, session(unverified)),
+    });
+    const title = 'Confirm your e-mail address';
+    expect(await screen.findByText(title)).toBeInTheDocument();
+    await act(() => router.navigate('/timeline'));
+    await waitFor(() => expect(screen.queryByText(title)).not.toBeInTheDocument());
+    await act(() => router.navigate('/'));
+    await user.click(await screen.findByRole('button', { name: 'Remind me later' }));
+    expect(screen.queryByText(title)).not.toBeInTheDocument();
+    expect(
+      await screen.findByText(
+        'We will remind you again in 7 days. You can also confirm from Settings.',
+      ),
+    ).toBeInTheDocument();
+    // Settings still offers it.
+    await act(() => router.navigate('/settings'));
+    expect(await screen.findByText(title)).toBeInTheDocument();
+    window.localStorage.removeItem('sabaq.verifyReminderHiddenUntil');
+  });
 });
 
 describe('changing the password', () => {

@@ -66,12 +66,9 @@ export function ShareCard({ cls }: { cls: ClassForMember }) {
     else toast.error(t('classes.share.copyFailed'));
   };
 
-  return (
-    <Card className="flex flex-col gap-4">
-      <div>
-        <h2 className="text-lg font-bold text-text">{t('classes.share.title')}</h2>
-        <p className="text-sm text-muted">{t('classes.share.body')}</p>
-      </div>
+  const canManage = allowed(user, cls, 'class.regenerate_join_code');
+  const invite = (
+    <>
       <p className="flex flex-col">
         <span className="text-sm font-semibold text-muted">{t('classes.share.code')}</span>
         <span
@@ -112,13 +109,39 @@ export function ShareCard({ cls }: { cls: ClassForMember }) {
           <QrCode aria-hidden="true" />
           {t('classes.share.showQr')}
         </Button>
-        {allowed(user, cls, 'class.regenerate_join_code') && (
+        {canManage && (
           <Button size="sm" variant="ghost" onClick={() => setConfirmOpen(true)}>
             <RefreshCw aria-hidden="true" />
             {t('classes.share.regenerate')}
           </Button>
         )}
       </div>
+    </>
+  );
+
+  return (
+    <Card className="flex flex-col gap-4">
+      {canManage ? (
+        <>
+          <div>
+            <h2 className="text-lg font-bold text-text">{t('classes.share.title')}</h2>
+            <p className="text-sm text-muted">{t('classes.share.body')}</p>
+          </div>
+          {invite}
+        </>
+      ) : (
+        // Students can invite classmates too, but it is not why they open the class: folded away.
+        <details>
+          <summary className="cursor-pointer text-text">
+            {/* Still a heading, so the page's outline does not skip a level. */}
+            <h2 className="inline text-base font-semibold">{t('classes.share.studentTitle')}</h2>
+          </summary>
+          <div className="mt-3 flex flex-col gap-4">
+            <p className="text-sm text-muted">{t('classes.share.body')}</p>
+            {invite}
+          </div>
+        </details>
+      )}
 
       <Dialog open={qrOpen} onOpenChange={setQrOpen}>
         <DialogContent

@@ -187,6 +187,17 @@ describe('a class', () => {
     ).toBeInTheDocument();
   });
 
+  it('folds the invite away for students, who mostly come for the announcements', async () => {
+    const { user } = start(`/classes/${CLASS_ID}`, {
+      [`GET /api/classes/${CLASS_ID}`]: () => json(200, cls({ role: 'student' })),
+    });
+    const invite = await screen.findByRole('heading', { level: 2, name: 'Invite classmates' });
+    expect(screen.getByText('K7MQ-3XRA')).not.toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Get a new code' })).not.toBeInTheDocument();
+    await user.click(invite);
+    expect(screen.getByText('K7MQ-3XRA')).toBeVisible();
+  });
+
   it('replaces the join code after confirming', async () => {
     const { user } = start(`/classes/${CLASS_ID}`, {
       [`POST /api/classes/${CLASS_ID}/join-code`]: () => json(200, cls({ joinCode: 'ZZZZ2222' })),

@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { CheckCircle2, MailWarning } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { toast } from 'sonner';
 import { api, ApiRequestError } from '../../api/client';
 import { useAuth } from '../../auth/AuthProvider';
@@ -145,10 +145,22 @@ export function VerifyEmailPage() {
   );
 }
 
-/** Reminds signed-in people with an unconfirmed address, with a one-tap resend. */
+/** Where the reminder to confirm the e-mail address appears: the pages people start from. */
+const REMINDER_PAGES = ['/', '/settings'];
+const LATER_KEY = 'sabaq.verifyReminderHiddenUntil';
+const LATER_DAYS = 7;
+
+const hiddenUntil = () => Number(window.localStorage.getItem(LATER_KEY) ?? 0);
+
+/**
+ * Reminds signed-in people with an unconfirmed address, with a one-tap resend. It appears on Today
+ * and Settings only, never above the task someone opened, and can be put off on Today for a week.
+ */
 export function VerifyEmailBanner() {
   const { t } = useTranslation();
   const { state } = useAuth();
+  const { pathname } = useLocation();
+  const [later, setLater] = useState(() => hiddenUntil() > Date.now());
   const resend = useMutation({
     mutationFn: (email: string) =>
       api('/auth/resend-verification', { method: 'POST', body: { email }, auth: false }),
@@ -157,21 +169,33 @@ export function VerifyEmailBanner() {
       toast.error(t(errorKey(error instanceof ApiRequestError ? error.code : undefined))),
   });
   if (state.status !== 'authenticated' || state.user.emailVerified) return null;
+  // Settings always offers it, so putting it off never hides the way to confirm.
+  if (!REMINDER_PAGES.includes(pathname) || (later && pathname !== '/settings')) return null;
   const { email } = state.user;
+  const putOff = () => {
+    window.localStorage.setItem(LATER_KEY, String(Date.now() + LATER_DAYS * 86_400_000));
+    setLater(true);
+    toast(t('auth.verify.later', { count: LATER_DAYS }));
+  };
   return (
     <Alert
       tone="info"
       title={t('auth.verify.bannerTitle')}
       className="mb-6"
       action={
-        <Button
-          size="sm"
-          variant="secondary"
-          loading={resend.isPending}
-          onClick={() => resend.mutate(email)}
-        >
-          {t('auth.verify.resend')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            loading={resend.isPending}
+            onClick={() => resend.mutate(email)}
+          >
+            {t('auth.verify.resend')}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={putOff}>
+            {t('auth.verify.remindLater')}
+          </Button>
+        </div>
       }
     >
       {t('auth.verify.bannerBody', { email })}

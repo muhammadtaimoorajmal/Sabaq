@@ -11,6 +11,7 @@ import { useClasses } from '../../api/classes';
 import { useAuth, useCurrentUser } from '../../auth/AuthProvider';
 import { useFocus } from '../../pages/notifications/focus';
 import { usePreferences } from '../../preferences/PreferencesProvider';
+import { Button } from '../../components/ui/Button';
 import { cn } from '../../lib/cn';
 import { useInstallPrompt, useShellActions } from './shell-actions';
 
@@ -440,13 +441,21 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
           </div>
         ))}
       </div>
-      <p role="status" className="border-t-default border-border px-4 py-2 text-sm text-muted">
-        {searching
-          ? t('palette.searching')
-          : options.length === 0
-            ? t('palette.empty', { query: query.trim() })
-            : t('palette.results', { count: options.length })}
-      </p>
+      <div className="flex items-center gap-2 border-t-default border-border px-4 py-2">
+        <p role="status" className="min-w-0 flex-1 text-sm text-muted">
+          {searching
+            ? t('palette.searching')
+            : options.length === 0
+              ? t('palette.empty', { query: query.trim() })
+              : t('palette.results', { count: options.length })}
+        </p>
+        {/* Escape closes it from a keyboard; on a touch screen this is the way out. */}
+        <DialogPrimitive.Close asChild>
+          <Button variant="ghost" size="sm">
+            {t('common.close')}
+          </Button>
+        </DialogPrimitive.Close>
+      </div>
     </DialogPrimitive.Content>
   );
 }

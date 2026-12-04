@@ -96,6 +96,39 @@ function FileName({ name }: { name: string }) {
   );
 }
 
+/**
+ * A naming rule in words people can read: the fixed text as it is, and each detail to fill in as
+ * a labelled chip, so "Lab{TASK_NO}_{STUDENT_ID}" reads as Lab [task number] _ [student ID].
+ */
+export function PatternWords({ pattern }: { pattern: string }) {
+  const { t } = useTranslation();
+  const parsed = parseNamingPattern(pattern);
+  if (!parsed.ok)
+    return (
+      <code dir="ltr" className="font-mono wrap-anywhere">
+        {pattern}
+      </code>
+    );
+  return (
+    <span dir="ltr" className="inline-flex flex-wrap items-center gap-0.5 align-middle">
+      {parsed.segments.map((segment, index) =>
+        segment.kind === 'literal' ? (
+          <code key={index} className="font-mono wrap-anywhere">
+            {segment.value}
+          </code>
+        ) : (
+          <span
+            key={index}
+            className="rounded-sm border border-border bg-surface-sunken px-1 text-xs font-semibold text-text"
+          >
+            {t(`submission.tokens.${segment.token}`)}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /** How to submit the task, with this student's exact file name ready to copy. */
 export function RuleSummary({ rule, values }: { rule: SubmissionRule; values: NamingValues }) {
   const { t, i18n } = useTranslation();
@@ -146,9 +179,7 @@ export function RuleSummary({ rule, values }: { rule: SubmissionRule; values: Na
             )}
             <span className="text-sm text-muted">
               {t('submission.summary.pattern')}{' '}
-              <code dir="ltr" className="font-mono wrap-anywhere">
-                {rule.namingPattern}
-              </code>
+              {rule.namingPattern && <PatternWords pattern={rule.namingPattern} />}
               {rule.caseSensitive && <> · {t('submission.summary.caseSensitive')}</>}
             </span>
           </dd>

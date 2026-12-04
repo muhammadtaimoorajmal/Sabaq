@@ -44,6 +44,9 @@ test.describe('creating an account', () => {
   test('signs up, then confirms the address from the e-mailed link', async ({ page }) => {
     const email = newEmail('signup');
     await signUp(page, email, 'a quiet library afternoon');
+    // The reminder waits on Today rather than crowding the welcome steps.
+    await expect(page.getByText('Confirm your e-mail address')).toHaveCount(0);
+    await page.goto('/');
     await expect(page.getByText('Confirm your e-mail address')).toBeVisible();
 
     await page.goto(await emailLink(email, 'verify-email'));

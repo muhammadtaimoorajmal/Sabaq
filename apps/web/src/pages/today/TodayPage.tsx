@@ -233,14 +233,6 @@ export function TodayPage() {
           </Link>
         </div>
       </header>
-      {!user.onboardedAt ? (
-        <FinishSetupCard />
-      ) : (
-        <>
-          <TourOffer />
-          <InstallOffer />
-        </>
-      )}
 
       {agenda.isPending && (
         <div aria-hidden="true" className="flex flex-col gap-3">
@@ -262,6 +254,16 @@ export function TodayPage() {
       )}
 
       {next && <NextDeadline task={next} display={display} now={now} />}
+
+      {/* Offers come after the next deadline: what is due always comes first. */}
+      {!user.onboardedAt ? (
+        <FinishSetupCard />
+      ) : (
+        <>
+          <TourOffer />
+          <InstallOffer />
+        </>
+      )}
 
       {nothingAhead && (
         <EmptyState

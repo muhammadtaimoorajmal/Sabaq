@@ -460,6 +460,19 @@ describe('the planner', () => {
     expect(within(work).getAllByRole('listitem')).toHaveLength(5);
   });
 
+  it('lists only two on a phone, so the day is near the top', async () => {
+    systemMedia.delete(WIDE_SCREEN);
+    const many = Array.from({ length: 4 }, (_, index) => ({
+      ...TASK,
+      id: `6741f0c2a1b2c3d4e5f60e0${index}`,
+      title: `Task ${index + 1}`,
+    }));
+    start([], { 'GET /api/agenda': () => json(200, { ...AGENDA, tasks: many }) });
+    const work = await screen.findByRole('region', { name: 'Work to plan' });
+    expect(await within(work).findAllByRole('listitem')).toHaveLength(2);
+    expect(within(work).getByRole('button', { name: 'Show all 4' })).toBeVisible();
+  });
+
   it('shows today’s plan on Today', async () => {
     const { router } = start();
     await router.navigate('/');

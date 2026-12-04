@@ -98,7 +98,10 @@ describe('the task page', () => {
     const rules = screen.getByRole('heading', { name: 'How to submit' })
       .parentElement as HTMLElement;
     expect(within(rules).getByText('Lab11_NU-24-0002_5A.pdf')).toBeVisible();
-    expect(within(rules).getByText('Lab{TASK_NO}_{STUDENT_ID}_{SECTION}')).toBeVisible();
+    // The rule reads in words, not in placeholder syntax.
+    const rule = within(rules).getByText('Rule:').parentElement as HTMLElement;
+    expect(rule).toHaveTextContent(/Lab\s*task number\s*_\s*student ID\s*_\s*section/);
+    expect(rule).not.toHaveTextContent('{');
     expect(within(rules).getByText('PDF')).toBeVisible();
     expect(within(rules).getByText('10 MB')).toBeVisible();
     expect(
