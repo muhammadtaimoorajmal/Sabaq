@@ -281,3 +281,32 @@ describe('links to part of a page', () => {
     );
   });
 });
+
+describe('connection banner', () => {
+  it('floats over the page instead of pushing it down while the server wakes', async () => {
+    const waiting: ((response: Response) => void)[] = [];
+    const hang = () => new Promise<Response>((resolve) => waiting.push(resolve));
+    start('/sign-in', { 'GET /api/health': hang, 'POST /api/auth/refresh': hang });
+    const banner = await screen.findByText('Waking up the server…', {}, { timeout: 5000 });
+    const card = banner.closest('[role="status"]');
+    expect(card).toHaveClass('fixed');
+    // Answer the held requests, so no later test inherits a session request still waiting.
+    await act(async () => {
+      for (const resolve of waiting) resolve(json(401, { error: { code: 'unauthorized' } }));
+    });
+  }, 10_000);
+});
+
+describe('offline banner', () => {
+  it('says how old the data on screen is', async () => {
+    start('/');
+    // The signed-in page has loaded data from the server.
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { level: 1 })).not.toHaveTextContent('Opening Sabaq'),
+    );
+    act(() => {
+      window.dispatchEvent(new Event('offline'));
+    });
+    expect(await screen.findByText(/You are seeing what was saved/)).toBeInTheDocument();
+  });
+});

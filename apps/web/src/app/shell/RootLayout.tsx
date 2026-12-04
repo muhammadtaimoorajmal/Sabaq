@@ -1,10 +1,12 @@
 import type { ParseKeys } from 'i18next';
+import { useQueryClient } from '@tanstack/react-query';
 import { WifiOff, Zap } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router';
 import { useConnection } from '../../api/connection';
 import { Button, SkipLink } from '../../components/ui';
+import { relativeTime } from '../../lib/dates';
 
 /** Route metadata: each route names its page for the document title. */
 export interface RouteHandle {
@@ -70,13 +72,29 @@ function RouteEffects() {
 
 /** Explains slow and lost connections instead of leaving people with a spinner. */
 export function ConnectionBanner() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { status, retry } = useConnection();
-  if (status !== 'waking' && status !== 'offline') return null;
   const offline = status === 'offline';
+  // When offline, say how old the data on screen is: the newest answer the server gave. Only
+  // listen to the cache while offline, so the whole app does not re-render on every query.
+  const cache = useQueryClient().getQueryCache();
+  const subscribe = useCallback(
+    (changed: () => void) => (offline ? cache.subscribe(changed) : () => undefined),
+    [cache, offline],
+  );
+  const savedAt = useSyncExternalStore(subscribe, () =>
+    offline ? Math.max(0, ...cache.getAll().map((query) => query.state.dataUpdatedAt)) : 0,
+  );
+  if (status !== 'waking' && !offline) return null;
   return (
-    <div role="status" className="border-b-default border-border bg-warning-soft">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+    // Floats above the page instead of pushing it down: it often appears after the page has
+    // painted, and moving the whole page under someone's finger is worse than a card over it.
+    // On narrow screens it sits above the bottom navigation.
+    <div
+      role="status"
+      className="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-xl rounded-xl border-default border-border bg-warning-soft shadow-lg lg:bottom-4"
+    >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
         {offline ? (
           <WifiOff aria-hidden="true" className="size-5 shrink-0 text-warning-text" />
         ) : (
@@ -89,6 +107,13 @@ export function ConnectionBanner() {
           <span className="text-text">
             {offline ? t('connection.offlineBody') : t('connection.wakingBody')}
           </span>
+          {offline && savedAt > 0 && (
+            <span className="block text-sm text-muted">
+              {t('connection.savedAt', {
+                when: relativeTime(new Date(savedAt).toISOString(), i18n.language),
+              })}
+            </span>
+          )}
         </p>
         <Button size="sm" variant="secondary" onClick={retry}>
           {t('connection.retry')}

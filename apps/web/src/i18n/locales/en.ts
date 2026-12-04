@@ -337,6 +337,7 @@ export const en = {
     wakingBody: 'The first visit after a quiet period can take up to a minute. Your data is safe.',
     offline: 'You are offline',
     offlineBody: 'Sabaq will reconnect automatically when your connection returns.',
+    savedAt: 'You are seeing what was saved {{when}}. Changes need a connection.',
     retry: 'Try again',
   },
   signIn: {
@@ -678,7 +679,8 @@ export const en = {
     },
     receipts: {
       title: 'Who has seen it',
-      intro: '“{{title}}”. This list updates by itself while it is open.',
+      intro:
+        '“{{title}}”. A member counts as having seen it once it has appeared on their screen, which does not mean they have read it closely. This list updates by itself while it is open.',
       progress: 'Share of members who have seen it',
       percent: '{{percent}}% have seen it',
       notSeen: 'Not seen ({{count}})',
@@ -874,7 +876,8 @@ export const en = {
     },
     checker: {
       title: 'Check your file before you submit',
-      privacy: 'Your file stays on this device. Sabaq never uploads it.',
+      privacy:
+        'Your file stays on this device. Sabaq never uploads it, so checking it here does not submit it: submit it where your teacher asked.',
       drop: 'Drag your file here',
       or: 'or',
       choose: 'Choose a file',
