@@ -32,6 +32,10 @@ services:
         sync: false
       - key: APP_URL
         sync: false
+      # E-mail goes through Brevo's HTTPS API: Render's free plan blocks the SMTP ports. The SMTP
+      # settings below stay as a fallback for hosts that allow them.
+      - key: BREVO_API_KEY
+        sync: false
       - key: SMTP_HOST
         value: smtp-relay.brevo.com
       - key: SMTP_PORT

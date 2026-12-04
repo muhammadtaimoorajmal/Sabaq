@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { memoryLogger } from '../test/helpers.js';
-import { createMailer, OUTBOX_SIZE } from './mailer.js';
+import { BREVO_SEND_URL, createMailer, OUTBOX_SIZE, parseSender } from './mailer.js';
 import { renderEmail } from './templates.js';
 
 const message = { to: 'zara@example.com', subject: 'Hello', text: 'Plain', html: '<p>Rich</p>' };
@@ -8,7 +8,10 @@ const message = { to: 'zara@example.com', subject: 'Hello', text: 'Plain', html:
 describe('createMailer', () => {
   it('writes e-mails to the log when no SMTP server is configured', async () => {
     const { logger, entries } = memoryLogger();
-    await createMailer({ mail: { from: 'Sabaq <a@b.c>', smtp: null } }, logger).send(message);
+    await createMailer(
+      { mail: { from: 'Sabaq <a@b.c>', smtp: null, brevoApiKey: null } },
+      logger,
+    ).send(message);
     expect(entries[0]).toMatchObject({
       msg: 'E-mail written to the log (no SMTP server)',
       mail: { to: 'zara@example.com', subject: 'Hello', text: 'Plain' },
@@ -23,6 +26,7 @@ describe('createMailer', () => {
         mail: {
           from: 'Sabaq <no-reply@sabaq.example>',
           smtp: { host: 'smtp-relay.example', port: 587, user: 'apikey', pass: 'secret' },
+          brevoApiKey: null,
         },
       },
       memoryLogger().logger,
@@ -33,6 +37,9 @@ describe('createMailer', () => {
       host: 'smtp-relay.example',
       port: 587,
       secure: false,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 10_000,
       auth: { user: 'apikey', pass: 'secret' },
     });
     expect(sendMail).toHaveBeenCalledWith({ from: 'Sabaq <no-reply@sabaq.example>', ...message });
@@ -42,12 +49,72 @@ describe('createMailer', () => {
     const createTransport = vi.fn(() => ({ sendMail: vi.fn() }));
     createMailer(
       {
-        mail: { from: 'a@b.c', smtp: { host: 'mail.example', port: 465, user: null, pass: null } },
+        mail: {
+          from: 'a@b.c',
+          smtp: { host: 'mail.example', port: 465, user: null, pass: null },
+          brevoApiKey: null,
+        },
       },
       memoryLogger().logger,
       createTransport as never,
     );
-    expect(createTransport).toHaveBeenCalledWith({ host: 'mail.example', port: 465, secure: true });
+    expect(createTransport).toHaveBeenCalledWith({
+      host: 'mail.example',
+      port: 465,
+      secure: true,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 10_000,
+    });
+  });
+});
+
+describe('sending through Brevo over HTTPS', () => {
+  const config = {
+    mail: { from: 'Sabaq <hello@sabaq.example>', smtp: null, brevoApiKey: 'brevo-key' },
+  };
+
+  it('posts the message with the key, the sender and both bodies', async () => {
+    const fetchImpl = vi.fn(() => Promise.resolve(new Response('{}', { status: 201 })));
+    const createTransport = vi.fn();
+    const mailer = createMailer(
+      config,
+      memoryLogger().logger,
+      createTransport as never,
+      fetchImpl as never,
+    );
+    await mailer.send(message);
+    expect(createTransport).not.toHaveBeenCalled();
+    expect(mailer.outbox).toBeUndefined();
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(BREVO_SEND_URL);
+    expect(init.headers).toMatchObject({ 'api-key': 'brevo-key' });
+    expect(JSON.parse(init.body as string)).toEqual({
+      sender: { name: 'Sabaq', email: 'hello@sabaq.example' },
+      to: [{ email: 'zara@example.com' }],
+      subject: 'Hello',
+      textContent: 'Plain',
+      htmlContent: '<p>Rich</p>',
+    });
+    expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('reports a refusal with its status, so it is logged', async () => {
+    const fetchImpl = vi.fn(() =>
+      Promise.resolve(new Response('{"message":"Key not found"}', { status: 401 })),
+    );
+    const mailer = createMailer(config, memoryLogger().logger, undefined, fetchImpl as never);
+    await expect(mailer.send(message)).rejects.toThrow('Brevo refused the e-mail (401)');
+  });
+
+  it('reads the sender with or without a name', () => {
+    expect(parseSender('Sabaq <hello@sabaq.example>')).toEqual({
+      name: 'Sabaq',
+      email: 'hello@sabaq.example',
+    });
+    expect(parseSender('"Sabaq Team" <a@b.c>')).toEqual({ name: 'Sabaq Team', email: 'a@b.c' });
+    expect(parseSender('<a@b.c>')).toEqual({ email: 'a@b.c' });
+    expect(parseSender('a@b.c')).toEqual({ email: 'a@b.c' });
   });
 });
 
@@ -94,7 +161,10 @@ describe('renderEmail', () => {
 
 describe('development outbox', () => {
   it('keeps the newest messages first, up to a limit, only without SMTP', async () => {
-    const mailer = createMailer({ mail: { from: 'a@b.c', smtp: null } }, memoryLogger().logger);
+    const mailer = createMailer(
+      { mail: { from: 'a@b.c', smtp: null, brevoApiKey: null } },
+      memoryLogger().logger,
+    );
     for (let index = 0; index < OUTBOX_SIZE + 5; index += 1) {
       await mailer.send({ ...message, subject: `Message ${index}` });
     }
@@ -106,7 +176,13 @@ describe('development outbox', () => {
     expect(mailer.outbox?.[0]).not.toHaveProperty('html');
 
     const smtp = createMailer(
-      { mail: { from: 'a@b.c', smtp: { host: 'h', port: 587, user: null, pass: null } } },
+      {
+        mail: {
+          from: 'a@b.c',
+          smtp: { host: 'h', port: 587, user: null, pass: null },
+          brevoApiKey: null,
+        },
+      },
       memoryLogger().logger,
       (() => ({ sendMail: vi.fn() })) as never,
     );

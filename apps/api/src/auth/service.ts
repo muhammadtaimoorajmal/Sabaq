@@ -354,7 +354,7 @@ export class AuthService {
         ...extra,
       },
     );
-    await this.sendEmail(user, 'password_changed', `${this.config.appUrl}/forgot-password`);
+    this.sendEmail(user, 'password_changed', `${this.config.appUrl}/forgot-password`);
   }
 
   /** Creates a single-use link (replacing older ones) and e-mails it, at most once a minute. */
@@ -380,23 +380,23 @@ export class AuthService {
     // The token travels in the URL fragment, which browsers never send to servers or in
     // Referer headers, so it cannot leak into logs.
     const path = purpose === 'verify_email' ? 'verify-email' : 'reset-password';
-    await this.sendEmail(user, purpose, `${this.config.appUrl}/${path}#token=${token}`);
+    this.sendEmail(user, purpose, `${this.config.appUrl}/${path}#token=${token}`);
   }
 
-  /** Delivery problems are logged, never shown: the account action itself succeeded. */
-  private async sendEmail(user: UserDocument, kind: EmailKind, link: string): Promise<void> {
-    try {
-      await this.mailer.send(
-        renderEmail(kind, {
-          to: user.email,
-          name: user.name,
-          link,
-          language: user.preferences.language,
-        }),
-      );
-    } catch (error) {
+  /**
+   * Starts sending and returns at once: nobody waits for a mail server to answer. Delivery
+   * problems are logged, never shown, because the account action itself succeeded.
+   */
+  private sendEmail(user: UserDocument, kind: EmailKind, link: string): void {
+    const message = renderEmail(kind, {
+      to: user.email,
+      name: user.name,
+      link,
+      language: user.preferences.language,
+    });
+    this.mailer.send(message).catch((error: unknown) => {
       this.logger.error({ err: error, kind, userId: String(user._id) }, 'E-mail delivery failed');
-    }
+    });
   }
 
   private async consumeToken(token: string, purpose: EmailTokenPurpose) {

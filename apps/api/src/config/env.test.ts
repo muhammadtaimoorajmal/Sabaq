@@ -28,7 +28,7 @@ describe('loadConfig', () => {
         refreshTokenTtlDays: 30,
         rateLimitMax: 20,
       },
-      mail: { from: 'Sabaq <no-reply@sabaq.local>', smtp: null },
+      mail: { from: 'Sabaq <no-reply@sabaq.local>', smtp: null, brevoApiKey: null },
     });
     // A fresh random signing secret on every start outside production.
     expect(loadConfig({}).auth.jwtSecret).not.toBe(config.auth.jwtSecret);
@@ -114,8 +114,16 @@ describe('database settings', () => {
     expect((error as ConfigError).problems).toEqual([
       'MONGODB_URI: is required in production',
       'JWT_SECRET: is required in production',
-      'SMTP_HOST: is required in production',
+      'BREVO_API_KEY: or SMTP_HOST is required in production, to send e-mail',
     ]);
+    // Either way of sending e-mail is enough.
+    const base = {
+      NODE_ENV: 'production',
+      MONGODB_URI: 'mongodb://db/x',
+      JWT_SECRET: 'x'.repeat(32),
+    };
+    expect(loadConfig({ ...base, BREVO_API_KEY: 'key' }).mail.brevoApiKey).toBe('key');
+    expect(loadConfig({ ...base, SMTP_HOST: 'smtp.example' }).mail.smtp?.host).toBe('smtp.example');
   });
 
   it('reject short signing secrets and malformed web app addresses', () => {

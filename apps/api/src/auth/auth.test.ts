@@ -449,3 +449,29 @@ describe('deleted accounts', () => {
     await refresh(cookie).expect(401);
   });
 });
+
+describe('e-mail delivery', () => {
+  it('never makes people wait for the mail server, and logs failures', async () => {
+    const { logger, entries } = memoryLogger();
+    const stuck = { send: () => new Promise<void>(() => undefined) };
+    app = createApp({
+      config: testConfig({ APP_URL, AUTH_RATE_LIMIT_MAX: '1000' }),
+      logger,
+      mailer: stuck,
+      now: () => clock,
+    });
+    // A mail server that never answers must not hold up creating the account.
+    await register().expect(201);
+
+    const failing = { send: () => Promise.reject(new Error('connection refused')) };
+    app = createApp({
+      config: testConfig({ APP_URL, AUTH_RATE_LIMIT_MAX: '1000' }),
+      logger,
+      mailer: failing,
+      now: () => clock,
+    });
+    await register({ email: 'hamza.khan@example.com' }).expect(201);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(entries.some((entry) => entry.msg === 'E-mail delivery failed')).toBe(true);
+  });
+});

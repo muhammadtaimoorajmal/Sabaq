@@ -63,6 +63,7 @@ export const envSchema = z
     SMTP_PORT: z.coerce.number().int().min(1).max(65_535).default(587),
     SMTP_USER: z.string().min(1).optional(),
     SMTP_PASS: z.string().min(1).optional(),
+    BREVO_API_KEY: z.string().min(1).optional(),
     MAIL_FROM: z.string().min(3).default('Sabaq <no-reply@sabaq.local>'),
     MONGODB_DB_NAME: z
       .string()
@@ -71,10 +72,17 @@ export const envSchema = z
   })
   .superRefine((env, context) => {
     if (env.NODE_ENV !== 'production') return;
-    for (const name of ['MONGODB_URI', 'JWT_SECRET', 'SMTP_HOST'] as const) {
+    for (const name of ['MONGODB_URI', 'JWT_SECRET'] as const) {
       if (!env[name]) {
         context.addIssue({ code: 'custom', path: [name], message: 'is required in production' });
       }
+    }
+    if (!env.SMTP_HOST && !env.BREVO_API_KEY) {
+      context.addIssue({
+        code: 'custom',
+        path: ['BREVO_API_KEY'],
+        message: 'or SMTP_HOST is required in production, to send e-mail',
+      });
     }
   });
 
@@ -112,6 +120,8 @@ export interface Config {
     from: string;
     /** `null` outside production means: write e-mails to the log instead of sending them. */
     smtp: { host: string; port: number; user: string | null; pass: string | null } | null;
+    /** Brevo's HTTPS API, preferred over SMTP: some hosts block the SMTP ports. */
+    brevoApiKey: string | null;
   };
 }
 
@@ -174,6 +184,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
             pass: env.SMTP_PASS ?? null,
           }
         : null,
+      brevoApiKey: env.BREVO_API_KEY ?? null,
     },
   };
 }
