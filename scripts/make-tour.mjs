@@ -16,8 +16,8 @@ const gifenc = typeof gifencModule.GIFEncoder === 'function' ? gifencModule : gi
 const { GIFEncoder, quantize, applyPalette } = gifenc;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** Width of the animation; frames are scaled down evenly (area averaging) to keep text crisp. */
-const WIDTH = 960;
+/** Width of the animation: the frames' own width, so text stays sharp (no resampling). */
+const WIDTH = 1280;
 /** How long each screen stays, in milliseconds. */
 const DELAY = 2200;
 

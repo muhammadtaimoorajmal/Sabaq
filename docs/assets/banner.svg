@@ -36,7 +36,8 @@
   </g>
   <text x="164" y="128" class="t rise d1" style="font-size:58px;font-weight:800;letter-spacing:-1px">Sabaq · سبق</text>
   <text x="66" y="198" class="t rise d2" style="font-size:28px;font-weight:600;opacity:0.95">Your semester, in one calm place.</text>
-  <text x="66" y="240" class="t rise d3" style="font-size:19px;opacity:0.8">Every deadline, announcement and submission rule from every course, in one structured place.</text>
+  <text x="66" y="238" class="t rise d3" style="font-size:19px;opacity:0.8">Every deadline, announcement and submission rule</text>
+  <text x="66" y="264" class="t rise d3" style="font-size:19px;opacity:0.8">from every course, in one structured place.</text>
 
   <g transform="translate(790 70)">
     <g class="rise c1">
@@ -45,18 +46,18 @@
       <text x="42" y="25" class="t" style="font-size:15px;font-weight:700">Lab 10: Normalization</text>
       <text x="42" y="43" class="t" style="font-size:12px;opacity:0.8">Due today, 11:59 PM · in 5 hours</text>
     </g>
-    <g class="rise c2" transform="translate(0 66)">
+    <g transform="translate(0 66)"><g class="rise c2">
       <rect width="340" height="54" rx="12" fill="url(#card)" stroke="#fff" stroke-opacity="0.25"/>
       <circle cx="24" cy="27" r="6" fill="#7cc4ff"/>
       <text x="42" y="25" class="t" style="font-size:15px;font-weight:700">Quiz 2 moved to Room D-010</text>
       <text x="42" y="43" class="t" style="font-size:12px;opacity:0.8">Seen by 41 of 45 students</text>
-    </g>
-    <g class="rise c3" transform="translate(0 132)">
+    </g></g>
+    <g transform="translate(0 132)"><g class="rise c3">
       <rect width="340" height="54" rx="12" fill="url(#card)" stroke="#fff" stroke-opacity="0.25"/>
       <circle cx="24" cy="27" r="10" fill="#22c55e"/>
       <path d="M19 27 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check"/>
       <text x="42" y="25" class="t" style="font-size:15px;font-weight:700">Lab10_70412_5A.pdf</text>
       <text x="42" y="43" class="t" style="font-size:12px;opacity:0.8">Name, type, size and deadline: all correct</text>
-    </g>
+    </g></g>
   </g>
 </svg>
