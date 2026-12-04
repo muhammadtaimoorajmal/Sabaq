@@ -65,6 +65,16 @@ export function createApp({
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy);
+  if (config.debugClientIp) {
+    // Each caller sees only their own address and forwarding chain, never anyone else's.
+    app.use((req, res, next) => {
+      res.setHeader(
+        'X-Debug-Client-Ip',
+        JSON.stringify({ ip: req.ip, forwardedFor: req.headers['x-forwarded-for'] ?? null }),
+      );
+      next();
+    });
+  }
 
   app.use(httpLogger(logger));
 

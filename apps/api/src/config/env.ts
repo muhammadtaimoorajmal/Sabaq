@@ -43,6 +43,7 @@ export const envSchema = z
     LOG_LEVEL: z.enum(LOG_LEVELS).optional(),
     CORS_ORIGINS: originListSchema,
     TRUST_PROXY: z.coerce.number().int().min(0).max(10).optional(),
+    DEBUG_CLIENT_IP: z.enum(['true', 'false']).default('false'),
     RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().min(1).max(1440).default(15),
     RATE_LIMIT_MAX: z.coerce.number().int().min(1).max(100_000).default(300),
     SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60_000).default(10_000),
@@ -86,6 +87,8 @@ export interface Config {
   corsOrigins: string[];
   /** Number of reverse proxies in front of the API; needed for correct client IP addresses. */
   trustProxy: number;
+  /** Tells each caller the address the API saw for them, to check `trustProxy` once deployed. */
+  debugClientIp: boolean;
   rateLimit: { windowMs: number; max: number };
   bodyLimit: string;
   shutdownTimeoutMs: number;
@@ -148,6 +151,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
     logLevel: env.LOG_LEVEL ?? DEFAULT_LOG_LEVEL[env.NODE_ENV],
     corsOrigins: env.CORS_ORIGINS,
     trustProxy: env.TRUST_PROXY ?? (isProduction ? 1 : 0),
+    debugClientIp: env.DEBUG_CLIENT_IP === 'true',
     rateLimit: { windowMs: env.RATE_LIMIT_WINDOW_MINUTES * 60_000, max: env.RATE_LIMIT_MAX },
     bodyLimit: '100kb',
     shutdownTimeoutMs: env.SHUTDOWN_TIMEOUT_MS,

@@ -164,3 +164,23 @@ describe('security', () => {
     await request(app).get('/api/health').expect(200);
   });
 });
+
+describe('client address check', () => {
+  it('is off unless switched on', async () => {
+    const { app } = makeApp();
+    const response = await request(app).get('/api/health').expect(200);
+    expect(response.headers['x-debug-client-ip']).toBeUndefined();
+  });
+
+  it('tells the caller the address the API saw, behind two proxies', async () => {
+    const { app } = makeApp({ DEBUG_CLIENT_IP: 'true', TRUST_PROXY: '2' });
+    const response = await request(app)
+      .get('/api/health')
+      .set('X-Forwarded-For', '203.0.113.7, 198.51.100.2')
+      .expect(200);
+    expect(JSON.parse(response.headers['x-debug-client-ip'] as string)).toEqual({
+      ip: '203.0.113.7',
+      forwardedFor: '203.0.113.7, 198.51.100.2',
+    });
+  });
+});

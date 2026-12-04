@@ -15,6 +15,7 @@ describe('loadConfig', () => {
       logLevel: 'debug',
       corsOrigins: [],
       trustProxy: 0,
+      debugClientIp: false,
       rateLimit: { windowMs: 900_000, max: 300 },
       bodyLimit: '100kb',
       shutdownTimeoutMs: 10_000,
@@ -64,6 +65,7 @@ describe('loadConfig', () => {
       logLevel: 'info',
       corsOrigins: ['https://sabaq.example.com', 'http://localhost:5173'],
       trustProxy: 1,
+      debugClientIp: false,
       version: '93917a8',
     });
   });
