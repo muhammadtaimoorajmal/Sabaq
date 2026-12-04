@@ -11,5 +11,5 @@
     "declarationMap": false,
     "types": ["node"]
   },
-  "include": ["scripts/**/*.mjs"]
+  "include": ["scripts/**/*.mjs", "scripts/*.d.ts"]
 }

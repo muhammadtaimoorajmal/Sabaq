@@ -1,24 +1,79 @@
 <div align="center">
 
-# Sabaq · سبق
+<img src="docs/assets/banner.svg" alt="Sabaq · سبق: your semester, in one calm place" width="100%" />
 
-**Your semester, in one calm place.**
+<br />
 
-An open-source academic companion that brings every deadline, announcement and submission rule into one structured place, so students stop missing deadlines and stop losing marks to avoidable mistakes.
-
+[![Live app](https://img.shields.io/badge/live-sabaq--study.vercel.app-2f6bff?logo=vercel&logoColor=white)](https://sabaq-study.vercel.app)
 [![CI](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml)
-[![Status](https://img.shields.io/badge/status-in%20development-orange)](docs/roadmap.md)
+[![Release](https://img.shields.io/github/v/release/muhammadtaimoorajmal/Sabaq?include_prereleases&label=release&color=1d3fb8)](https://github.com/muhammadtaimoorajmal/Sabaq/releases)
 [![Roadmap](https://img.shields.io/badge/roadmap-22%20of%2030%20milestones-blue)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+<br />
+[![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-0b7a3e)](docs/testing/README.md)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-a11y%20100%20·%20perf%2095-0b7a3e?logo=lighthouse&logoColor=white)](docs/testing/README.md)
+[![Languages](https://img.shields.io/badge/languages-English%20·%20اردو-7c3aed)](#see-it-in-action)
+[![Docker](https://img.shields.io/badge/API%20image-ghcr.io-2496ed?logo=docker&logoColor=white)](https://github.com/muhammadtaimoorajmal/Sabaq/pkgs/container/sabaq-api)
 
-[Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+**[Try it now](https://sabaq-study.vercel.app)** · [Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-> [!NOTE]
-> Sabaq is under active development. **Try it at [sabaq-study.vercel.app](https://sabaq-study.vercel.app)**: create an account and join the demo class with the code `NRTH-5A26`. Everything also runs on your own computer with demo data (see [Getting started](#getting-started)).
+> [!TIP]
+> **Try it in a minute at [sabaq-study.vercel.app](https://sabaq-study.vercel.app).** Create an account, then join the demo class with the code `NRTH-5A26` to see real deadlines, announcements and study groups. It works on any phone or laptop, installs as an app and keeps working offline after the first visit.
+
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/tour.gif" alt="A tour of Sabaq: Today, the timeline, the inbox, a task with its submission rules, workload, the planner, study groups, a class and the command palette" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/assets/screenshots/phone-today.png" alt="Today on a phone: the next deadline first" /></td>
+    <td width="25%"><img src="docs/assets/screenshots/phone-task.png" alt="A task on a phone, with the exact file name to submit" /></td>
+    <td width="25%"><img src="docs/assets/screenshots/phone-workload.png" alt="Workload on a phone: how heavy each day is" /></td>
+    <td width="25%"><img src="docs/assets/screenshots/phone-timeline-dark.png" alt="The timeline on a phone in the dark theme" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Today</b><br /><sub>The next deadline first</sub></td>
+    <td align="center"><b>Submit it right</b><br /><sub>Your exact file name</sub></td>
+    <td align="center"><b>Workload</b><br /><sub>See crunch days coming</sub></td>
+    <td align="center"><b>Dark theme</b><br /><sub>And high contrast</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>More screens</b>: desktop, dark theme, Urdu (right to left) and the command palette</summary>
+
+| | |
+| --- | --- |
+| ![Today on desktop](docs/assets/screenshots/desktop-today.png) | ![The timeline](docs/assets/screenshots/desktop-timeline.png) |
+| **Today**: overdue work, what is due and today's classes | **Timeline**: list, week and month views with filters |
+| ![The announcements inbox](docs/assets/screenshots/desktop-inbox.png) | ![A task with its submission rules](docs/assets/screenshots/desktop-task.png) |
+| **Inbox**: structured announcements with "seen by" receipts | **Submission Checker**: rules checked before you submit |
+| ![The workload heatmap](docs/assets/screenshots/desktop-workload.png) | ![The planner](docs/assets/screenshots/desktop-planner.png) |
+| **Workload**: a heatmap of busy days | **Planner**: drag work into study time, or use the keyboard |
+| ![Study groups](docs/assets/screenshots/desktop-groups.png) | ![A class](docs/assets/screenshots/desktop-class.png) |
+| **Study groups** ranked by how well they fit your timetable | **Classes**: members, courses and timetables |
+| ![Today in the dark theme](docs/assets/screenshots/desktop-today-dark.png) | ![Today in Urdu](docs/assets/screenshots/desktop-today-urdu.png) |
+| **Dark theme** | **Urdu**, right to left |
+| ![The command palette](docs/assets/screenshots/desktop-palette.png) | |
+| **Command palette** (Ctrl+K): any page, action or item | |
+
+</details>
+
+## Quality at a glance
+
+| | |
+| --- | --- |
+| **Tests** | About 980 unit and interface tests and 180 end-to-end journeys in real browsers on desktop and phone, on every push |
+| **Accessibility** | WCAG 2.2 AA: 230 automated scans with no violations, keyboard-only use, screen readers, 400% zoom, right to left |
+| **Performance** | Lighthouse on a phone: performance 95, accessibility 100, best practices 96; a size budget enforced in CI |
+| **Security** | Reviewed against the OWASP Top 10 (2025): strict Content Security Policy, argon2 passwords, rotating sessions, rate limits |
+| **Accuracy** | Paste-to-structure: 100% of fields right on 40 real chat messages; Submission Checker: 32 of 32 mistakes caught, no false alarms |
 
 ## Why Sabaq
 
@@ -74,9 +129,12 @@ Accessibility is a requirement, not a feature: every screen is built to work wit
 
 ```mermaid
 flowchart LR
-    U["Browser<br/>(phone or laptop)"] --> W["Web app<br/>React + TypeScript<br/>Vercel"]
+    U["Browser<br/>(phone or laptop)<br/>installable, works offline"] --> W["Web app<br/>React + TypeScript<br/>Vercel"]
     W -->|"/api (same-origin proxy)"| A["REST API<br/>Node.js + Express<br/>Render"]
     A --> D[("MongoDB Atlas")]
+    A -->|"e-mail over HTTPS"| M["Brevo"]
+    G["GitHub Actions<br/>checks, e2e, releases"] -.->|"deploys after checks pass"| A
+    G -.-> W
 ```
 
 | Layer | Technology |
@@ -117,6 +175,12 @@ npm run dev        # the API on :4000 and the web app on :5173
 npm run check      # everything CI runs: format, lint, docs, types, tests
 ```
 
+To run only the API in a container, use the image published with every release:
+
+```bash
+docker run -p 4000:4000 --env-file apps/api/.env ghcr.io/muhammadtaimoorajmal/sabaq-api:latest
+```
+
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Starts the API and the web app together |
@@ -135,6 +199,7 @@ npm run check      # everything CI runs: format, lint, docs, types, tests
 | `npm run test` | Runs all tests with coverage (domain logic must stay at 100%) |
 | `npm run test:e2e` | Runs the end-to-end tests in a real browser: user journeys, keyboard access, accessibility scans with color contrast, small screens and Lighthouse |
 | `npm run build` | Builds every workspace package |
+| `npm run screenshots` | Captures the screenshots and the animated tour in this README from the real app |
 | `npm run research:survey` | Validates the survey export and writes the analysis with charts and hypothesis verdicts |
 
 ### What works today

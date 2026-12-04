@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Sabaq · سبق</title>
+  <desc id="desc">Your semester, in one calm place. Deadlines, announcements and submission rules from every course, in one structured place.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b4d"/>
+      <stop offset="0.55" stop-color="#1d3fb8"/>
+      <stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <style>
+      .t { font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #fff; }
+      .rise { opacity: 0; animation: rise 0.9s ease-out forwards; }
+      .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.45s; } .d3 { animation-delay: 0.8s; }
+      .c1 { animation-delay: 1.1s; } .c2 { animation-delay: 1.35s; } .c3 { animation-delay: 1.6s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.35); } }
+      .check { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw 0.6s ease-out 2.1s forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .rise { animation: none; opacity: 1; } .pulse { animation: none; } .check { animation: none; stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="1080" cy="-40" r="220" fill="#fff" opacity="0.05"/>
+  <circle cx="980" cy="360" r="160" fill="#fff" opacity="0.05"/>
+
+  <g class="rise d1">
+    <rect x="64" y="72" width="76" height="76" rx="18" fill="#fff"/>
+    <text x="102" y="129" text-anchor="middle" class="t" style="fill:#1d3fb8;font-size:50px;font-weight:800">S</text>
+  </g>
+  <text x="164" y="128" class="t rise d1" style="font-size:58px;font-weight:800;letter-spacing:-1px">Sabaq · سبق</text>
+  <text x="66" y="198" class="t rise d2" style="font-size:28px;font-weight:600;opacity:0.95">Your semester, in one calm place.</text>
+  <text x="66" y="240" class="t rise d3" style="font-size:19px;opacity:0.8">Every deadline, announcement and submission rule from every course, in one structured place.</text>
+
+  <g transform="translate(790 70)">
+    <g class="rise c1">
+      <rect width="340" height="54" rx="12" fill="url(#card)" stroke="#fff" stroke-opacity="0.25"/>
+      <circle cx="24" cy="27" r="6" fill="#ffb020" class="pulse"/>
+      <text x="42" y="25" class="t" style="font-size:15px;font-weight:700">Lab 10: Normalization</text>
+      <text x="42" y="43" class="t" style="font-size:12px;opacity:0.8">Due today, 11:59 PM · in 5 hours</text>
+    </g>
+    <g class="rise c2" transform="translate(0 66)">
+      <rect width="340" height="54" rx="12" fill="url(#card)" stroke="#fff" stroke-opacity="0.25"/>
+      <circle cx="24" cy="27" r="6" fill="#7cc4ff"/>
+      <text x="42" y="25" class="t" style="font-size:15px;font-weight:700">Quiz 2 moved to Room D-010</text>
+      <text x="42" y="43" class="t" style="font-size:12px;opacity:0.8">Seen by 41 of 45 students</text>
+    </g>
+    <g class="rise c3" transform="translate(0 132)">
+      <rect width="340" height="54" rx="12" fill="url(#card)" stroke="#fff" stroke-opacity="0.25"/>
+      <circle cx="24" cy="27" r="10" fill="#22c55e"/>
+      <path d="M19 27 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check"/>
+      <text x="42" y="25" class="t" style="font-size:15px;font-weight:700">Lab10_70412_5A.pdf</text>
+      <text x="42" y="43" class="t" style="font-size:12px;opacity:0.8">Name, type, size and deadline: all correct</text>
+    </g>
+  </g>
+</svg>
