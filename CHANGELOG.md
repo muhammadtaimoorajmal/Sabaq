@@ -7,7 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Sabaq is live at <https://sabaq-chi.vercel.app> (web app on Vercel, API on Render, data on MongoDB Atlas), with the demo class loaded.
+- Visitor counts with Vercel Web Analytics on the hosted app: no cookies and nothing that identifies a person, served from Sabaq's own address; builds made anywhere else do not include it.
+- A scheduled job keeps the API awake, so visitors no longer wait up to a minute after a quiet spell.
+- Sabaq is live at <https://sabaq-study.vercel.app> (web app on Vercel, API on Render, data on MongoDB Atlas), with the demo class loaded.
 - `DEBUG_CLIENT_IP`, off by default: tells each caller the address the API saw for them, to check `TRUST_PROXY` after deploying.
 - Deployment configuration: a Render blueprint for the API (deploys `main` only after its checks pass) and a Vercel configuration for the web app that passes `/api` to the API, so sign-in stays first-party, and adds the security headers a page cannot set itself; with a step-by-step deployment guide in docs/guides/deployment.md.
 - A heuristic evaluation kit (Nielsen's ten heuristics, a 0–4 severity scale, an evaluation form, the merged results with an issues × evaluators matrix, a debrief and an iteration log) and the design team's own review, in docs/testing/heuristic-evaluation.
@@ -50,6 +52,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Creating an account (and other actions that send e-mail) no longer waits for the mail server: on the live site, sign-up waited about two minutes because the host blocks the SMTP ports. E-mail is sent in the background and delivery problems are logged.
+- E-mail can now be sent through Brevo's HTTPS API (`BREVO_API_KEY`), which works where SMTP is blocked; SMTP connections give up after 10 seconds.
+- A device that has never signed in no longer asks the server for a session, so the sign-in page appears at once even while the server wakes up, and no error is logged in the console.
+- Commits on `main` are no longer cancelled by newer ones in continuous integration, so the status badge never shows a cancelled run as a failure.
 - Seeding a database that is not on this computer now requires a private password (`SEED_PASSWORD`) for the demo accounts; the public demo password would have opened the demo administrator account to anyone.
 - In the planner, an undo pressed while a change was still being saved took back the change before it; undo and redo now wait for changes in progress.
 - A development dependency (`cross-spawn`, used by ESLint) had a critical advisory; updated, and `npm audit` reports no vulnerabilities.
