@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- A heuristic evaluation kit (Nielsen's ten heuristics, a 0–4 severity scale, an evaluation form, the merged results with an issues × evaluators matrix, a debrief and an iteration log) and the design team's own review, in docs/testing/heuristic-evaluation.
 - Hardening: an accessibility audit that opens every page in a real browser on desktop and phone, as a student with real class content and as an admin, and checks WCAG 2.2 AA with axe in four displays (230 scans, no violations), reflow at 200% and at 400% in right-to-left Urdu, the WCAG text-spacing overrides and a visible focus outline on every Tab stop; a screen-reader protocol for NVDA, TalkBack and VoiceOver; a security review against the OWASP Top 10 (2025) with end-to-end checks of headers, cookies, injection, access control and forged tokens; a size budget for what the app downloads (`npm run size`); and a performance record with Lighthouse on a phone. See docs/testing.
 - A strict Content Security Policy for the web app: scripts only from Sabaq (the one inline script allowed by its hash), requests only to Sabaq's API, no plugins; injected markup cannot run scripts.
 - A placeholder with Sabaq's name shows at once, in the person's theme and language, until the app has loaded, so a slow connection never shows a blank page.
@@ -52,6 +53,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- From the design team's heuristic review: a task's file-name rule is shown in words (Lab [task number] _ [student ID]) instead of placeholder codes; the e-mail confirmation reminder shows only on Today and Settings and can be put off for a week; Today shows the next deadline before the tour, install and setup offers; on phones the planner lists two tasks to plan so the day is near the top; the search and commands palette has a Close button for touch screens; students see the class invite folded into "Invite classmates".
 - Faster start on phones: libraries used by one page load with that page, Urdu messages download only for people who use Urdu (first-page JavaScript 295 → 279 kB gzipped), date and number formatters are reused instead of created for every row, and a device that was signed in restores its session while the app downloads.
 - Data restored for offline use is now always refreshed from the server on start-up when online, so a copy saved just before a change never passes for current.
 - On phones the bottom bar now holds Today, Timeline, Planner, Inbox and Classes; Settings is in the account menu (and in the sidebar on wide screens).

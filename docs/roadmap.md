@@ -224,6 +224,7 @@ For the product itself, see the [vision](vision.md).
 - Second formative round on the live app with an iteration log (issue → change → verified); comparative benchmark of the same tasks in the current chat + LMS + PDF workflow versus Sabaq, measuring completion rate, time on task, errors and SUS score; results with charts.
 - **Done when:** every improvement claimed in the README is backed by this data.
 - **Requires:** six or more participants.
+- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with six of its seven problems fixed. Forms from seven invited evaluators (technical and non-technical) are being collected, and the benchmark sessions are still to run.
 
 ### M30 · Launch v1.0.0
 
