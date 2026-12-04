@@ -7,7 +7,7 @@
 [![Live app](https://img.shields.io/badge/live-sabaq--study.vercel.app-2f6bff?logo=vercel&logoColor=white)](https://sabaq-study.vercel.app)
 [![CI](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/muhammadtaimoorajmal/Sabaq?include_prereleases&label=release&color=1d3fb8)](https://github.com/muhammadtaimoorajmal/Sabaq/releases)
-[![Roadmap](https://img.shields.io/badge/roadmap-24%20of%2030%20milestones-blue)](#roadmap)
+[![Roadmap](https://img.shields.io/badge/roadmap-26%20of%2030%20milestones-blue)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 <br />
 [![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-0b7a3e)](docs/testing/README.md)
@@ -69,7 +69,7 @@
 
 | | |
 | --- | --- |
-| **Tests** | About 980 unit and interface tests and 180 end-to-end journeys in real browsers on desktop and phone, on every push |
+| **Tests** | About 1,030 unit and interface tests and 180 end-to-end journeys in real browsers on desktop and phone, on every push |
 | **Accessibility** | WCAG 2.2 AA: 230 automated scans with no violations, keyboard-only use, screen readers, 400% zoom, right to left |
 | **Performance** | Lighthouse on a simulated phone on slow 4G, live site, median of five runs: performance 91, accessibility 100, best practices 100; a size budget enforced in CI ([details](docs/testing/performance.md)) |
 | **Security** | Reviewed against the OWASP Top 10 (2025): strict Content Security Policy, argon2 passwords, rotating sessions, rate limits |
@@ -244,8 +244,8 @@ Sabaq is built in 30 milestones, each verified before release. Details are in th
 
 - [ ] M08 · Research synthesis (analysis tools ready; awaiting fieldwork data)
 - [ ] M09 · Personas, goals, task analysis, usability targets
-- [ ] M10 · Ideation and concept selection
-- [ ] M11 · Information architecture and low-fidelity prototype
+- [x] M10 · Ideation and concept selection
+- [x] M11 · Information architecture and low-fidelity prototype
 - [ ] M12 · Formative usability testing
 
 **Frontend foundation**

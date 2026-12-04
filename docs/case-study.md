@@ -116,9 +116,11 @@ with a reason ([results](testing/heuristic-evaluation/results.md)). The most ser
 
 ## 8. What is still open
 
-- **Fieldwork and personas (M08–M12).** The instruments and analysis tools are ready; the
-  interviews, observations and survey responses are being collected. Personas, task analysis and
-  concepts will be written from that data, not invented.
+- **Fieldwork and personas (M08, M09, M12).** The instruments and analysis tools are ready; the
+  interviews, observations and survey responses are being collected. Personas and task analysis
+  will be written from that data, not invented. The concepts ([ideation](design/ideation.md)) and
+  the [information architecture](design/information-architecture.md) with its wireframe are done,
+  and will be revisited if the research changes their criteria.
 - **Independent evaluation and benchmark (M29).** Nine invited evaluators are reviewing the live
   app; their findings will be merged into the [results](testing/heuristic-evaluation/results.md).
   The benchmark will compare the same tasks in today's chat + LMS + PDF workflow against Sabaq.

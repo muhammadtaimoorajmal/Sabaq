@@ -101,19 +101,21 @@ For the product itself, see the [vision](vision.md).
 - **Deliverables:** one primary and one or two secondary personas, each with experience, end and life goals; problem statements ("*[persona] needs a way to [need] because [insight]*"); stakeholder map; scenarios and essential use cases; hierarchical task analysis of the core tasks; measurable usability targets (for example, "a first-time user finds their next deadline in under 10 seconds").
 - **Done when:** every persona attribute traces back to research evidence.
 
-### M10 · Ideation and concept selection
+### M10 · Ideation and concept selection ✅
 
 - **Goal:** Explore several solutions before committing to one.
 - **Depends on:** M09.
 - **Deliverables:** brainstorm log; three or four distinct concepts (for example chat-first, calendar-first, feed-first, dashboard-first), each with a sketch and storyboard; Question–Option–Criteria analysis selecting the concept; decision records.
 - **Done when:** the chosen concept is justified against explicit criteria, and rejected options are documented.
+- **Result:** [ideation](design/ideation.md) with a brainstorm log, four concepts (chat-first, calendar-first, feed-first, Today-first) with sketches and storyboards, and a comparison; [DR-002](decisions/DR-002-concept.md) selects Today-first by Question–Option–Criteria against the four problems in the vision. It stays provisional until the research synthesis confirms or changes the criteria.
 
-### M11 · Information architecture and low-fidelity prototype
+### M11 · Information architecture and low-fidelity prototype ✅
 
 - **Goal:** A testable structure before any visual design.
 - **Depends on:** M10.
 - **Deliverables:** site map; conceptual model (objects, actions, relationships); user flows for every core task; a clickable grayscale wireframe of every core screen that runs on any device.
 - **Done when:** every core task can be completed end to end in the wireframe.
+- **Result:** [information architecture](design/information-architecture.md) with the site map, conceptual model and user flows of the five core tasks, and a clickable grayscale [wireframe](design/wireframes/index.html) of every core screen (one HTML file, no scripts, any device) in which each flow can be completed end to end.
 
 ### M12 · Formative usability testing
 

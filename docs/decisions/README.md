@@ -30,3 +30,4 @@ Start new records from the [template](template.md). Number them sequentially and
 | ID | Question | Status |
 | --- | --- | --- |
 | [DR-001](DR-001-platform.md) | Which platform should Sabaq be built on? | Accepted (provisional, pending research) |
+| [DR-002](DR-002-concept.md) | What should a student see first, and how should information get in? | Accepted (provisional, pending research) |

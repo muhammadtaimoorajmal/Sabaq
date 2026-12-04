@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sabaq · low-fidelity wireframe</title>
+    <style>
+      /* Grayscale on purpose: this tests structure and flow, not visual design. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e5e5e5;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+        color: #222;
+      }
+      .intro {
+        max-width: 380px;
+        margin: 16px auto 0;
+        padding: 0 12px;
+        font-size: 13px;
+        color: #555;
+      }
+      section {
+        display: none;
+        max-width: 380px;
+        min-height: 640px;
+        margin: 12px auto 24px;
+        background: #fff;
+        border: 2px solid #999;
+        border-radius: 18px;
+        padding: 14px 14px 72px;
+        position: relative;
+      }
+      section:target,
+      :root:not(:has(section:target)) #sign-in {
+        display: block;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 4px 0 12px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 16px 0 6px;
+        text-transform: uppercase;
+        color: #666;
+        letter-spacing: 0.04em;
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: #666;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+      .box {
+        border: 1px solid #999;
+        border-radius: 10px;
+        padding: 10px;
+        margin: 8px 0;
+        background: #f5f5f5;
+      }
+      .box.strong {
+        border-width: 2px;
+        background: #eee;
+      }
+      .field {
+        border: 1px solid #999;
+        border-radius: 6px;
+        padding: 8px;
+        margin: 4px 0 10px;
+        color: #777;
+        background: #fff;
+      }
+      .mark {
+        background: #ddd;
+        outline: 1px dashed #777;
+      }
+      a.btn,
+      span.btn {
+        display: inline-block;
+        border: 2px solid #333;
+        border-radius: 8px;
+        padding: 6px 12px;
+        margin: 4px 4px 4px 0;
+        color: #222;
+        text-decoration: none;
+        font-weight: 600;
+        background: #fff;
+      }
+      a.btn.primary {
+        background: #333;
+        color: #fff;
+      }
+      a.row {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      .muted {
+        color: #777;
+        font-size: 13px;
+      }
+      nav.tabs {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        border-top: 1px solid #999;
+        border-radius: 0 0 16px 16px;
+        background: #f0f0f0;
+      }
+      nav.tabs a {
+        flex: 1;
+        text-align: center;
+        padding: 12px 2px;
+        font-size: 12px;
+        color: #333;
+        text-decoration: none;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      td,
+      th {
+        border: 1px solid #bbb;
+        padding: 4px;
+        text-align: center;
+      }
+      .h0 {
+        background: #fafafa;
+      }
+      .h1 {
+        background: #ddd;
+      }
+      .h2 {
+        background: #aaa;
+      }
+      .h3 {
+        background: #666;
+        color: #fff;
+      }
+      .slot {
+        border: 2px dashed #555;
+        border-radius: 6px;
+        padding: 6px;
+        margin: 4px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+        font-size: 11px;
+      }
+      .grid span {
+        border: 1px solid #bbb;
+        min-height: 34px;
+        padding: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="intro">
+      Low-fidelity wireframe of Sabaq's core screens. Follow the links to complete each core task;
+      see <a href="../information-architecture.md">information architecture</a> for the flows.
+    </p>
+
+    <section id="sign-in">
+      <h1>Sabaq</h1>
+      <p class="muted">Your semester, in one calm place.</p>
+      <div class="field">E-mail</div>
+      <div class="field">Password</div>
+      <a class="btn primary" href="#today">Sign in</a>
+      <a class="btn" href="#join">Create an account</a>
+      <p class="muted"><a href="#sign-in">Forgot password?</a></p>
+    </section>
+
+    <section id="today">
+      <div class="bar">
+        <span>Friday 4 December</span
+        ><span><a href="#search">Search</a> · <a href="#notifications">Bell (2)</a></span>
+      </div>
+      <h1>Good evening</h1>
+      <a class="row" href="#task"
+        ><div class="box strong">
+          <b>Next deadline</b><br />Lab 10: Normalization<br /><span class="muted"
+            >Due today 11:59 PM · in 4 hours · CS-363</span
+          ><br /><span class="btn">Check your file</span>
+        </div></a
+      >
+      <h2>Overdue (2)</h2>
+      <a class="row" href="#task"
+        ><div class="box">☐ Lab 9: ER diagrams <span class="muted">· 5 days ago</span></div></a
+      >
+      <h2>Due today (1)</h2>
+      <a class="row" href="#task"><div class="box">☐ Lab 10: Normalization</div></a>
+      <h2>Today's classes</h2>
+      <div class="box">9:00–12:00 · CS-363 Lab · Data Lab</div>
+      <div class="box">2:00–3:30 · HU-210 · Room D-010 <span class="muted">(moved)</span></div>
+      <nav class="tabs">
+        <a href="#today"><b>Today</b></a
+        ><a href="#timeline">Timeline</a><a href="#planner">Planner</a><a href="#inbox">Inbox</a
+        ><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="task">
+      <div class="bar"><a href="#today">‹ Back</a><span>CS-363</span></div>
+      <h1>Lab 10: Normalization</h1>
+      <p class="muted">Due today 11:59 PM · in 4 hours</p>
+      <h2>Submission rules</h2>
+      <div class="box">
+        Name your file: <b>Lab10_70412_5A.pdf</b><br /><span class="muted"
+          >Lab number, your student ID, your section</span
+        ><br />PDF only · at most 10 MB · late work loses 10% a day
+      </div>
+      <h2>Check your file before you submit</h2>
+      <div class="field">Drag your file here, or <a href="#check-fail">choose a file</a></div>
+      <p class="muted">Your file stays on this device. Checking it does not submit it.</p>
+      <a class="btn" href="#planner">Plan study time</a>
+      <a class="btn" href="#today">Mark as done</a>
+    </section>
+
+    <section id="check-fail">
+      <div class="bar"><a href="#task">‹ Back</a><span>File: lab10 final.docx</span></div>
+      <h1>Fix 2 problems before submitting</h1>
+      <div class="box">✕ Name: should be <b>Lab10_70412_5A.pdf</b></div>
+      <div class="box">✕ Type: PDF only, this is a Word file</div>
+      <div class="box">✓ Size: 1.2 MB</div>
+      <div class="box">✓ Time: 4 hours left</div>
+      <a class="btn primary" href="#check-ok">Check another file</a>
+    </section>
+
+    <section id="check-ok">
+      <div class="bar"><a href="#task">‹ Back</a><span>File: Lab10_70412_5A.pdf</span></div>
+      <h1>Ready to submit</h1>
+      <div class="box">✓ Name · ✓ Type · ✓ Size · ✓ Time</div>
+      <p>It follows every rule for this task. Submit it where your teacher asked.</p>
+      <a class="btn" href="#today">Back to Today</a>
+    </section>
+
+    <section id="timeline">
+      <div class="bar">
+        <span
+          ><b>List</b> · <a href="#timeline-week">Week</a> ·
+          <a href="#timeline-month">Month</a></span
+        ><span>Filter</span>
+      </div>
+      <h1>Timeline</h1>
+      <h2>This week</h2>
+      <a class="row" href="#task"><div class="box">Fri · Lab 10: Normalization · CS-363</div></a>
+      <div class="box">Mon · Quiz 2: SQL joins · CS-363</div>
+      <div class="box">Wed · Reading: Chapter 7 · HU-210</div>
+      <h2>Later</h2>
+      <div class="box">Lab 11: Usability test plan · CS-341</div>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline"><b>Timeline</b></a
+        ><a href="#planner">Planner</a><a href="#inbox">Inbox</a><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="timeline-week">
+      <div class="bar">
+        <span><a href="#timeline">List</a> · <b>Week</b> · <a href="#timeline-month">Month</a></span
+        ><span>‹ ›</span>
+      </div>
+      <h1>Week of 30 November</h1>
+      <div class="box">Mon · Quiz 2 · class 9:00</div>
+      <div class="box">Tue · —</div>
+      <div class="box">Wed · Reading ch. 7 · class 2:00</div>
+      <div class="box">Thu · —</div>
+      <a class="row" href="#task"><div class="box strong">Fri · Lab 10 due 11:59 PM</div></a>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline"><b>Timeline</b></a
+        ><a href="#planner">Planner</a><a href="#inbox">Inbox</a><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="timeline-month">
+      <div class="bar">
+        <span><a href="#timeline">List</a> · <a href="#timeline-week">Week</a> · <b>Month</b></span
+        ><span>‹ ›</span>
+      </div>
+      <h1>December</h1>
+      <div class="grid">
+        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span
+        ><span>S</span> <span>1</span><span>2</span><span>3 •</span><span>4 ••</span><span>5</span
+        ><span>6</span><span>7</span> <span>8 •</span><span>9</span><span>10 •••</span
+        ><span>11</span><span>12 •</span><span>13</span><span>14</span>
+      </div>
+      <p class="muted">• one deadline. Tap a day to see its list.</p>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline"><b>Timeline</b></a
+        ><a href="#planner">Planner</a><a href="#inbox">Inbox</a><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="inbox">
+      <div class="bar"><span>Inbox · 3 unread</span><a href="#compose">+ New</a></div>
+      <h1>Inbox</h1>
+      <div class="box strong">
+        <b>Deadline</b> · Lab 10 due Friday 11:59 PM<br /><span class="muted"
+          >Posted by the class representative · <a href="#receipts">seen by 41 of 45</a></span
+        >
+      </div>
+      <div class="box"><b>Venue change</b> · HU-210 moves to Room D-010</div>
+      <div class="box"><b>Material</b> · Week 9 slides</div>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline">Timeline</a><a href="#planner">Planner</a
+        ><a href="#inbox"><b>Inbox</b></a
+        ><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="receipts">
+      <div class="bar"><a href="#inbox">‹ Back</a><span>Who has seen it</span></div>
+      <h1>91% have seen it</h1>
+      <p class="muted">Seen means it appeared on their screen, not that it was read closely.</p>
+      <h2>Not seen (4)</h2>
+      <div class="box">Member · Member · Member · Member</div>
+      <h2>Seen (41)</h2>
+      <div class="box">…</div>
+    </section>
+
+    <section id="compose">
+      <div class="bar"><a href="#inbox">‹ Cancel</a><span>New announcement</span></div>
+      <h1>Paste a message</h1>
+      <div class="field">
+        "Lab 10 kal raat 11:59 tak submit karni hai, file name Lab10_ID_Section pdf"
+      </div>
+      <a class="btn primary" href="#compose-filled">Fill in the form</a>
+      <p class="muted">Nothing is posted until you press Post.</p>
+    </section>
+
+    <section id="compose-filled">
+      <div class="bar"><a href="#compose">‹ Back</a><span>New announcement</span></div>
+      <h1>Check each highlighted detail</h1>
+      Type
+      <div class="field mark">Deadline</div>
+      Title
+      <div class="field mark">Lab 10</div>
+      Due
+      <div class="field mark">Friday 4 December, 11:59 PM</div>
+      File name
+      <div class="field mark">Lab10_{studentId}_{section}.pdf</div>
+      <div class="box">
+        <b>Busy day:</b> 3 deadlines already on Friday. Lighter:
+        <a href="#compose-filled">Saturday</a>, <a href="#compose-filled">Monday</a>
+      </div>
+      <a class="btn primary" href="#posted">Post</a>
+    </section>
+
+    <section id="posted">
+      <div class="bar"><a href="#inbox">‹ Inbox</a><span>Posted</span></div>
+      <h1>Posted to BS CS 5A</h1>
+      <p>The task is now in every member's timeline. Receipts update as people see it.</p>
+      <a class="btn" href="#receipts">See who has seen it</a>
+    </section>
+
+    <section id="planner">
+      <div class="bar"><span>Planner · Friday</span><span>Undo · Redo</span></div>
+      <h1>Plan your study time</h1>
+      <h2>Tasks</h2>
+      <div class="box">
+        Lab 10: Normalization <span class="muted">· about 2 h</span>
+        <a href="#planned">Plan 2 h at 4:00 PM</a>
+      </div>
+      <h2>Day</h2>
+      <div class="box">9:00–12:00 · class CS-363</div>
+      <div class="slot">2:00 · free</div>
+      <div class="slot">4:00 · free</div>
+      <p class="muted">
+        Drag a task to a time, or use the keyboard: Enter to pick, arrows to move.
+      </p>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline">Timeline</a
+        ><a href="#planner"><b>Planner</b></a
+        ><a href="#inbox">Inbox</a><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="planned">
+      <div class="bar"><span>Planner · Friday</span><a href="#planner">Undo</a></div>
+      <h1>Planned</h1>
+      <div class="box">9:00–12:00 · class CS-363</div>
+      <div class="box strong">
+        4:00–6:00 · Lab 10: Normalization <a href="#planner-moved">Move to 6:00</a>
+      </div>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline">Timeline</a
+        ><a href="#planner"><b>Planner</b></a
+        ><a href="#inbox">Inbox</a><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="planner-moved">
+      <div class="bar"><span>Planner · Friday</span><a href="#planned">Undo</a></div>
+      <h1>Moved</h1>
+      <div class="box">9:00–12:00 · class CS-363</div>
+      <div class="box strong">6:00–8:00 · Lab 10: Normalization</div>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline">Timeline</a
+        ><a href="#planner"><b>Planner</b></a
+        ><a href="#inbox">Inbox</a><a href="#more">More</a>
+      </nav>
+    </section>
+
+    <section id="more">
+      <h1>More</h1>
+      <a class="row" href="#classes"><div class="box">Classes</div></a>
+      <a class="row" href="#groups"><div class="box">Study groups</div></a>
+      <a class="row" href="#settings"><div class="box">Settings</div></a>
+      <nav class="tabs">
+        <a href="#today">Today</a><a href="#timeline">Timeline</a><a href="#planner">Planner</a
+        ><a href="#inbox">Inbox</a><a href="#more"><b>More</b></a>
+      </nav>
+    </section>
+
+    <section id="classes">
+      <div class="bar">
+        <a href="#more">‹ More</a><span><a href="#join">Join</a> · New</span>
+      </div>
+      <h1>Classes</h1>
+      <a class="row" href="#class"
+        ><div class="box">BS Computer Science · 5A <span class="muted">· student</span></div></a
+      >
+    </section>
+
+    <section id="join">
+      <div class="bar"><a href="#classes">‹ Back</a><span>Join a class</span></div>
+      <h1>Enter the class code</h1>
+      <div class="field">NRTH-5A26</div>
+      <a class="btn primary" href="#class">Join</a>
+    </section>
+
+    <section id="class">
+      <div class="bar"><a href="#classes">‹ Classes</a><span>BS CS 5A</span></div>
+      <h1>BS Computer Science · 5A</h1>
+      <p class="muted">
+        Announcements · Tasks · Members · Courses · Timetable · <a href="#workload">Workload</a> ·
+        <a href="#groups">Groups</a>
+      </p>
+      <div class="box">Deadline · Lab 10 due Friday</div>
+      <a class="btn" href="#class">Invite classmates</a>
+    </section>
+
+    <section id="workload">
+      <div class="bar">
+        <a href="#class">‹ Class</a><span>Heatmap · <b>Table</b></span>
+      </div>
+      <h1>Workload</h1>
+      <table>
+        <tr>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+        </tr>
+        <tr>
+          <td class="h1">Light</td>
+          <td class="h0">None</td>
+          <td class="h1">Light</td>
+          <td class="h2">Heavy</td>
+          <td class="h3">Very heavy</td>
+        </tr>
+      </table>
+      <p class="muted">
+        Every level is written as well as shaded, so colour is never the only cue.
+      </p>
+    </section>
+
+    <section id="groups">
+      <div class="bar"><a href="#more">‹ More</a><span>+ New group</span></div>
+      <h1>Study groups</h1>
+      <div class="box">
+        <b>SQL practice</b> · CS-363 · 4 of 6<br /><span class="muted"
+          >Tue 5:00 PM · fits your timetable</span
+        ><br /><a class="btn" href="#group-joined">Join</a>
+      </div>
+      <div class="box">
+        <b>HCI readings</b> · HU-210 · closed<br /><span class="muted"
+          >Clashes with your Wed class</span
+        ><br /><a class="btn" href="#group-asked">Ask to join</a>
+      </div>
+    </section>
+
+    <section id="group-joined">
+      <div class="bar"><a href="#groups">‹ Groups</a><span>SQL practice</span></div>
+      <h1>You joined SQL practice</h1>
+      <p>Next meeting: Tuesday 5:00 PM, Library.</p>
+      <a class="btn" href="#planner">Add to planner</a>
+    </section>
+
+    <section id="group-asked">
+      <div class="bar"><a href="#groups">‹ Groups</a><span>HCI readings</span></div>
+      <h1>Request sent</h1>
+      <p>The organiser will accept or decline; you will get a notification.</p>
+    </section>
+
+    <section id="settings">
+      <div class="bar"><a href="#more">‹ More</a><span>Settings</span></div>
+      <h1>Settings</h1>
+      Language
+      <div class="field">English · اردو</div>
+      Theme
+      <div class="field">Light · Dark · High contrast</div>
+      Text size
+      <div class="field">A A A</div>
+      Notifications
+      <div class="field">Quiet hours 11 PM – 7 AM · Focus mode</div>
+    </section>
+
+    <section id="notifications">
+      <div class="bar"><a href="#today">‹ Back</a><span>Notifications</span></div>
+      <h1>Notifications</h1>
+      <a class="row" href="#task"><div class="box">Reminder: Lab 10 is due tomorrow</div></a>
+      <a class="row" href="#inbox"><div class="box">New announcement in BS CS 5A</div></a>
+    </section>
+
+    <section id="search">
+      <div class="bar"><a href="#today">‹ Close</a><span>Search</span></div>
+      <div class="field">lab</div>
+      <h2>Tasks</h2>
+      <a class="row" href="#task"><div class="box">Lab 10: Normalization</div></a>
+      <h2>Pages</h2>
+      <a class="row" href="#planner"><div class="box">Planner</div></a>
+    </section>
+  </body>
+</html>
