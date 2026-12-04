@@ -7,7 +7,7 @@
 [![Live app](https://img.shields.io/badge/live-sabaq--study.vercel.app-2f6bff?logo=vercel&logoColor=white)](https://sabaq-study.vercel.app)
 [![CI](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/muhammadtaimoorajmal/Sabaq?include_prereleases&label=release&color=1d3fb8)](https://github.com/muhammadtaimoorajmal/Sabaq/releases)
-[![Roadmap](https://img.shields.io/badge/roadmap-23%20of%2030%20milestones-blue)](#roadmap)
+[![Roadmap](https://img.shields.io/badge/roadmap-24%20of%2030%20milestones-blue)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 <br />
 [![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-0b7a3e)](docs/testing/README.md)
@@ -15,7 +15,7 @@
 [![Languages](https://img.shields.io/badge/languages-English%20·%20اردو-7c3aed)](#see-it-in-action)
 [![Docker](https://img.shields.io/badge/API%20image-ghcr.io-2496ed?logo=docker&logoColor=white)](https://github.com/muhammadtaimoorajmal/Sabaq/pkgs/container/sabaq-api)
 
-**[Try it now](https://sabaq-study.vercel.app)** · [Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
+**[Try it now](https://sabaq-study.vercel.app)** · [Case study](docs/case-study.md) · [Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -221,7 +221,7 @@ Everything below runs on your computer with `npm run dev`, using a temporary dem
 | Admin | Platform figures, people (make or remove admins, suspend accounts and lift suspensions) and classes (archive and restore), with search and filters |
 | Personalization | Light, dark and high-contrast themes, text size, density, reduced motion, English and Urdu (right to left), settings that follow you to every device |
 
-Still to come: the usability benchmark and the launch. See the [roadmap](#roadmap).
+Still to come: the independent evaluation and the usability benchmark, run on version 1.0. The design story so far is in the [case study](docs/case-study.md); see also the [roadmap](#roadmap).
 
 ## Roadmap
 
@@ -273,7 +273,7 @@ Sabaq is built in 30 milestones, each verified before release. Details are in th
 
 - [x] M28 · Hardening
 - [ ] M29 · Usability benchmark
-- [ ] M30 · Launch v1.0.0
+- [x] M30 · Launch v1.0.0
 
 ## Contributing
 

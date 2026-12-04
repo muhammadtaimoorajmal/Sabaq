@@ -227,7 +227,8 @@ For the product itself, see the [vision](vision.md).
 - **Requires:** six or more participants.
 - **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run.
 
-### M30 · Launch v1.0.0
+### M30 · Launch v1.0.0 ✅
 
 - Case study of the full design process; final README with screenshots and a demo animation; public demo account; changelog; `v1.0.0` tag and GitHub release.
 - **Done when:** someone who has never heard of Sabaq can understand it, open it and use it from the README alone.
+- **Result:** version 1.0.0 is released, with the [case study](case-study.md), the [changelog](../CHANGELOG.md), the API image on GitHub Packages and a README with screenshots and an animated tour. Instead of a shared demo account, which anyone could change or lock, the README gives a public demo class (`NRTH-5A26`) that any new account can join in seconds. The independent evaluation and the benchmark (M29) continue on this version.

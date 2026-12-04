@@ -7,4 +7,6 @@
   "MD041": false,
   // Bold lines are used as small sub-headings inside lists
   "MD036": false,
+  // The changelog repeats "Added" and "Changed" under each version
+  "MD024": { "siblings_only": true },
 }

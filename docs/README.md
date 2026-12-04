@@ -4,6 +4,7 @@ Sabaq is designed with its users, and the design process is documented here alon
 
 | Document or folder | Contents |
 | --- | --- |
+| [case-study.md](case-study.md) | The design story of version 1.0: problem, process, decisions, evidence, what changed and what is open |
 | [vision.md](vision.md) | The problem, the product, what is new, users, architecture and technology |
 | [roadmap.md](roadmap.md) | The 30 milestones, with deliverables and completion criteria |
 | [data-model.md](data-model.md) | Collections, relationships, indexes and the demo data |

@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
+The first stable version. Every feature is built, tested on desktop and phone, audited for
+accessibility, security and performance, and live at <https://sabaq-study.vercel.app>. The design
+story, from the problem to what changed after testing, is told in the [case study](docs/case-study.md).
+The independent evaluation and the usability benchmark continue on this version.
+
+### Added
+
+- A case study of the whole design process, with its evidence and what is still open (docs/case-study.md).
+- Offline, the connection notice says how old the data on screen is, and that changes need a connection.
+
+### Changed
+
+- The "waking up the server" and "offline" notice floats over the page instead of pushing it down
+  when it appears after the page has painted.
+- The Submission Checker says that checking a file does not submit it; "Who has seen it" explains
+  that an announcement counts as seen once it has appeared on a member's screen.
+- Performance is reported as the median of five Lighthouse runs on the live site (91), not the best run.
+
 ## [0.9.0] - 2026-12-04
 
 The public beta: every feature of the first version is built, tested and live at <https://sabaq-study.vercel.app>. Still to come before 1.0: the usability benchmark and the launch.
@@ -90,5 +110,6 @@ The public beta: every feature of the first version is built, tested and live at
 - Prettier, commitlint and lint-staged settings moved into `package.json` to keep the repository root tidy.
 - Dependabot no longer proposes major upgrades of ESLint, TypeScript and Node.js type definitions until the plugins that depend on them support the new versions.
 
-[Unreleased]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/muhammadtaimoorajmal/Sabaq/releases/tag/v0.9.0
