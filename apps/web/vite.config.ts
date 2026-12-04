@@ -68,12 +68,32 @@ function contentSecurityPolicy(apiUrl: string | undefined): Plugin {
   };
 }
 
+/**
+ * Counts visits with Vercel Web Analytics on builds made by Vercel (which sets `VERCEL=1`), and
+ * nowhere else. It uses no cookies and stores nothing that identifies a person; the script and
+ * its reports stay on Sabaq's own address, so the content security policy needs no exception.
+ */
+function vercelAnalytics(): Plugin {
+  return {
+    name: 'sabaq-vercel-analytics',
+    apply: 'build',
+    transformIndexHtml(html) {
+      if (process.env.VERCEL !== '1') return html;
+      return html.replace(
+        '</head>',
+        '    <script defer src="/_vercel/insights/script.js"></script>\n  </head>',
+      );
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
     precacheManifest(),
     contentSecurityPolicy(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL),
+    vercelAnalytics(),
   ],
   define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   resolve: {
