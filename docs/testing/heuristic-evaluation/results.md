@@ -3,21 +3,23 @@
 Every problem from every evaluator, merged into one list. It is filled in from the evaluators'
 forms as they come back; nothing here is written on an evaluator's behalf.
 
-**Status:** the design-team review (E0) is complete. Forms from the invited evaluators (E1–E7) are
-being collected.
+**Status:** the design-team review (E0) is complete. The invited evaluators (E1–E9: six technical, three non-technical, on laptops and phones)
+have used the app; their forms are being written up.
 
 ## Evaluators
 
 | Code | Background              | Device            | Date          | Form received |
 | ---- | ----------------------- | ----------------- | ------------- | ------------- |
 | E0   | Technical (design team) | Desktop and phone | December 2026 | Yes           |
-| E1   |                         |                   |               | Not yet       |
-| E2   |                         |                   |               | Not yet       |
-| E3   |                         |                   |               | Not yet       |
-| E4   |                         |                   |               | Not yet       |
-| E5   |                         |                   |               | Not yet       |
-| E6   |                         |                   |               | Not yet       |
-| E7   |                         |                   |               | Not yet       |
+| E1   | Technical               | Laptop            |               | Not yet       |
+| E2   | Technical               | Laptop            |               | Not yet       |
+| E3   | Technical               | Laptop            |               | Not yet       |
+| E4   | Non-technical           | Phone             |               | Not yet       |
+| E5   | Non-technical           | Phone             |               | Not yet       |
+| E6   | Non-technical           | Phone             |               | Not yet       |
+| E7   | Technical               | Laptop            |               | Not yet       |
+| E8   | Technical               | Phone             |               | Not yet       |
+| E9   | Technical               | Phone             |               | Not yet       |
 
 ## Merged problems
 
@@ -39,16 +41,16 @@ gave. Problems P1–P7 come from the [design-team review](design-team-review.md)
 An X means the evaluator found that problem. It shows which problems many people hit, and how much
 each evaluator added.
 
-| Problem      | E0  | E1  | E2  | E3  | E4  | E5  | E6  | E7  | Found by |
-| ------------ | --- | --- | --- | --- | --- | --- | --- | --- | -------- |
-| P1           | X   |     |     |     |     |     |     |     | 1        |
-| P2           | X   |     |     |     |     |     |     |     | 1        |
-| P3           | X   |     |     |     |     |     |     |     | 1        |
-| P4           | X   |     |     |     |     |     |     |     | 1        |
-| P5           | X   |     |     |     |     |     |     |     | 1        |
-| P6           | X   |     |     |     |     |     |     |     | 1        |
-| P7           | X   |     |     |     |     |     |     |     | 1        |
-| **Problems** | 7   |     |     |     |     |     |     |     |          |
+| Problem      | E0  | E1  | E2  | E3  | E4  | E5  | E6  | E7  | E8  | E9  | Found by |
+| ------------ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | -------- |
+| P1           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| P2           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| P3           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| P4           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| P5           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| P6           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| P7           | X   |     |     |     |     |     |     |     |     |     | 1        |
+| **Problems** | 7   |     |     |     |     |     |     |     |     |     |          |
 
 ## By heuristic and severity
 

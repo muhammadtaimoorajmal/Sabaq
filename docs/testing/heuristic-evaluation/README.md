@@ -21,12 +21,12 @@ jargon and anything that only makes sense if you already know how the app works.
 Evaluators are known by a code only (see [consent and privacy](../../research/consent-and-privacy.md)).
 Names are never written in this repository.
 
-| Code  | Who                                    | Background             |
-| ----- | -------------------------------------- | ---------------------- |
-| E0    | The design team (self-review)          | Technical              |
-| E1–E7 | Invited evaluators, each working alone | Recorded on their form |
+| Code  | Who                                    | Background                         |
+| ----- | -------------------------------------- | ---------------------------------- |
+| E0    | The design team (self-review)          | Technical                          |
+| E1–E9 | Invited evaluators, each working alone | Six technical, three non-technical |
 
-More evaluators are added as E8, E9 and so on.
+More evaluators are added as E10, E11 and so on.
 
 ## How a session runs
 
