@@ -36,6 +36,16 @@ describe('runSeedCli', () => {
     expect(lines[0]).toContain('Invalid configuration');
   });
 
+  it('refuses the public demo password for a database that is not on this computer', async () => {
+    const remote = 'mongodb+srv://cluster0.abcde.mongodb.net/';
+    for (const SEED_PASSWORD of [undefined, 'short']) {
+      const { lines, output } = capture();
+      const env = { NODE_ENV: 'development', MONGODB_URI: remote, SEED_PASSWORD };
+      expect(await runSeedCli([], env, output)).toBe(1);
+      expect(lines[0]).toContain('Set SEED_PASSWORD');
+    }
+  });
+
   it('seeds, refuses to seed twice, and starts over with --reset', async () => {
     const env = { NODE_ENV: 'development', MONGODB_URI: memory.uri, MONGODB_DB_NAME: 'seed_cli' };
 

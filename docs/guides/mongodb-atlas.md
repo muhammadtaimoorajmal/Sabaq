@@ -49,7 +49,15 @@ Give Sabaq its own user that can only reach Sabaq's database, so the application
 
 ## 6. Load the demo data
 
-From the repository root:
+The demo accounts include an administrator. Their usual password is public (it is in this
+repository), so for any database that is not on your computer the command insists on a private
+one. Add it to `apps/api/.env`, at least 12 characters, and keep it in your password manager:
+
+```bash
+SEED_PASSWORD=<a long password of your own>
+```
+
+Then, from the repository root:
 
 ```bash
 npm run db:seed -w @sabaq/api
@@ -58,7 +66,8 @@ npm run db:seed -w @sabaq/api
 The command creates the indexes and a fictional institution, then lists the demo accounts. For safety it:
 
 - refuses to write into a database that contains collections belonging to another application;
-- refuses to replace existing Sabaq data unless you add `-- --reset`, which deletes Sabaq's data first.
+- refuses to replace existing Sabaq data unless you add `-- --reset`, which deletes Sabaq's data first;
+- refuses to use the public demo password outside your own computer.
 
 Check the result in Atlas under **Data Explorer**: the `sabaq` database should contain collections such as `users`, `classes` and `announcements`.
 

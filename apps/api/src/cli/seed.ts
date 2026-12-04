@@ -32,6 +32,12 @@ export const DEMO_ACCOUNTS = [
   ['Administrator', DEMO_ADMIN.email],
 ] as const;
 
+/** A database on this computer, such as the temporary one used in development and tests. */
+const isLocal = (uri: string) => /^mongodb:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(uri);
+
+/** The shortest password accepted for demo accounts in a shared database. */
+export const MIN_SEED_PASSWORD = 12;
+
 /** Runs the seed command and returns the process exit code. */
 export async function runSeedCli(
   args: string[],
@@ -55,6 +61,17 @@ export async function runSeedCli(
     return 1;
   }
 
+  // The demo password is public (it is in this repository). In a shared database it would open
+  // every demo account, the administrator included, to anyone, so a private one is required.
+  const shared = !isLocal(uri);
+  const password = shared ? (env.SEED_PASSWORD?.trim() ?? '') : DEMO_PASSWORD;
+  if (shared && password.length < MIN_SEED_PASSWORD) {
+    output.error(
+      `This database is not on this computer, so the demo accounts need a private password. Set SEED_PASSWORD (at least ${MIN_SEED_PASSWORD} characters) in apps/api/.env and run the command again.`,
+    );
+    return 1;
+  }
+
   try {
     await connectDatabase({ uri, dbName: name, logger: pino({ level: 'silent' }), ...connection });
     const prepared = await prepareForSeed({ reset: args.includes('--reset') });
@@ -64,14 +81,18 @@ export async function runSeedCli(
     }
     if (prepared.cleared) output.log(`Deleted the existing Sabaq data in "${name}".`);
 
-    const summary = await seedDemoData({ passwordHash: await hashPassword(DEMO_PASSWORD) });
+    const summary = await seedDemoData({ passwordHash: await hashPassword(password) });
     output.log(`✔ Seeded the demo institution into "${name}" at ${redactUri(uri)}`);
     output.log(
       Object.entries(summary)
         .map(([collection, count]) => `  ${collection.padEnd(14)} ${count}`)
         .join('\n'),
     );
-    output.log(`\nDemo accounts (password: ${DEMO_PASSWORD}):`);
+    output.log(
+      shared
+        ? '\nDemo accounts (password: the SEED_PASSWORD you set):'
+        : `\nDemo accounts (password: ${DEMO_PASSWORD}):`,
+    );
     output.log(DEMO_ACCOUNTS.map(([role, email]) => `  ${role.padEnd(22)} ${email}`).join('\n'));
     return 0;
   } catch (error) {
