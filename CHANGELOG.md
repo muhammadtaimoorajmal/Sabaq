@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Sabaq is live at <https://sabaq-chi.vercel.app> (web app on Vercel, API on Render, data on MongoDB Atlas), with the demo class loaded.
+- `DEBUG_CLIENT_IP`, off by default: tells each caller the address the API saw for them, to check `TRUST_PROXY` after deploying.
 - Deployment configuration: a Render blueprint for the API (deploys `main` only after its checks pass) and a Vercel configuration for the web app that passes `/api` to the API, so sign-in stays first-party, and adds the security headers a page cannot set itself; with a step-by-step deployment guide in docs/guides/deployment.md.
 - A heuristic evaluation kit (Nielsen's ten heuristics, a 0–4 severity scale, an evaluation form, the merged results with an issues × evaluators matrix, a debrief and an iteration log) and the design team's own review, in docs/testing/heuristic-evaluation.
 - Hardening: an accessibility audit that opens every page in a real browser on desktop and phone, as a student with real class content and as an admin, and checks WCAG 2.2 AA with axe in four displays (230 scans, no violations), reflow at 200% and at 400% in right-to-left Urdu, the WCAG text-spacing overrides and a visible focus outline on every Tab stop; a screen-reader protocol for NVDA, TalkBack and VoiceOver; a security review against the OWASP Top 10 (2025) with end-to-end checks of headers, cookies, injection, access control and forged tokens; a size budget for what the app downloads (`npm run size`); and a performance record with Lighthouse on a phone. See docs/testing.
@@ -48,6 +50,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Seeding a database that is not on this computer now requires a private password (`SEED_PASSWORD`) for the demo accounts; the public demo password would have opened the demo administrator account to anyone.
 - In the planner, an undo pressed while a change was still being saved took back the change before it; undo and redo now wait for changes in progress.
 - A development dependency (`cross-spawn`, used by ESLint) had a critical advisory; updated, and `npm audit` reports no vulnerabilities.
 - Demo notifications for announcements and study groups opened pages that do not exist; every demo notification now opens its source, checked by a test.

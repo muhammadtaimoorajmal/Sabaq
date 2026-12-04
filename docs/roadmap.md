@@ -153,7 +153,7 @@ For the product itself, see the [vision](vision.md).
 - **Deliverables:** API on Render with a health check; web app on Vercel with the `/api` rewrite; production database and network rules; automatic deployment of `main`; deployment runbook; live link in the README.
 - **Done when:** register → verify → sign in works on the live site from a phone on mobile data.
 - **Requires:** Vercel and Render accounts connected to the repository.
-- **Progress:** the configuration ([`render.yaml`](../render.yaml), [`vercel.json`](../vercel.json)) and the [deployment guide](guides/deployment.md) are in place; the services are being connected.
+- **Progress:** live at <https://sabaq-chi.vercel.app>. The API is on Render (`main` deploys once checks pass) and the data is on Atlas with the demo class loaded. The security headers and the refusal of other sites are verified on the live site. Still to check: register → confirm → sign in from a phone on mobile data, and that rate limits see each visitor's own address.
 
 ## Features (each built end to end: API, interface, tests)
 

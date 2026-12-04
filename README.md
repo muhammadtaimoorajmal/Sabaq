@@ -18,7 +18,7 @@ An open-source academic companion that brings every deadline, announcement and s
 ---
 
 > [!NOTE]
-> Sabaq is under active development. Everything described here runs locally today with demo data (see [Getting started](#getting-started)); the hosted app will be linked here once it is deployed.
+> Sabaq is under active development. **Try it at [sabaq-chi.vercel.app](https://sabaq-chi.vercel.app)**: create an account and join the demo class with the code `NRTH-5A26`. The server sleeps when nobody has used it for a while, so the first visit can take up to a minute. Everything also runs on your own computer with demo data (see [Getting started](#getting-started)).
 
 ## Why Sabaq
 
