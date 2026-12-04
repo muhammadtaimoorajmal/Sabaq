@@ -59,7 +59,7 @@ who built Sabaq and is reported as such: it does not replace the invited evaluat
 - **P10.** A scheduled job asks the server for its health every 10 minutes, so it no longer
   sleeps. A device that has never signed in no longer asks for a session at all: the sign-in page
   appears at once, even if the server is waking. On the live site Lighthouse's simulated
-  mid-range phone scores 95–96 for performance and 100 for accessibility.
+  mid-range phone scores 95–96 for performance and 100 for accessibility at best; over five later runs the median was 91 (see [performance](../performance.md#on-the-live-site)).
 - **P7, not changed.** The card is the summary of what to do next. The list is the full day, with
   the tick box to mark it done. Taking the task out of the list would make the "Due today" count
   wrong and move the place where people tick work off. To be checked with the invited

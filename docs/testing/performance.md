@@ -18,11 +18,38 @@ mobile settings: a mid-range phone (CPU slowed 4×) on a slow 4G connection (150
 Scores vary between runs because blocking time depends on how busy the measuring machine is; the
 largest-paint estimate is the same on every run.
 
-**The goal of 90 is not met yet.** To find out why, the same page was measured twice more: with
+**The goal of 90 is not met on a local build.** To find out why, the same page was measured twice more: with
 the CPU at full speed, the sign-in page still paints its largest content at 3.8 s (score 89); with
 a fast connection, it paints at 0.5 s (score 98). The limit is the network: the JavaScript the first
 page needs, 279 kB gzipped, takes about two seconds to arrive over slow 4G, followed by round trips
 for the page's own code, the session and the data.
+
+## On the live site
+
+**Measured:** 4 December 2026, five runs of Lighthouse's default mobile settings (the same simulated
+phone and slow 4G as above) against the sign-in page of <https://sabaq-study.vercel.app>, served by
+Vercel's CDN with compression and HTTP/2.
+
+| Run    | Score | First paint | Largest paint | Blocking time | Layout shift |
+| ------ | ----- | ----------- | ------------- | ------------- | ------------ |
+| 1      | 78    | 1.3 s       | 3.1 s         | 320 ms        | 0.151        |
+| 2      | 74    | 2.7 s       | 4.3 s         | 170 ms        | 0            |
+| 3      | 95    | 1.0 s       | 2.7 s         | 130 ms        | 0            |
+| 4      | 91    | 0.9 s       | 2.7 s         | 250 ms        | 0            |
+| 5      | 96    | 1.0 s       | 2.7 s         | 110 ms        | 0            |
+| Median | 91    | 1.0 s       | 2.7 s         | 170 ms        | 0            |
+
+Accessibility scored 100 and best practices 100 on every run. The CDN's compression is what the
+local measurement above lacks: the same code paints its largest content about 1.5 s sooner. Runs
+vary because the measuring machine and the network vary; the median is the figure to quote.
+
+**Layout shift found and fixed.** In run 1 the server took long enough to answer that the "Waking
+up the server" notice appeared after the page had painted, and pushed the whole page down (shift
+0.151, over the 0.1 limit). The notice now floats over the page instead of being inserted above it,
+so it can never move content under someone's finger; a test checks this.
+
+The signed-in pages (Today, Timeline) have not been measured on the live site, because Lighthouse
+would need a signed-in account there; locally they score lower than sign-in (above).
 
 ## Improvements made
 

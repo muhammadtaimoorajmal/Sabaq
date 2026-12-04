@@ -153,7 +153,7 @@ For the product itself, see the [vision](vision.md).
 - **Deliverables:** API on Render with a health check; web app on Vercel with the `/api` rewrite; production database and network rules; automatic deployment of `main`; deployment runbook; live link in the README.
 - **Done when:** register → verify → sign in works on the live site from a phone on mobile data.
 - **Requires:** Vercel and Render accounts connected to the repository.
-- **Result:** live at <https://sabaq-study.vercel.app>: the web app on Vercel, the API on Render (`main` deploys once its checks pass, kept awake by a scheduled job), data on MongoDB Atlas with the demo class, e-mail through Brevo's HTTPS API. Register → confirm → sign in passed on a phone on mobile data. The security headers and the refusal of other sites are verified on the live site, which scores 95–96 for performance on a simulated mid-range phone. The first phone test found sign-up hanging and no e-mail, because the host blocks SMTP; it was fixed by sending through Brevo's HTTPS API without making anyone wait. Each release also publishes the API as a container image. Follow-up: confirm with `DEBUG_CLIENT_IP` that rate limits see each visitor's own address.
+- **Result:** live at <https://sabaq-study.vercel.app>: the web app on Vercel, the API on Render (`main` deploys once its checks pass, kept awake by a scheduled job), data on MongoDB Atlas with the demo class, e-mail through Brevo's HTTPS API. Register → confirm → sign in passed on a phone on mobile data. The security headers and the refusal of other sites are verified on the live site, which scores a median of 91 for performance on a simulated mid-range phone (five runs, 74–96). The first phone test found sign-up hanging and no e-mail, because the host blocks SMTP; it was fixed by sending through Brevo's HTTPS API without making anyone wait. Each release also publishes the API as a container image. Follow-up: confirm with `DEBUG_CLIENT_IP` that rate limits see each visitor's own address.
 
 ## Features (each built end to end: API, interface, tests)
 
@@ -218,14 +218,14 @@ For the product itself, see the [vision](vision.md).
 
 - Admin console; full accessibility audit (automated checks on every page in CI, keyboard-only pass, screen-reader pass, 200% zoom, right-to-left pass); complete end-to-end suite; security review against the OWASP Top 10 and a dependency audit; performance budget (Lighthouse ≥ 90 on mobile).
 - **Done when:** all suites pass in CI with zero critical or serious accessibility violations.
-- **Results:** [accessibility audit](testing/accessibility-audit.md) (230 axe scans, no violations), [security review](testing/security-review.md) (no open findings, `npm audit` clean) and [performance](testing/performance.md). The size budget is enforced in CI; Lighthouse on a phone measures 60–86, so **the goal of 90 is still open**, with the cause and the next steps recorded. The screen-reader pass is run by people, following the [protocol](testing/screen-reader-protocol.md).
+- **Results:** [accessibility audit](testing/accessibility-audit.md) (230 axe scans, no violations), [security review](testing/security-review.md) (no open findings, `npm audit` clean) and [performance](testing/performance.md). The size budget is enforced in CI; Lighthouse on a phone measures 60–86 on a local build and a median of 91 for the sign-in page on the live site; the signed-in pages are still below 90 locally, with the cause and the next steps recorded. The screen-reader pass is run by people, following the [protocol](testing/screen-reader-protocol.md).
 
 ### M29 · Usability benchmark
 
 - Second formative round on the live app with an iteration log (issue → change → verified); comparative benchmark of the same tasks in the current chat + LMS + PDF workflow versus Sabaq, measuring completion rate, time on task, errors and SUS score; results with charts.
 - **Done when:** every improvement claimed in the README is backed by this data.
 - **Requires:** six or more participants.
-- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with six of its seven problems fixed. Forms from seven invited evaluators (technical and non-technical) are being collected, and the benchmark sessions are still to run.
+- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run.
 
 ### M30 · Launch v1.0.0
 

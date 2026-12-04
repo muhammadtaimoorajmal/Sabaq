@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 <br />
 [![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-0b7a3e)](docs/testing/README.md)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-a11y%20100%20·%20perf%2095-0b7a3e?logo=lighthouse&logoColor=white)](docs/testing/README.md)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-a11y%20100%20·%20perf%2091-0b7a3e?logo=lighthouse&logoColor=white)](docs/testing/README.md)
 [![Languages](https://img.shields.io/badge/languages-English%20·%20اردو-7c3aed)](#see-it-in-action)
 [![Docker](https://img.shields.io/badge/API%20image-ghcr.io-2496ed?logo=docker&logoColor=white)](https://github.com/muhammadtaimoorajmal/Sabaq/pkgs/container/sabaq-api)
 
@@ -71,7 +71,7 @@
 | --- | --- |
 | **Tests** | About 980 unit and interface tests and 180 end-to-end journeys in real browsers on desktop and phone, on every push |
 | **Accessibility** | WCAG 2.2 AA: 230 automated scans with no violations, keyboard-only use, screen readers, 400% zoom, right to left |
-| **Performance** | Lighthouse on a phone: performance 95, accessibility 100, best practices 96; a size budget enforced in CI |
+| **Performance** | Lighthouse on a simulated phone on slow 4G, live site, median of five runs: performance 91, accessibility 100, best practices 100; a size budget enforced in CI ([details](docs/testing/performance.md)) |
 | **Security** | Reviewed against the OWASP Top 10 (2025): strict Content Security Policy, argon2 passwords, rotating sessions, rate limits |
 | **Accuracy** | Paste-to-structure: 100% of fields right on 40 real chat messages; Submission Checker: 32 of 32 mistakes caught, no false alarms |
 
