@@ -221,7 +221,7 @@ Everything below runs on your computer with `npm run dev`, using a temporary dem
 | Admin | Platform figures, people (make or remove admins, suspend accounts and lift suspensions) and classes (archive and restore), with search and filters |
 | Personalization | Light, dark and high-contrast themes, text size, density, reduced motion, English and Urdu (right to left), settings that follow you to every device |
 
-Still to come: the independent evaluation and the usability benchmark, run on version 1.0. The design story so far is in the [case study](docs/case-study.md); see also the [roadmap](#roadmap).
+Still to come: the human studies on version 1.0 (fieldwork interviews, think-aloud sessions and the usability benchmark). Their protocols, a [nine-perspective inspection](docs/testing/heuristic-evaluation/nine-perspective-inspection.md), [provisional personas](docs/design/personas.md), a [task analysis](docs/design/task-analysis.md) and the [benchmark kit](docs/testing/usability-benchmark/README.md) are ready. The design story so far is in the [case study](docs/case-study.md); see also the [roadmap](#roadmap).
 
 ## Roadmap
 

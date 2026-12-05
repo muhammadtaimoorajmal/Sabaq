@@ -23,7 +23,7 @@ flowchart LR
 3. **Cluster** observations into themes bottom-up, without starting from the hypotheses.
 4. **State insights**: what a theme means for design. Every insight lists its evidence.
 5. **Analyze the survey** with `npm run research:survey`. This writes [`findings/survey-analysis.md`](../findings/README.md) and applies the pre-registered thresholds.
-6. **Decide each hypothesis** in [hypotheses.md](hypotheses.md), combining the survey verdict with interview and observation evidence.
+6. **Decide each hypothesis** in [hypotheses.md](hypotheses.md), combining the survey verdict with interview and observation evidence. The [evidence summary](evidence-summary.md) keeps track of what is known and what is not.
 7. **Place participants** on the [behavioral variables](behavioral-variables.md). Clusters of participants become the personas in milestone 9.
 
 ## Evidence references

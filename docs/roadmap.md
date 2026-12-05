@@ -87,7 +87,7 @@ For the product itself, see the [vision](vision.md).
 
 ### M08 · Research synthesis 🛠️
 
-> **Status:** analysis tools and synthesis structure are ready ([synthesis](research/synthesis/README.md)); findings are written once fieldwork data is committed.
+> **Status:** analysis tools and synthesis structure are ready ([synthesis](research/synthesis/README.md)); findings are written once fieldwork data is committed. An [evidence summary](research/synthesis/evidence-summary.md) separates requirements, inspections and automated measurements from participant evidence; all five hypotheses are [pending](research/synthesis/hypotheses.md).
 
 - **Goal:** Turn raw fieldwork into evidence.
 - **Depends on:** completed M02 fieldwork.
@@ -100,6 +100,7 @@ For the product itself, see the [vision](vision.md).
 - **Depends on:** M08.
 - **Deliverables:** one primary and one or two secondary personas, each with experience, end and life goals; problem statements ("*[persona] needs a way to [need] because [insight]*"); stakeholder map; scenarios and essential use cases; hierarchical task analysis of the core tasks; measurable usability targets (for example, "a first-time user finds their next deadline in under 10 seconds").
 - **Done when:** every persona attribute traces back to research evidence.
+- **Progress:** [provisional personas](design/personas.md) with a stakeholder map, problem statements and scenarios; a [task analysis](design/task-analysis.md) of the ten core workflows; [usability targets](design/usability-targets.md) set before testing. The personas stay provisional until fieldwork traces each attribute to evidence.
 
 ### M10 · Ideation and concept selection ✅
 
@@ -124,6 +125,7 @@ For the product itself, see the [vision](vision.md).
 - **Deliverables:** test plan (tasks, success criteria, contexts, participant matrix); think-aloud script; observation and timing sheets; heuristic-evaluation kit (Nielsen's 10 heuristics, severity 0–4, findings-by-evaluator matrix); report with quotes and a prioritized issue list; each issue linked to a design change.
 - **Done when:** every severity 3–4 issue has a planned fix.
 - **Requires:** five think-aloud sessions and three to five heuristic evaluators.
+- **Progress:** the kit is ready and the design team's review (E0) is done with nine of ten problems fixed. A [nine-perspective inspection](testing/heuristic-evaluation/nine-perspective-inspection.md) rated the app 3.4 of 5 across nine reviewer profiles and found one severity 3 problem, now fixed. The five think-aloud sessions and the independent evaluators' forms are still to come.
 
 ## Frontend foundation
 
@@ -227,7 +229,7 @@ For the product itself, see the [vision](vision.md).
 - Second formative round on the live app with an iteration log (issue → change → verified); comparative benchmark of the same tasks in the current chat + LMS + PDF workflow versus Sabaq, measuring completion rate, time on task, errors and SUS score; results with charts.
 - **Done when:** every improvement claimed in the README is backed by this data.
 - **Requires:** six or more participants.
-- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run. Evaluators can run the whole session alone on the [self-run evaluation page](https://sabaq-study.vercel.app/evaluate.html), which times each task, scores the SUS and returns one coded message.
+- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run. Evaluators can run the whole session alone on the [self-run evaluation page](https://sabaq-study.vercel.app/evaluate.html), which times each task, scores the SUS and returns one coded message. The [benchmark kit](testing/usability-benchmark/README.md) has the protocol, six matched task pairs, the report template and the iteration log.
 
 ### M30 · Launch v1.0.0 ✅
 

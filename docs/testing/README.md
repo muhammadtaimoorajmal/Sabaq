@@ -10,5 +10,7 @@ How Sabaq is checked, beyond the unit and end-to-end tests that run on every cha
 | [Performance](performance.md)                          | Lighthouse on a phone, and the size budget for what the app downloads          |
 | [Heuristic evaluation](heuristic-evaluation/README.md) | Expert reviews against Nielsen's ten heuristics, merged, with the changes made |
 
-Usability testing (formative rounds and the comparative benchmark) is added here as each study is
-run with participants.
+| [Nine-perspective inspection](heuristic-evaluation/nine-perspective-inspection.md) | Nine reviewer profiles, their ratings, a consolidated findings matrix and the changes made |
+| [Usability benchmark](usability-benchmark/README.md) | Protocol, matched tasks, SUS, report template and iteration log for the comparison with today's tools |
+
+The human sessions (think-aloud and benchmark) are recorded here as they are run with participants.

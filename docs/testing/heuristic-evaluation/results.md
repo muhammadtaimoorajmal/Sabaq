@@ -4,7 +4,9 @@ Every problem from every evaluator, merged into one list. It is filled in from t
 forms as they come back; nothing here is written on an evaluator's behalf.
 
 **Status:** the design-team review (E0) is complete. The invited evaluators (E1–E9: six technical, three non-technical, on laptops and phones)
-have used the app; their forms are being written up.
+have been invited; their forms are added here as they come back. The design team's
+[nine-perspective inspection](nine-perspective-inspection.md), from the nine reviewer profiles, is
+kept separately because it is not a set of evaluators' forms.
 
 ## Evaluators
 
@@ -37,7 +39,7 @@ on the live site, on a phone.
 | P6  | Full invite card above a student's announcements      | H8        | 1        | Fixed                                          |
 | P7  | Next deadline repeated in "Due today"                 | H8        | 1        | Not changed                                    |
 | P8  | Live sign-up spins for two minutes                    | H1, H9    | 4        | Fixed                                          |
-| P9  | No confirmation e-mail arrives                        | H9        | 4        | Fixed in code; live once the e-mail key is set |
+| P9  | No confirmation e-mail arrives                        | H9        | 4        | Fixed; confirmed on the live site              |
 | P10 | Slow on phones: server waking, needless session check | H1        | 3        | Fixed                                          |
 
 ## Issues × evaluators

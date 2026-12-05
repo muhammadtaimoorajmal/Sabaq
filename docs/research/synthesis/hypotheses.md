@@ -4,6 +4,11 @@ Each hypothesis from the [research plan](../research-plan.md#3-hypotheses) is de
 
 **Status:** awaiting fieldwork data. No verdicts have been reached.
 
+Product requirements, the design-team review (E0) and the
+[nine-perspective inspection](../../testing/heuristic-evaluation/nine-perspective-inspection.md)
+are not participant evidence and cannot decide a hypothesis. What is and is not known is summarised in
+the [evidence summary](evidence-summary.md).
+
 | Hypothesis | Survey | Interviews and observations | Verdict |
 | --- | --- | --- | --- |
 | **H1** Students learn about deadlines late because announcements are buried in chat groups | Pending | Pending | Pending |
@@ -30,20 +35,40 @@ Add supporting and disconfirming evidence below as it is found, with references.
 
 ### H1
 
-*Pending.*
+- **Predicts:** Announcements buried in chat groups make students learn about deadlines late.
+- **Relevant evidence available:** The problem statement in the [vision](../../vision.md); the E0 review and the nine-perspective inspection show Sabaq puts the next deadline first, which is a design response, not evidence of the problem.
+- **Assessment:** insufficient: no interview, observation, survey or artifact data has been committed.
+- **Status:** pending.
+- **Needed:** the survey thresholds in the [research plan](../research-plan.md#3-hypotheses) and at least two independent qualitative sources.
 
 ### H2
 
-*Pending.*
+- **Predicts:** Students lose marks to avoidable submission mistakes (name, type, size, timing).
+- **Relevant evidence available:** The Submission Checker catches 32 of 32 seeded mistakes in its tests, which shows the tool works, not that students make these mistakes.
+- **Assessment:** insufficient: no interview, observation, survey or artifact data has been committed.
+- **Status:** pending.
+- **Needed:** the survey thresholds in the [research plan](../research-plan.md#3-hypotheses) and at least two independent qualitative sources.
 
 ### H3
 
-*Pending.*
+- **Predicts:** Students cannot anticipate weeks where deadlines cluster.
+- **Relevant evidence available:** None from participants. Workload views exist, but whether clusters surprise students is unmeasured.
+- **Assessment:** insufficient: no interview, observation, survey or artifact data has been committed.
+- **Status:** pending.
+- **Needed:** the survey thresholds in the [research plan](../research-plan.md#3-hypotheses) and at least two independent qualitative sources.
 
 ### H4
 
-*Pending.*
+- **Predicts:** Senders cannot tell who saw an announcement and answer repeated questions.
+- **Relevant evidence available:** None from participants. Receipts exist; whether senders lack this information today is unmeasured.
+- **Assessment:** insufficient: no interview, observation, survey or artifact data has been committed.
+- **Status:** pending.
+- **Needed:** the survey thresholds in the [research plan](../research-plan.md#3-hypotheses) and at least two independent qualitative sources.
 
 ### H5
 
-*Pending.*
+- **Predicts:** Tracking tools are abandoned mainly because keeping them up to date is manual work.
+- **Relevant evidence available:** None from participants. The evaluation page now asks which tools people use ("Usual tools"), which will feed this.
+- **Assessment:** insufficient: no interview, observation, survey or artifact data has been committed.
+- **Status:** pending.
+- **Needed:** the survey thresholds in the [research plan](../research-plan.md#3-hypotheses) and at least two independent qualitative sources.

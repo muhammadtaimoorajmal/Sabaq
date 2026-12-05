@@ -121,9 +121,13 @@ with a reason ([results](testing/heuristic-evaluation/results.md)). The most ser
   will be written from that data, not invented. The concepts ([ideation](design/ideation.md)) and
   the [information architecture](design/information-architecture.md) with its wireframe are done,
   and will be revisited if the research changes their criteria.
-- **Independent evaluation and benchmark (M29).** Nine invited evaluators are reviewing the live
-  app; their findings will be merged into the [results](testing/heuristic-evaluation/results.md).
-  The benchmark will compare the same tasks in today's chat + LMS + PDF workflow against Sabaq.
+- **Independent evaluation and benchmark (M12, M29).** A
+  [nine-perspective inspection](testing/heuristic-evaluation/nine-perspective-inspection.md) by the
+  design team rated the app 3.4 of 5 and led to one fix; [provisional personas](design/personas.md),
+  a [task analysis](design/task-analysis.md) and [usability targets](design/usability-targets.md)
+  are written. The think-aloud sessions, the invited evaluators' forms and the
+  [benchmark](testing/usability-benchmark/README.md) against today's chat + LMS + PDF workflow
+  still need participants.
 - **Performance of signed-in pages.** They score below 90 on a local build; the next steps are in
   [performance](testing/performance.md#open-work-toward-90).
 
