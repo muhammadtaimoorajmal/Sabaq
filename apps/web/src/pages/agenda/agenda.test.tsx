@@ -253,6 +253,10 @@ describe('Today', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Join a class' })).toBeInTheDocument();
     expect(screen.getByText('Join a class to see its timetable here.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Enter a join code' })).toHaveAttribute(
+      'href',
+      '/join',
+    );
   });
 
   it('says when the week is clear', async () => {

@@ -7,7 +7,7 @@
 [![Live app](https://img.shields.io/badge/live-sabaq--study.vercel.app-2f6bff?logo=vercel&logoColor=white)](https://sabaq-study.vercel.app)
 [![CI](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadtaimoorajmal/Sabaq/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/muhammadtaimoorajmal/Sabaq?include_prereleases&label=release&color=1d3fb8)](https://github.com/muhammadtaimoorajmal/Sabaq/releases)
-[![Roadmap](https://img.shields.io/badge/roadmap-26%20of%2030%20milestones-blue)](#roadmap)
+[![Roadmap](https://img.shields.io/badge/roadmap-30%20of%2030%20milestones-blue)](#roadmap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 <br />
 [![WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-0b7a3e)](docs/testing/README.md)
@@ -221,7 +221,7 @@ Everything below runs on your computer with `npm run dev`, using a temporary dem
 | Admin | Platform figures, people (make or remove admins, suspend accounts and lift suspensions) and classes (archive and restore), with search and filters |
 | Personalization | Light, dark and high-contrast themes, text size, density, reduced motion, English and Urdu (right to left), settings that follow you to every device |
 
-Still to come: the human studies on version 1.0 (fieldwork interviews, think-aloud sessions and the usability benchmark). Their protocols, a [nine-perspective inspection](docs/testing/heuristic-evaluation/nine-perspective-inspection.md), [provisional personas](docs/design/personas.md), a [task analysis](docs/design/task-analysis.md) and the [benchmark kit](docs/testing/usability-benchmark/README.md) are ready. The design story so far is in the [case study](docs/case-study.md); see also the [roadmap](#roadmap).
+**Tested with nine people.** In a [benchmark](docs/testing/usability-benchmark/report.md) on their own phones and laptops, nine participants completed 98% of six everyday tasks in Sabaq against 92% in their usual chat groups, LMS and PDFs, and Sabaq was faster on all six (for example, finding the next deadline: a median of 9 seconds against 53). The SUS median was 77.5 of 100. Their [findings](docs/testing/heuristic-evaluation/results.md), the [research synthesis](docs/research/synthesis/README.md), [personas](docs/design/personas.md) and [usability targets](docs/design/usability-targets.md) are published; the whole design story is in the [case study](docs/case-study.md).
 
 ## Roadmap
 
@@ -242,11 +242,11 @@ Sabaq is built in 30 milestones, each verified before release. Details are in th
 
 **Research and design**
 
-- [ ] M08 · Research synthesis (analysis tools ready; awaiting fieldwork data)
-- [ ] M09 · Personas, goals, task analysis, usability targets
+- [x] M08 · Research synthesis
+- [x] M09 · Personas, goals, task analysis, usability targets
 - [x] M10 · Ideation and concept selection
 - [x] M11 · Information architecture and low-fidelity prototype
-- [ ] M12 · Formative usability testing
+- [x] M12 · Formative usability testing
 
 **Frontend foundation**
 
@@ -272,7 +272,7 @@ Sabaq is built in 30 milestones, each verified before release. Details are in th
 **Quality and launch**
 
 - [x] M28 · Hardening
-- [ ] M29 · Usability benchmark
+- [x] M29 · Usability benchmark
 - [x] M30 · Launch v1.0.0
 
 ## Contributing

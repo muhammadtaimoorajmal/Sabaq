@@ -305,6 +305,23 @@ describe('the planner', () => {
     });
   });
 
+  it('moves a block an hour or a day with one tap each, without dragging', async () => {
+    const { user, fetchMock } = start();
+    await user.click(await slotButton());
+    const sheet = await screen.findByRole('dialog', { name: 'Study time' });
+    const moves = within(sheet).getByRole('group', { name: 'Move it' });
+    await user.click(within(moves).getByRole('button', { name: '1 hour later' }));
+    await user.click(within(moves).getByRole('button', { name: 'Day after' }));
+    await user.click(within(sheet).getByRole('button', { name: 'Save' }));
+    await waitFor(() =>
+      expect(callsTo(fetchMock, 'PATCH', `/api/planner/slots/${FIRST.id}`)).toHaveLength(1),
+    );
+    expect(bodyOf(fetchMock, 'PATCH', `/api/planner/slots/${FIRST.id}`)).toMatchObject({
+      start: '2026-11-27T12:00:00.000Z',
+      end: '2026-11-27T14:00:00.000Z',
+    });
+  });
+
   it('moves and resizes a slot by dragging, and plans a task dropped onto a day', async () => {
     const { fetchMock } = start();
     const slot = await slotButton();

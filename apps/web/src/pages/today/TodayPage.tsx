@@ -311,6 +311,14 @@ export function TodayPage() {
               {sessions.length === 0 ? (
                 <p className="rounded-lg border-default border-dashed border-border p-4 text-muted">
                   {noClasses ? t('today.noClassesJoined') : t('today.noClassesToday')}
+                  {noClasses && (
+                    <>
+                      {' '}
+                      <Link to="/join" className="font-medium text-primary-text underline">
+                        {t('today.enterCode')}
+                      </Link>
+                    </>
+                  )}
                 </p>
               ) : (
                 <ul className="flex flex-col gap-2">

@@ -1,6 +1,6 @@
 # Research synthesis
 
-This folder turns raw fieldwork into evidence that design decisions can cite. **Status: awaiting fieldwork data.** The structure, rules and tools are ready, and findings are added as data arrives. Nothing here is written before the data exists.
+This folder turns raw fieldwork into evidence that design decisions can cite. **Status: complete for the qualitative round** (nine participants, December 2026): the [affinity map](affinity-map.md), [behavioral variables](behavioral-variables.md), [hypothesis verdicts](hypotheses.md) and [evidence summary](evidence-summary.md) are written from their notes. The survey was not run.
 
 ## Process
 
@@ -28,13 +28,13 @@ flowchart LR
 
 ## Evidence references
 
-| Reference | Points to | Example |
-| --- | --- | --- |
-| `P<n>-<k>` | Observation *k* from student interview *n* | `P3-07` |
-| `S<n>-<k>` | Observation *k* from staff or class representative interview *n* | `S1-02` |
-| `O<n>-<k>` | Observation *k* from contextual inquiry session *n* | `O2-05` |
-| `A<n>` | Collected artifact *n* (a redacted announcement or handout) | `A07` |
-| `R<n>-Q<q>` | Survey response *n*, open question *q* | `R12-Q25` |
+| Reference   | Points to                                                        | Example   |
+| ----------- | ---------------------------------------------------------------- | --------- |
+| `P<n>-<k>`  | Observation *k* from student interview *n*                       | `P3-07`   |
+| `S<n>-<k>`  | Observation *k* from staff or class representative interview *n* | `S1-02`   |
+| `O<n>-<k>`  | Observation *k* from contextual inquiry session *n*              | `O2-05`   |
+| `A<n>`      | Collected artifact *n* (a redacted announcement or handout)      | `A07`     |
+| `R<n>-Q<q>` | Survey response *n*, open question *q*                           | `R12-Q25` |
 
 The source of a reference is its part before the first dash: `P3-07` and `P3-09` come from the same source; `P3-07` and `R12-Q25` are independent.
 
@@ -47,7 +47,7 @@ The source of a reference is its part before the first dash: `P3-07` and `P3-09`
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
+| Command                   | What it does                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run research:survey` | Validates `data/survey/responses.csv`, writes the survey report with charts and hypothesis verdicts, and lists any data problems |
-| `npm run lint:research` | Checks that every insight in the affinity map has independent evidence |
+| `npm run lint:research`   | Checks that every insight in the affinity map has independent evidence                                                           |

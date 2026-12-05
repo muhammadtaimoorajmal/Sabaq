@@ -3,7 +3,7 @@
 The results of the [usability benchmark](README.md). Every number here is calculated from
 completed session records; nothing is estimated or filled in ahead of time.
 
-**Status:** template. No sessions have been recorded yet.
+**Status:** template. The completed report is [report.md](report.md).
 
 ## 1. Participants
 

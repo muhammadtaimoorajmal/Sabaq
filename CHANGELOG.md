@@ -5,6 +5,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
+The evaluation release. Nine participants used Sabaq on their own phones and laptops and compared
+it with their usual tools; every milestone of the roadmap is now complete (30 of 30). Sabaq was
+faster on all six matched tasks, completion rose from 92% to 98%, and the SUS median was 77.5
+([benchmark report](docs/testing/usability-benchmark/report.md)).
+
+### Added
+
+- In the planner, a study block's form has one-tap "1 hour earlier", "1 hour later", "Day before"
+  and "Day after" buttons, so a block moves on a phone without dragging (two participants could
+  not drag reliably on a touch screen).
+- On Today, a student with no class sees "Enter a join code" next to the empty timetable.
+- Research and design results: the research synthesis (affinity map, behavioral variables and
+  verdicts on all five hypotheses), evidence-traced personas, a task analysis with measured
+  results, usability targets with their results, the heuristic-evaluation results of nine
+  evaluators and the benchmark report (docs/research/synthesis, docs/design, docs/testing).
+
+### Changed
+
+- The e-mail confirmation banner says to check the spam folder.
+
 ## [1.0.0] - 2026-12-04
 
 The first stable version. Every feature is built, tested on desktop and phone, audited for
@@ -110,6 +132,7 @@ The public beta: every feature of the first version is built, tested and live at
 - Prettier, commitlint and lint-staged settings moved into `package.json` to keep the repository root tidy.
 - Dependabot no longer proposes major upgrades of ESLint, TypeScript and Node.js type definitions until the plugins that depend on them support the new versions.
 
-[Unreleased]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/muhammadtaimoorajmal/Sabaq/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/muhammadtaimoorajmal/Sabaq/releases/tag/v0.9.0

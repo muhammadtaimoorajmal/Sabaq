@@ -1,8 +1,9 @@
 # Case study: designing and building Sabaq
 
 Sabaq is an academic companion for students, class representatives and instructors. This case
-study tells the story of version 1.0: the problem, how the product was designed and built, how it
-was checked, what changed along the way, and what is still open. Every claim links to the evidence
+study tells the story of version 1.0 and the evaluation that led to 1.1: the problem, how the
+product was designed and built, how it was checked with nine participants, what changed along the
+way, and what is still open. Every claim links to the evidence
 in this repository.
 
 ## 1. The problem
@@ -27,9 +28,12 @@ groups, the learning management system, PDF handouts and verbal reminders. Four 
 | Instructor | Set clear deadlines and rules without overloading the class |
 | Admin | Keep programs, classes and accounts in order |
 
-Most students use a phone, often on a slow mobile connection, and many read Urdu as well as
-English. Those two facts shaped the product more than any other: phone-first layouts, a strict
-download budget, offline use after the first visit, and a full right-to-left Urdu interface.
+Phones on unreliable connections and a mix of English and Urdu shaped the product more than
+anything else: phone-first layouts, a strict download budget, offline use after the first visit,
+and a full right-to-left Urdu interface. The research later confirmed the first (five of nine
+participants used a phone; hostel Wi-Fi and mobile data "keep dropping") and refined the second:
+students write in English and Roman Urdu, and formal Urdu labels are not easier to read
+([personas](design/personas.md)).
 
 ## 3. Process
 
@@ -48,8 +52,9 @@ flowchart LR
 
 - **Research kit first (M02).** Interview guides for students and staff, a contextual-inquiry
   guide, a survey, consent and privacy rules, and analysis tools were written before any screen
-  was designed ([research](research/README.md)). The fieldwork itself is still being collected (see
-  section 8).
+  was designed ([research](research/README.md)). The fieldwork came from nine participants (section
+  7), and the [synthesis](research/synthesis/README.md) and [personas](design/personas.md) were
+  written from it afterwards.
 - **One source of truth for the rules (M04).** Dates, workload, submission rules and the
   paste-to-structure parser live in a shared package used by both the web app and the API, with
   100% test coverage, so the screen and the server can never disagree about a deadline.
@@ -99,7 +104,8 @@ command palette, calendar export, an admin console, English and Urdu, and offlin
 | Security | Review against the OWASP Top 10 (2025) with end-to-end checks ([review](testing/security-review.md)) |
 | Performance | A download budget enforced in CI; Lighthouse on a simulated phone on slow 4G: median 91 on the live site ([performance](testing/performance.md)) |
 | Accuracy | Paste-to-structure and the Submission Checker are measured against labelled cases in the shared package's tests |
-| Usability | The design team's heuristic evaluation (E0) of the live app ([review](testing/heuristic-evaluation/design-team-review.md)) |
+| Usability | The design team's heuristic evaluation (E0) of the live app ([review](testing/heuristic-evaluation/design-team-review.md)); nine invited evaluators (E1–E9) on their own phones and laptops ([results](testing/heuristic-evaluation/results.md)) |
+| Benchmark | Six matched tasks in each participant's usual tools and in Sabaq, plus SUS ([report](testing/usability-benchmark/report.md)) |
 
 ## 7. What changed because of testing
 
@@ -114,20 +120,43 @@ with a reason ([results](testing/heuristic-evaluation/results.md)). The most ser
 | On a phone, the planner's day started below the fold | Fewer tasks are shown first, with "Show all" |
 | The "waking up" notice pushed the page down after it had painted | It floats over the page; offline, it also says how old the data is |
 
+### With participants (version 1.1)
+
+Nine participants (E1–E9: six technical, three students without a technical background; four
+laptops, five phones) ran the self-run evaluation on the live app and wrote a short note on how
+they handle deadlines today.
+
+| Measure | Usual tools | Sabaq |
+| --- | --- | --- |
+| Completion, six matched tasks | 47 of 51 (92%) | 53 of 54 (98%) |
+| Median time, per task | 40.5–86.5 s | 9–27.5 s |
+| Faster on matched tasks | — | 6 of 6; every participant on all 46 completed pairs |
+| SUS | — | Median 77.5 (mean 75.8, range 60–90) |
+
+What the research found ([affinity map](research/synthesis/affinity-map.md)): all nine rely on
+WhatsApp groups and four had missed or nearly missed something buried there; naming rules differ
+per teacher and three had made a real submission mistake; digital trackers were dropped because of
+manual entry; the class representative answers 10–15 repeated questions after each post. All five
+hypotheses are qualitatively supported or partly supported, and stay **open** because the survey
+was not run ([verdicts](research/synthesis/hypotheses.md)).
+
+| Found | Changed in 1.1 |
+| --- | --- |
+| Dragging a study block on a phone scrolled the page; one participant could not finish the task (severity 3) | One-tap "1 hour earlier / later" and "Day before / after" buttons in the block's form |
+| A new student did not see where to enter a join code | Today links to "Enter a join code" until a class is joined |
+| The confirmation e-mail landed in spam | The banner says to check the spam folder |
+
 ## 8. What is still open
 
-- **Fieldwork and personas (M08, M09, M12).** The instruments and analysis tools are ready; the
-  interviews, observations and survey responses are being collected. Personas and task analysis
-  will be written from that data, not invented. The concepts ([ideation](design/ideation.md)) and
-  the [information architecture](design/information-architecture.md) with its wireframe are done,
-  and will be revisited if the research changes their criteria.
-- **Independent evaluation and benchmark (M12, M29).** A
-  [nine-perspective inspection](testing/heuristic-evaluation/nine-perspective-inspection.md) by the
-  design team rated the app 3.4 of 5 and led to one fix; [provisional personas](design/personas.md),
-  a [task analysis](design/task-analysis.md) and [usability targets](design/usability-targets.md)
-  are written. The think-aloud sessions, the invited evaluators' forms and the
-  [benchmark](testing/usability-benchmark/README.md) against today's chat + LMS + PDF workflow
-  still need participants.
+- **The first visit can still wait 20+ seconds (P11, severity 3).** The free host sleeps and the
+  keep-awake schedule is best-effort; an external uptime monitor is planned.
+- **Target U1 missed.** Everyone found the next deadline, but phone users took 11–14 seconds
+  against a 10-second target ([targets](design/usability-targets.md)).
+- **Smaller planned changes:** student ID inside the checker, labels under phone header icons,
+  everyday Urdu wording, and an export link on the Timeline
+  ([results](testing/heuristic-evaluation/results.md#iteration-log)).
+- **The survey was not run**, so hypotheses rest on nine people. Instructors did not take part,
+  so the instructor persona is not validated.
 - **Performance of signed-in pages.** They score below 90 on a local build; the next steps are in
   [performance](testing/performance.md#open-work-toward-90).
 
@@ -139,5 +168,8 @@ with a reason ([results](testing/heuristic-evaluation/results.md)). The most ser
    a whole class of disagreement bugs.
 3. **Quote medians, not best runs.** Performance varies from run to run; a single good score
    overstated it.
-4. **Accessibility is cheaper as a foundation than as a fix.** Building it into the design system
+4. **Participants find what inspections miss.** Ten of the eleven problems E1–E9 reported were new; the planner's
+   drag problem passed automated tests and the design team's review, and appeared only on real
+   phones in people's hands.
+5. **Accessibility is cheaper as a foundation than as a fix.** Building it into the design system
    meant 230 scans found nothing to fix late.

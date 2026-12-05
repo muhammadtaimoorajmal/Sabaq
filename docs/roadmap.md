@@ -85,22 +85,21 @@ For the product itself, see the [vision](vision.md).
 
 ## Research and design
 
-### M08 · Research synthesis 🛠️
-
-> **Status:** analysis tools and synthesis structure are ready ([synthesis](research/synthesis/README.md)); findings are written once fieldwork data is committed. An [evidence summary](research/synthesis/evidence-summary.md) separates requirements, inspections and automated measurements from participant evidence; all five hypotheses are [pending](research/synthesis/hypotheses.md).
+### M08 · Research synthesis ✅
 
 - **Goal:** Turn raw fieldwork into evidence.
 - **Depends on:** completed M02 fieldwork.
 - **Deliverables:** anonymized notes; affinity map (observations → themes → insights); survey analysis with charts; a verdict on every hypothesis with supporting quotes; behavioral variables per participant.
 - **Done when:** every insight cites at least two independent data points.
+- **Result:** routine notes and session comments from nine participants (eight students, one class representative) in an [affinity map](research/synthesis/affinity-map.md) of 50 observations, eight themes and eight insights, each citing at least two people (`npm run lint:research`); [behavioral variables](research/synthesis/behavioral-variables.md) per participant; [verdicts](research/synthesis/hypotheses.md) on H1–H5, all **open** and qualitatively supported or partly supported, because the optional 30-response survey was not run ([evidence summary](research/synthesis/evidence-summary.md)).
 
-### M09 · Personas, goals, task analysis and usability targets
+### M09 · Personas, goals, task analysis and usability targets ✅
 
 - **Goal:** Define who Sabaq is for and what success means.
 - **Depends on:** M08.
 - **Deliverables:** one primary and one or two secondary personas, each with experience, end and life goals; problem statements ("*[persona] needs a way to [need] because [insight]*"); stakeholder map; scenarios and essential use cases; hierarchical task analysis of the core tasks; measurable usability targets (for example, "a first-time user finds their next deadline in under 10 seconds").
 - **Done when:** every persona attribute traces back to research evidence.
-- **Progress:** [provisional personas](design/personas.md) with a stakeholder map, problem statements and scenarios; a [task analysis](design/task-analysis.md) of the ten core workflows; [usability targets](design/usability-targets.md) set before testing. The personas stay provisional until fieldwork traces each attribute to evidence.
+- **Result:** [personas](design/personas.md) whose every attribute cites observations from the synthesis (a primary student persona with an organised variant, and a class representative; the instructor kept as an unvalidated stakeholder), with a stakeholder map, problem statements and scenarios; a [task analysis](design/task-analysis.md) of the ten core workflows with today's way and measured results; [usability targets](design/usability-targets.md) set before testing and measured in M29: ten of eleven met, U1 missed on phones.
 
 ### M10 · Ideation and concept selection ✅
 
@@ -118,14 +117,14 @@ For the product itself, see the [vision](vision.md).
 - **Done when:** every core task can be completed end to end in the wireframe.
 - **Result:** [information architecture](design/information-architecture.md) with the site map, conceptual model and user flows of the five core tasks, and a clickable grayscale [wireframe](design/wireframes/index.html) of every core screen (one HTML file, no scripts, any device) in which each flow can be completed end to end.
 
-### M12 · Formative usability testing
+### M12 · Formative usability testing ✅
 
 - **Goal:** Find the biggest problems while they are cheap to fix.
 - **Depends on:** M11.
 - **Deliverables:** test plan (tasks, success criteria, contexts, participant matrix); think-aloud script; observation and timing sheets; heuristic-evaluation kit (Nielsen's 10 heuristics, severity 0–4, findings-by-evaluator matrix); report with quotes and a prioritized issue list; each issue linked to a design change.
 - **Done when:** every severity 3–4 issue has a planned fix.
 - **Requires:** five think-aloud sessions and three to five heuristic evaluators.
-- **Progress:** the kit is ready and the design team's review (E0) is done with nine of ten problems fixed. A [nine-perspective inspection](testing/heuristic-evaluation/nine-perspective-inspection.md) rated the app 3.4 of 5 across nine reviewer profiles and found one severity 3 problem, now fixed. The five think-aloud sessions and the independent evaluators' forms are still to come.
+- **Result:** the design team's review (E0, ten problems, nine fixed), a [nine-perspective inspection](testing/heuristic-evaluation/nine-perspective-inspection.md), and nine invited evaluators (E1–E9) on their own phones and laptops, who found eleven new problems (P11–P21) ([results](testing/heuristic-evaluation/results.md)). Both new severity 3 problems have a fix: P17 (dragging on phones) is fixed in v1.1.0, and P11 (cold starts on the free host) has a planned external uptime monitor. The self-run sessions with comments stood in for the planned moderated think-aloud sessions.
 
 ## Frontend foundation
 
@@ -224,12 +223,12 @@ For the product itself, see the [vision](vision.md).
 - **Done when:** all suites pass in CI with zero critical or serious accessibility violations.
 - **Results:** [accessibility audit](testing/accessibility-audit.md) (230 axe scans, no violations), [security review](testing/security-review.md) (no open findings, `npm audit` clean) and [performance](testing/performance.md). The size budget is enforced in CI; Lighthouse on a phone measures 60–86 on a local build and a median of 91 for the sign-in page on the live site; the signed-in pages are still below 90 locally, with the cause and the next steps recorded. The screen-reader pass is run by people, following the [protocol](testing/screen-reader-protocol.md).
 
-### M29 · Usability benchmark
+### M29 · Usability benchmark ✅
 
 - Second formative round on the live app with an iteration log (issue → change → verified); comparative benchmark of the same tasks in the current chat + LMS + PDF workflow versus Sabaq, measuring completion rate, time on task, errors and SUS score; results with charts.
 - **Done when:** every improvement claimed in the README is backed by this data.
 - **Requires:** six or more participants.
-- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run. Evaluators can run the whole session alone on the [self-run evaluation page](https://sabaq-study.vercel.app/evaluate.html), which times each task, scores the SUS and returns one coded message. The [benchmark kit](testing/usability-benchmark/README.md) has the protocol, six matched task pairs, the report template and the iteration log.
+- **Result:** nine participants ([report](testing/usability-benchmark/report.md)). Completion on the six matched tasks was 98% in Sabaq against 92% in their usual tools; Sabaq was faster on all six (median saving 26.5–67.5 seconds) and for every participant on all 46 completed pairs; SUS median 77.5 (mean 75.8, range 60–90). The [iteration log](testing/usability-benchmark/iteration-log.md) records the changes released in v1.1.0.
 
 ### M30 · Launch v1.0.0 ✅
 

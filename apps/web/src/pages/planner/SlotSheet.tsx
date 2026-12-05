@@ -32,6 +32,12 @@ const fromTime = (time: string) => {
   const [hours = 0, minutes = 0] = time.split(':').map(Number);
   return hours * 60 + minutes;
 };
+/** The calendar day `days` after a `YYYY-MM-DD` day. */
+const shiftDay = (day: string, days: number) => {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+};
 
 /**
  * Adds or changes a study slot with ordinary form fields: the way to plan without dragging,
@@ -70,6 +76,22 @@ export function SlotSheet({
   if (!values.day) errors.push({ field: 'slot-day', message: t('planner.sheet.required') });
   const shown = attempt > 0 ? errors : [];
   const errorFor = (field: string) => shown.find((error) => error.field === field)?.message;
+
+  /** One-tap moves for touch screens, where dragging a block also scrolls the page. */
+  const moves = [
+    {
+      key: 'earlier',
+      change: { minute: Math.max(0, values.minute - 60) },
+      off: values.minute < 60,
+    },
+    {
+      key: 'later',
+      change: { minute: Math.min(24 * 60 - values.length, values.minute + 60) },
+      off: values.minute + values.length + 60 > 24 * 60,
+    },
+    { key: 'dayBefore', change: { day: values.day && shiftDay(values.day, -1) }, off: !values.day },
+    { key: 'dayAfter', change: { day: values.day && shiftDay(values.day, 1) }, off: !values.day },
+  ] as const;
 
   const start = values.day ? instantAt(values.day, values.minute, timeZone) : null;
   const clashes = start
@@ -179,6 +201,23 @@ export function SlotSheet({
               </Select>
             </Field>
           </div>
+          {mode === 'edit' && (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-sm font-medium">{t('planner.sheet.move')}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {moves.map((move) => (
+                  <Button
+                    key={move.key}
+                    variant="secondary"
+                    disabled={move.off}
+                    onClick={() => set(move.change)}
+                  >
+                    {t(`planner.sheet.moves.${move.key}`)}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {clashes.length > 0 && (
             <Alert
               tone="warning"

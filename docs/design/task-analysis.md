@@ -2,8 +2,10 @@
 
 Hierarchical task analyses of Sabaq's core workflows, as implemented in version 1.0. Each lists the
 precondition, the steps (user action → system response), decisions, alternate paths and likely
-errors. They are checked against people's real behaviour in the think-aloud sessions and revised
-where people work differently. Personas: [provisional personas](personas.md).
+errors. Each is now checked against what nine participants did in the
+[benchmark](../testing/usability-benchmark/report.md) and wrote in their routine notes
+([affinity map](../research/synthesis/affinity-map.md)): **Today's way** is how they do it now,
+**Measured** is what happened in Sabaq. Personas: [personas](personas.md).
 
 ## 1. Find the next deadline
 
@@ -15,6 +17,8 @@ where people work differently. Personas: [provisional personas](personas.md).
 - **Errors:** confusing due time with class time; offline data out of date (the offline notice
   shows when it was saved).
 - **Links:** RQ1, H1 · target U1.
+- **Today's way (B1):** scroll the class group and the LMS; median 53 s (P1-02, P4-01).
+- **Measured:** T1 9/9, median 9 s; 6/9 within 10 s (target U1 missed on phones). E1 found the next deadline repeated in "Due today" (problem P7).
 
 ## 2. Understand the submission requirements
 
@@ -28,6 +32,8 @@ where people work differently. Personas: [provisional personas](personas.md).
 - **Errors:** renaming a file instead of exporting it (the checker detects the real content);
   thinking a passed check means submitted (addressed by N1).
 - **Links:** RQ2, H2 · target U2.
+- **Today's way (B2):** hunt through the lab manual or PDF; median 72.5 s, 8/9 (P3-03, P5-02).
+- **Measured:** T2 9/9, median 16 s. The checker caught a real wrong name (O3-01). New error: the checker needed the student ID saved in Profile first (O3-02; problem P13).
 
 ## 3. Create and manage personal tasks
 
@@ -44,14 +50,18 @@ where people work differently. Personas: [provisional personas](personas.md).
 - **Errors:** losing track of the current period (Today button); hidden done items (the "Show done"
   switch).
 - **Links:** RQ3, H3 · target U3.
+- **Today's way (B3):** reconstruct the week from chat and LMS; median 80 s, 8/9 (P6-02).
+- **Measured:** T3 9/9, median 13 s. Asked for: an export link on the Timeline (problem P19).
 
 ## 5. Create and move planner blocks
 
 - **Steps:** open Planner → choose a task → drag it into a time, or use "Plan" with the keyboard →
   set two hours → move it by dragging or with the keyboard → a class clash is warned → undo or redo.
-- **Alternate:** keyboard only; on phones two tasks show first, with "Show all".
+- **Alternate:** keyboard only; on touch screens, tap the block and use the move buttons; on phones two tasks show first, with "Show all".
 - **Errors:** dropping at the wrong time on a touch screen; missing the clash warning.
 - **Links:** RQ3 · target U4.
+- **Today's way (B4):** three of nine skipped it because they do not plan study time (P8-03); the six who did took a median of 54 s.
+- **Measured:** T4 8/9, median 27.5 s. On phones, dragging scrolled the page or dropped the block at the wrong time (O5-02, O6-01). Changed: the block's form now has one-tap "1 hour earlier / later" and "Day before / after" buttons, which is the touch path.
 
 ## 6. Read announcements
 
@@ -60,6 +70,8 @@ where people work differently. Personas: [provisional personas](personas.md).
 - **Errors:** missing an edit (edit history is shown); reading "seen" as "read closely" (the
   receipts explain the difference).
 - **Links:** RQ4, H4 · target U5.
+- **Today's way (B5):** scroll back through the group; median 40.5 s, 8/9 (P3-02).
+- **Measured:** T5 9/9, median 9 s.
 
 ## 7. Search for older messages
 
@@ -67,6 +79,8 @@ where people work differently. Personas: [provisional personas](personas.md).
   actions, tasks, announcements, classes and groups → open one.
 - **Errors:** not knowing search exists (help and tour mention it).
 - **Links:** RQ1 · target U8.
+- **Today's way (B6):** WhatsApp search, which fails on screenshots and voice notes; median 86.5 s, 8/9 (P7-04).
+- **Measured:** T8 9/9, median 19 s; search was the most liked feature (O1-01, E7).
 
 ## 8. Join or create a study group
 
@@ -75,6 +89,7 @@ where people work differently. Personas: [provisional personas](personas.md).
 - **Alternate:** withdraw a request.
 - **Errors:** misreading fit; an uncertain request state (shown on the card).
 - **Links:** RQ3 · target U6.
+- **Measured:** T6 8/8 attempted, median 20 s. Asked for: a free-day filter and a contact link (O9-02).
 
 ## 9. Switch language and theme
 
@@ -82,6 +97,7 @@ where people work differently. Personas: [provisional personas](personas.md).
   Theme: dark (or high contrast) → saved to the account.
 - **Errors:** not finding Settings on a phone; mixed-direction text.
 - **Links:** RQ6 · target U7.
+- **Measured:** T7 9/9, median 14 s. On a phone, the Display and Settings icons were confused (O4-01; problem P14); formal Urdu labels slowed recognition (O5-01; problem P16).
 
 ## 10. Understand notifications and reminders
 

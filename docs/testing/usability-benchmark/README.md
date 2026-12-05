@@ -4,13 +4,13 @@ A comparison of the same academic tasks done two ways: in each participant's usu
 groups, the learning management system, PDF handouts, calendars, notes) and in Sabaq. It measures
 completion, time, errors and the System Usability Scale (SUS).
 
-**Status:** the protocol, instrument and templates are ready. **No human benchmark sessions have
-been recorded yet**, so there are no results. Results go in the [report](report-template.md) and
-changes in the [iteration log](iteration-log.md).
+**Status:** complete. Nine participants (E1–E9) ran the self-run sessions in December 2026; the
+results are in the [report](report.md) and the changes in the [iteration log](iteration-log.md).
 
 | File | Contents |
 | --- | --- |
 | This page | Protocol, tasks, success criteria, errors, timing, data sheet, SUS |
+| [Report](report.md) | The results: completion, time, errors and SUS from E1–E9 |
 | [Report template](report-template.md) | The structure of the benchmark report |
 | [Iteration log](iteration-log.md) | Problem → change → verification, for the second formative round |
 
@@ -118,13 +118,13 @@ has no single SUS score.
 - Charts: paired dots per participant for each matched task; completion bars; SUS dots with the
   median.
 
-## Evidence still required
+## Evidence
 
 | Requirement | Status |
 | --- | --- |
-| Six or more completed participants | Outstanding |
-| Matched tasks timed in both conditions | Outstanding |
-| SUS answers from every participant | Outstanding |
-| Second formative round with iteration log | Outstanding |
+| Six or more completed participants | Met: nine ([report](report.md#1-participants)) |
+| Matched tasks timed in both conditions | Met: six pairs, 46 paired attempts |
+| SUS answers from every participant | Met: nine, median 77.5 |
+| Second formative round with iteration log | Met ([iteration log](iteration-log.md)) |
 
 Automated browser tests are never counted as participants.

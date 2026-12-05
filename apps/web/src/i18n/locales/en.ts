@@ -96,7 +96,7 @@ export const en = {
     verify: {
       bannerTitle: 'Confirm your e-mail address',
       bannerBody:
-        'We sent a link to {{email}}. Confirming it lets you recover your account if you forget your password.',
+        'We sent a link to {{email}}. Confirming it lets you recover your account if you forget your password. Not in your inbox? Check your spam folder.',
       resend: 'Send the link again',
       resent: 'Sent. Check your inbox, and your spam folder.',
       remindLater: 'Remind me later',
@@ -362,6 +362,7 @@ export const en = {
     dueToday: 'Due today',
     classes: "Today's classes",
     noClassesJoined: 'Join a class to see its timetable here.',
+    enterCode: 'Enter a join code',
     noClassesToday: 'No classes today.',
     tomorrow: 'Tomorrow',
     thisWeek: 'Later this week',
@@ -1147,6 +1148,13 @@ export const en = {
       delete: 'Delete',
       required: 'Fill in this field.',
       clash: 'This time clashes with {{what}}. You can still keep it.',
+      move: 'Move it',
+      moves: {
+        earlier: '1 hour earlier',
+        later: '1 hour later',
+        dayBefore: 'Day before',
+        dayAfter: 'Day after',
+      },
     },
     today: {
       title: 'Planned today',
