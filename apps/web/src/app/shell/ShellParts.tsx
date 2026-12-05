@@ -109,6 +109,22 @@ export function DisplaySettingsButton() {
   );
 }
 
+/**
+ * Settings, one tap away on phones and tablets, where the sidebar that lists it is hidden. (On the
+ * narrowest screens it stays in the account menu, for room.)
+ */
+export function SettingsButton() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  return (
+    <IconButton
+      label={t('nav.settings')}
+      icon={<Settings />}
+      onClick={() => void navigate('/settings')}
+    />
+  );
+}
+
 export function AccountMenu() {
   const { t } = useTranslation();
   const user = useCurrentUser();

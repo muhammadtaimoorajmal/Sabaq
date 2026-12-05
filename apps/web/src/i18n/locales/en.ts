@@ -1086,7 +1086,7 @@ export const en = {
   planner: {
     title: 'Planner',
     intro:
-      'Reserve time for your work. Drag tasks into the week, or do everything with the keyboard.',
+      'Reserve time for your work. Drag tasks into the week, tap a study block to move it to another day or time, or do everything with the keyboard.',
     week: 'Week of {{day}}',
     previous: 'Previous week',
     next: 'Next week',

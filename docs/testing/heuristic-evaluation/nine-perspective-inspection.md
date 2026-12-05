@@ -258,7 +258,8 @@ N-issues are new from this inspection; P-issues are E0 problems re-checked here.
 | N3 | E4 | Onboarding | Several steps before the first useful screen | 2 | Medium | Measure time to first useful screen | To test in M12 | Inferred |
 | N4 | E5 | Urdu | Urdu wording not reviewed by fluent readers | 2 | Medium | Review by two fluent readers | Planned | Inferred |
 | N5 | E5 | Evaluation page | The self-run evaluation page is English only | 2 | Medium | Offer it in Urdu | Planned | Verified |
-| N6 | E6 | Planner | Dragging on a small touch screen can be imprecise | 2 | Medium | Observe on phones; buttons already exist | To test in M12 | Inferred |
+| N6 | E6 | Planner | Dragging on a small touch screen can be imprecise | 2 | Medium | Explain the tap-to-move form; observe on phones | Explained in the planner; still to observe in M12 | Inferred |
+| N12 | E4 | Navigation | On phones, Settings is only in the account menu | 2 | Medium | A Settings button in the phone header | Fixed (interface tests) | Verified |
 | N7 | E6 | Workload | Meaning of a workload level may be unclear | 2 | Low | Check the page help in think-aloud | To test in M12 | Inferred |
 | N8 | E7 | Search | The command palette may not be discovered | 1 | Low | Include a search task in every session | In the evaluation page (T8, B6) | Inferred |
 | N9 | E8 | Hosting | First request after a quiet spell can take up to a minute | 2 | Medium | Keep-alive; always-on plan when there are users | Mitigated (keep-alive, waking notice) | Verified |

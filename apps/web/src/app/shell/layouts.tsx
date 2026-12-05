@@ -15,6 +15,7 @@ import {
   Logo,
   NotificationBell,
   PrimaryNavigation,
+  SettingsButton,
 } from './ShellParts';
 
 /** Shown while the session is being restored: honest about a slow server. */
@@ -76,6 +77,7 @@ export function AppLayout() {
             <PaletteButton />
             <NotificationBell />
             {!narrow && <DisplaySettingsButton />}
+            {!wide && !narrow && <SettingsButton />}
             <AccountMenu />
           </div>
         </header>

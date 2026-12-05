@@ -211,11 +211,19 @@ describe('tour offer', () => {
 });
 
 describe('narrow screens', () => {
+  it('puts Settings one tap away in the header on phones', async () => {
+    const { user } = start();
+    await screen.findByRole('heading', { level: 1 });
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
+  });
+
   it('move display settings from the header into the account menu', async () => {
     systemMedia.set(NARROW_HEADER, true);
     const { user } = start();
     await screen.findByRole('heading', { level: 1 });
     expect(screen.queryByRole('button', { name: 'Display settings' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Account menu for/ }));
     await user.click(await screen.findByRole('menuitem', { name: 'Display settings' }));
     expect(await screen.findByRole('dialog', { name: 'Display' })).toBeInTheDocument();

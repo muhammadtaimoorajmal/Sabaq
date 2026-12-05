@@ -286,6 +286,25 @@ describe('the planner', () => {
     expect(await screen.findAllByText('Deleted “Lab 11: first draft”.')).not.toHaveLength(0);
   });
 
+  it('says how to move a block without dragging, and moves it from its form', async () => {
+    const { user, fetchMock } = start();
+    expect(
+      await screen.findByText(/tap a study block to move it to another day or time/),
+    ).toBeVisible();
+    await user.click(await slotButton());
+    const sheet = await screen.findByRole('dialog', { name: 'Study time' });
+    const startAt = within(sheet).getByLabelText('Starts');
+    fireEvent.change(startAt, { target: { value: '18:00' } });
+    await user.click(within(sheet).getByRole('button', { name: 'Save' }));
+    await waitFor(() =>
+      expect(callsTo(fetchMock, 'PATCH', `/api/planner/slots/${FIRST.id}`)).toHaveLength(1),
+    );
+    expect(bodyOf(fetchMock, 'PATCH', `/api/planner/slots/${FIRST.id}`)).toMatchObject({
+      start: '2026-11-26T13:00:00.000Z',
+      end: '2026-11-26T15:00:00.000Z',
+    });
+  });
+
   it('moves and resizes a slot by dragging, and plans a task dropped onto a day', async () => {
     const { fetchMock } = start();
     const slot = await slotButton();
