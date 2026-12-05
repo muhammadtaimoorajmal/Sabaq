@@ -281,4 +281,4 @@ Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Usability pro
 
 ## License
 
-[MIT](LICENSE) © 2026 Muhammad Taimoor Ajmal 
+[MIT](LICENSE) © 2026 Muhammad Taimoor Ajmal
