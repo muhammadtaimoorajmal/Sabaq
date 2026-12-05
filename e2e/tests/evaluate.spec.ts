@@ -10,6 +10,7 @@ test.describe('self-run evaluation page', () => {
     expect(await scrollsSideways(page)).toBe(false);
 
     await page.getByLabel('Your code').fill('E4');
+    await page.getByLabel('Which tools did you use?').fill('WhatsApp and PDF');
     const first = page.locator('.card', { hasText: 'T1 · On Today' });
     await first.getByRole('button', { name: 'Start' }).click();
     await first.getByRole('button', { name: 'Done' }).click();
@@ -30,6 +31,8 @@ test.describe('self-run evaluation page', () => {
     await expect(message).toContainText('Sabaq evaluation · E4');
     await expect(message).toContainText('T1: done');
     await expect(message).toContainText('T2: skipped');
+    await expect(message).toContainText('B6: skipped');
+    await expect(message).toContainText('Usual tools: WhatsApp and PDF');
     await expect(message).toContainText('score 50');
     await expect(message).toContainText('Liked: The next deadline first');
   });

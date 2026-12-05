@@ -11,6 +11,10 @@
   var BEFORE = [
     { id: 'B1', text: 'Find what is due next across all your courses.' },
     { id: 'B2', text: 'Find the file-naming rule for your most recent lab or assignment.' },
+    { id: 'B3', text: "Find all of this week's deadlines, then everything due this month." },
+    { id: 'B4', text: 'Plan two hours of study for one task, then move it to another time.' },
+    { id: 'B5', text: 'Find the latest announcements you have not read yet.' },
+    { id: 'B6', text: 'Find one specific old message or rule by searching for it.' },
   ];
 
   var TASKS = [
@@ -205,8 +209,9 @@
     return [
       'Sabaq evaluation · ' + value('code'),
       'Device: ' + value('device') + ' · Background: ' + value('background'),
+      'Usual tools: ' + value('tools'),
       '',
-      'Usual way:',
+      'Usual way (B1-B6 pair with T1, T2, T3, T4, T5, T8):',
       taskLines(BEFORE).join('\n'),
       '',
       'Sabaq:',

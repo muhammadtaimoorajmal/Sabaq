@@ -32,7 +32,7 @@ More evaluators are added as E10, E11 and so on.
 
 Evaluators who cannot meet in person use the self-run page on the live app,
 [sabaq-study.vercel.app/evaluate.html](https://sabaq-study.vercel.app/evaluate.html). It times
-two tasks in the evaluator's usual tools and eight in Sabaq, asks the ten System Usability Scale
+six tasks in the evaluator's usual tools and eight in Sabaq (six of them matched pairs), asks the ten System Usability Scale
 statements (scored with the standard formula), collects likes, problems, suggestions and a rating,
 and builds one message for the evaluator to send back. Answers stay in their browser until they
 send it, and the message carries only their code. The returned messages feed the matrix in
