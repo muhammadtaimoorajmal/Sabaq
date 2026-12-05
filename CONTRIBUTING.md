@@ -18,6 +18,17 @@ The repository has one branch, `main`. Work lands there in small, verified steps
 2. Fork the repository and make the change in your fork. Run `npm run check` (and `npm run test:e2e` for interface changes) before pushing. Git hooks already format and lint staged files and validate your commit message.
 3. Open a pull request against `main` using the template. Continuous integration must pass before it is merged.
 
+## Verifying a change locally
+
+Use Node.js 22.12 or newer (the version in `.nvmrc`), then run `npm ci` once to install the exact locked dependencies. `npm run check` is the same gate continuous integration applies, run in this order:
+
+1. `format:check` and `lint`: Prettier formatting and ESLint, with no warnings allowed.
+2. `lint:md`, `lint:links`, `lint:progress`, `lint:research` and `lint:secrets`: Markdown style, working links, roadmap progress, research evidence and a scan for committed secrets.
+3. `typecheck`, `test` and `build`: strict TypeScript, unit tests with coverage, and production builds of every workspace.
+4. `size`: the first-page bundle stays within its budget.
+
+For a documentation-only change, `npm run lint:md && npm run lint:links && npm run lint:secrets` gives the same answer in a few seconds. Changes to the interface also need `npm run test:e2e`, which runs the end-to-end and accessibility tests against a fresh build.
+
 ## Dependencies
 
 Dependencies are pinned to exact versions. They are not updated by bot pull requests: `npm run deps:outdated` lists what is newer, and updates are applied on `main` together, tested like any other change. Packages that must move together (for example the TanStack Query packages) are updated in one step, and major versions wait until every tool that depends on them supports them (see the notes in `.github/dependabot.yml`).
