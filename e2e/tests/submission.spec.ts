@@ -96,7 +96,9 @@ test('rules posted with a deadline let a student fix their file before submittin
   // The fixed file passes.
   await input.setInputFiles(pdf('Lab77_FA24-BCS-042.pdf'));
   await expect(student.getByRole('heading', { name: 'Ready to submit' })).toBeFocused();
-  await expect(student.getByText('It follows every rule for this task.')).toBeVisible();
+  await expect(
+    student.getByText(/It follows every rule for this task\. It is not submitted yet/),
+  ).toBeVisible();
 
   // Nothing about the files was sent anywhere.
   expect(uploads).toEqual([]);

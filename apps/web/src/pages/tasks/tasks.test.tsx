@@ -161,7 +161,7 @@ describe('the task page', () => {
     const ready = await screen.findByRole('heading', { name: 'Ready to submit' });
     expect(
       within(ready.closest('section') as HTMLElement).getByText(
-        'It follows every rule for this task.',
+        'It follows every rule for this task. It is not submitted yet: submit it where your teacher asked.',
       ),
     ).toBeVisible();
     expect(screen.getByText('The file really is a PDF file.')).toBeVisible();

@@ -892,7 +892,8 @@ export const en = {
         fix_one: 'Fix {{count}} problem before submitting',
         fix_other: 'Fix {{count}} problems before submitting',
       },
-      readyBody: 'It follows every rule for this task.',
+      readyBody:
+        'It follows every rule for this task. It is not submitted yet: submit it where your teacher asked.',
       useName: 'Rename the file to:',
       status: { pass: 'Passed', info: 'Note', warn: 'Check', fail: 'Problem' },
     },
