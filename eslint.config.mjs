@@ -43,6 +43,11 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.serviceworker } },
   },
   {
+    // The self-run evaluation page's script runs in the browser.
+    files: ['apps/web/public/evaluate.js'],
+    languageOptions: { sourceType: 'script', globals: { ...globals.browser } },
+  },
+  {
     // Accessibility rules for every user interface file
     files: ['**/*.{jsx,tsx}'],
     ...jsxA11y.flatConfigs.strict,

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Evaluate Sabaq · 20 minutes</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #1a1d24;
+        --muted: #5b6270;
+        --line: #d5d9e0;
+        --bg: #f6f7f9;
+        --card: #fff;
+        --brand: #1d3fb8;
+        --ok: #0b7a3e;
+        --bad: #b42318;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #eef0f4;
+          --muted: #a9b0bd;
+          --line: #3a404c;
+          --bg: #12151b;
+          --card: #1b1f27;
+          --brand: #8fa8ff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 20px 16px 64px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin: 28px 0 8px;
+      }
+      p.lead,
+      .muted {
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 10px 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 12px 0 4px;
+      }
+      input[type='text'],
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      textarea {
+        min-height: 84px;
+      }
+      button,
+      a.button {
+        font: inherit;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 10px 14px;
+        border: 2px solid var(--brand);
+        background: var(--card);
+        color: var(--brand);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin: 4px 6px 4px 0;
+        min-height: 44px;
+      }
+      button.primary,
+      a.button.primary {
+        background: var(--brand);
+        color: #fff;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .status {
+        font-weight: 600;
+      }
+      .status.ok {
+        color: var(--ok);
+      }
+      .status.bad {
+        color: var(--bad);
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      legend {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .scale {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .scale label {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 400;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        min-width: 44px;
+        justify-content: center;
+      }
+      .ends {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Help us evaluate Sabaq</h1>
+      <p class="lead">
+        About 20 minutes, on your phone or laptop. You will do a few tasks, answer ten quick
+        questions and tell us what you think. At the end this page gives you one message to send
+        back. Nothing is sent anywhere until you send it yourself.
+      </p>
+      <div class="card">
+        <strong>We are testing the app, not you.</strong> If a task is hard, that is the app's fault
+        and exactly what we need to know. You can stop at any time. Your answers are kept under a
+        code; your name is never published.
+      </div>
+
+      <h2>1 · About you</h2>
+      <div class="card">
+        <label for="code">Your code (from the message you received, for example E4)</label>
+        <input id="code" type="text" autocomplete="off" data-save />
+        <label for="device">Device and browser</label>
+        <select id="device" data-save>
+          <option value="">Choose…</option>
+          <option>Android phone · Chrome</option>
+          <option>iPhone · Safari</option>
+          <option>Laptop · Chrome</option>
+          <option>Laptop · Edge</option>
+          <option>Laptop · Firefox</option>
+          <option>Other</option>
+        </select>
+        <label for="background">Background</label>
+        <select id="background" data-save>
+          <option value="">Choose…</option>
+          <option>Student</option>
+          <option>Technical (builds or designs software)</option>
+          <option>Teacher or class representative</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <h2>2 · Your usual way (2 tasks)</h2>
+      <p class="muted">
+        Use whatever you normally use: WhatsApp groups, the LMS, PDFs. Press Start, do the task,
+        then press Done, or "Couldn't" if you give up.
+      </p>
+      <div id="before"></div>
+
+      <h2>3 · The same with Sabaq (8 tasks)</h2>
+      <div class="card">
+        Open <a href="/" target="_blank" rel="noopener">Sabaq in a new tab</a>, create an account,
+        confirm your e-mail, then join the demo class with the code <strong>NRTH-5A26</strong>. Come
+        back to this tab for each task.
+      </div>
+      <div id="tasks"></div>
+
+      <h2>4 · Ten quick questions</h2>
+      <p class="muted">How much do you agree? 1 = strongly disagree, 5 = strongly agree.</p>
+      <div id="sus"></div>
+
+      <h2>5 · What you think</h2>
+      <div class="card">
+        <label for="liked">What did you like? Which features should stay?</label>
+        <textarea id="liked" data-save></textarea>
+        <label for="problems"
+          >What was confusing, slow or annoying? Which screen, and what happened?</label
+        >
+        <textarea id="problems" data-save></textarea>
+        <label for="suggestions">What should we improve or add first?</label>
+        <textarea id="suggestions" data-save></textarea>
+        <label for="rating"
+          >Out of 10, how likely are you to use Sabaq for your own semester?</label
+        >
+        <select id="rating" data-save>
+          <option value="">Choose…</option>
+          <option>0</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+        <label for="why">Why that number?</label>
+        <textarea id="why" data-save></textarea>
+        <label
+          ><input id="anonymous" type="checkbox" data-save /> Keep me anonymous in the report
+          too</label
+        >
+      </div>
+
+      <h2>6 · Send it</h2>
+      <p class="muted">
+        Press the button, then send the message to the person who invited you (WhatsApp is fine).
+      </p>
+      <button id="make" class="primary" type="button">Make my message</button>
+      <button id="share" type="button" hidden>Share…</button>
+      <button id="copy" type="button" hidden>Copy</button>
+      <span id="copied" class="status ok" role="status"></span>
+      <pre id="out" hidden></pre>
+      <p class="muted"><button id="reset" type="button">Start over</button></p>
+    </main>
+    <script src="/evaluate.js"></script>
+  </body>
+</html>

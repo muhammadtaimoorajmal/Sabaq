@@ -227,7 +227,7 @@ For the product itself, see the [vision](vision.md).
 - Second formative round on the live app with an iteration log (issue → change → verified); comparative benchmark of the same tasks in the current chat + LMS + PDF workflow versus Sabaq, measuring completion rate, time on task, errors and SUS score; results with charts.
 - **Done when:** every improvement claimed in the README is backed by this data.
 - **Requires:** six or more participants.
-- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run.
+- **Progress:** the heuristic evaluation is under way: the kit and the design team's own review are in [docs/testing/heuristic-evaluation](testing/heuristic-evaluation/README.md), with nine of its ten problems fixed and the tenth kept with a reason. Forms from nine invited evaluators (six technical, three non-technical, on laptops and phones) are being collected, and the benchmark sessions are still to run. Evaluators can run the whole session alone on the [self-run evaluation page](https://sabaq-study.vercel.app/evaluate.html), which times each task, scores the SUS and returns one coded message.
 
 ### M30 · Launch v1.0.0 ✅
 

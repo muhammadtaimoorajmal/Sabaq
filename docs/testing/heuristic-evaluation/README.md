@@ -28,6 +28,16 @@ Names are never written in this repository.
 
 More evaluators are added as E10, E11 and so on.
 
+## Running it remotely
+
+Evaluators who cannot meet in person use the self-run page on the live app,
+[sabaq-study.vercel.app/evaluate.html](https://sabaq-study.vercel.app/evaluate.html). It times
+two tasks in the evaluator's usual tools and eight in Sabaq, asks the ten System Usability Scale
+statements (scored with the standard formula), collects likes, problems, suggestions and a rating,
+and builds one message for the evaluator to send back. Answers stay in their browser until they
+send it, and the message carries only their code. The returned messages feed the matrix in
+[results](results.md) and the benchmark in M29.
+
 ## How a session runs
 
 1. **Briefing (5 minutes).** The evaluator is told what Sabaq is for, who uses it, and how the
